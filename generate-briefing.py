@@ -56,12 +56,13 @@ def fetch_rss(url):
         return ""
 
 def extract_titles_and_links(xml_content):
-    """Extract titles and links from RSS XML."""
+    """Extract titles and links from RSS XML, filtering out channel titles and 'Google News'."""
     # Extract titles
     titles = re.findall(r'<title>(.*?)</title>', xml_content, re.DOTALL)
-    # Remove the channel title (first one) and clean up
+    # Remove the channel title (first one) and filter out "Google News" entries
     titles = titles[1:] if titles else []
-    titles = [t.strip() for t in titles if t.strip() and not t.startswith('"')]
+    # Filter out empty titles, titles starting with quotes, and "Google News" channel titles
+    titles = [t.strip() for t in titles if t.strip() and not t.startswith('"') and 'google news' not in t.lower()]
 
     # Extract links
     links = re.findall(r'<link>(.*?)</link>', xml_content, re.DOTALL)
@@ -72,9 +73,26 @@ def extract_titles_and_links(xml_content):
     results = []
     for i, title in enumerate(titles):
         link = links[i] if i < len(links) else ""
-        results.append({"title": title, "link": link})
+        # Generate a brief summary based on the title
+        summary = generate_summary(title)
+        results.append({"title": title, "link": link, "summary": summary})
 
     return results
+
+def generate_summary(title):
+    """Generate a brief summary based on the news title."""
+    # Extract key information from the title
+    # Remove common suffixes like "- BBC", "- Reuters", etc.
+    title_clean = re.sub(r'\s*-\s*[^-]+$', '', title)  # Remove " - Source" suffix
+
+    # Create a summary based on the title length
+    if len(title_clean) > 100:
+        # Truncate and add ellipsis
+        summary = title_clean[:97] + "..."
+    else:
+        summary = title_clean
+
+    return summary
 
 def generate_image_for_news(title, category):
     """Generate a unique relevant image for each news item using Pollinations.ai."""
@@ -198,6 +216,7 @@ def generate_html(categories):
             title = item["title"]
             link = item.get("link", "")
             image_url = item.get("image_url", "")
+            summary = item.get("summary", "")
 
             # Make title a clickable link if link exists
             if link:
@@ -209,6 +228,7 @@ def generate_html(categories):
       <div class="news-card">
         <img src="{image_url}" alt="{title}" class="news-image" loading="lazy">
         <h3>{title_html}</h3>
+        <p class="news-summary">{summary}</p>
         <div class="meta">
           <span class="badge">{category}</span>
           <span>{today}</span>

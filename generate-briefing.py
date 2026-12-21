@@ -30,8 +30,9 @@ NEWS_SOURCES = [
     "https://news.google.com/rss/search?q=%22AI+agent%22+finance+OR+%22AI+agent%22+healthcare+when:1d&hl=en-US&gl=US&ceid=US:en",
     # Education & Retail
     "https://news.google.com/rss/search?q=%22AI+agent%22+education+OR+%22AI+agent%22+retail+when:1d&hl=en-US&gl=US&ceid=US:en",
-    # Daily Life & Personal Agents
-    "https://news.google.com/rss/search?q=%22personal+AI+agent%22+OR+%22AI+assistant%22+daily+life+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # Personal Agents (Muse, Grok bot, Dots, Instinct, etc.)
+    "https://news.google.com/rss/search?q=%22personal+agent%22+OR+%22AI+assistant%22+OR+%22Muse+AI%22+OR+%22Grok+bot%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%22Dots+AI%22+OR+%22Instinct+AI%22+OR+%22personal+AI+agent%22+when:1d&hl=en-US&gl=US&ceid=US:en",
 ]
 
 TEMPLATE_FILE = Path(__file__).parent / "templates" / "briefing-template.html"
@@ -124,7 +125,7 @@ def categorize_news(news_items):
         "AI Economy & Commerce": [],
         "Enterprise & Finance": [],
         "Healthcare & Education": [],
-        "Personal AI & Daily Life": []
+        "Personal Agents": []
     }
 
     # Keywords for each category
@@ -135,7 +136,7 @@ def categorize_news(news_items):
     economy_keywords = ["economy", "economic", "commerce", "market", "business", "enterprise", "payment"]
     finance_keywords = ["finance", "banking", "trading", "investment", "financial", "fintech"]
     health_keywords = ["health", "healthcare", "medical", "doctor", "hospital", "patient", "education", "learning", "school"]
-    personal_keywords = ["personal", "assistant", "daily life", "consumer", "lifestyle", "home"]
+    personal_keywords = ["personal agent", "muse", "grok bot", "dots", "instinct", "assistant", "consumer", "lifestyle"]
 
     for item in news_items:
         title = item["title"]
@@ -164,8 +165,8 @@ def categorize_news(news_items):
             item["image_url"] = generate_image_for_news(title, "Healthcare")
             categories["Healthcare & Education"].append(item)
         elif any(kw in title_lower for kw in personal_keywords):
-            item["image_url"] = generate_image_for_news(title, "Personal AI")
-            categories["Personal AI & Daily Life"].append(item)
+            item["image_url"] = generate_image_for_news(title, "Personal Agents")
+            categories["Personal Agents"].append(item)
         else:
             # Default to Agentic AI if unclear
             item["image_url"] = generate_image_for_news(title, "AI Technology")

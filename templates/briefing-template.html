@@ -131,69 +131,25 @@
     background: #f8f8f8;
     border-bottom-color: var(--primary);
   }
-  .main-nav .archive-link {
-    margin-left: auto;
+
+  /* Bottom Archive Button */
+  .archive-bottom {
+    text-align: center;
+    margin: 48px 0 24px;
+  }
+  .archive-button {
+    display: inline-block;
     background: var(--primary);
     color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px 40px;
     border-radius: 4px;
-    margin: 8px 0;
-    padding: 8px 16px;
+    transition: background .2s;
   }
-  .main-nav .archive-link:hover {
+  .archive-button:hover {
     background: var(--primary-dark);
-  }
-
-  /* Hero Section */
-  .hero-section {
-    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-    color: white;
-    padding: 50px 0;
-    border-bottom: 4px solid var(--primary);
-  }
-  .hero-section h1 {
-    font-size: 48px;
-    font-weight: 900;
-    line-height: 1.1;
-    margin-bottom: 12px;
-    letter-spacing: -1px;
-  }
-  .hero-section .tagline {
-    font-size: 20px;
-    color: #cccccc;
-    margin-bottom: 8px;
-  }
-  .hero-section .byline {
-    font-size: 16px;
-    color: #999999;
-    font-style: italic;
-  }
-
-  /* Stats Bar */
-  .stats-bar {
-    background: white;
-    border-bottom: 1px solid var(--line);
-    padding: 16px 0;
-  }
-  .stats-bar .container {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 20px;
-  }
-  .stat-item {
-    text-align: center;
-  }
-  .stat-item .number {
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--primary);
-  }
-  .stat-item .label {
-    font-size: 13px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-top: 4px;
   }
 
   /* Section Headers */
@@ -324,7 +280,6 @@
   }
 
   @media (max-width: 768px) {
-    .hero-section h1 { font-size: 32px; }
     .news-grid { grid-template-columns: 1fr; }
     .main-nav { font-size: 13px; }
     .main-nav a { padding: 10px 12px; }
@@ -368,34 +323,16 @@
     <a href="#section-7">Healthcare</a>
     <a href="#section-8">Personal Agents</a>
     <a href="#section-9">Models Update</a>
-    <a href="archive/index.html" class="archive-link">Archive</a>
   </div>
 </nav>
-
-<section class="hero-section">
-  <div class="container">
-    <h1>Today's Agentic AI News</h1>
-    <p class="tagline">{{TOTAL_STORIES}} top stories covering the latest in artificial intelligence</p>
-    <p class="byline">Updated daily at 12:00 PM ET (Mon-Sat)</p>
-  </div>
-</section>
-
-<div class="stats-bar">
-  <div class="container">
-    <div class="stat-item">
-      <div class="number">{{TOTAL_STORIES}}</div>
-      <div class="label">Stories Covered</div>
-    </div>
-    <div class="stat-item">
-      <div class="number">5</div>
-      <div class="label">News Categories</div>
-    </div>
-  </div>
-</div>
 
 <main class="container">
 
   {{SECTIONS}}
+
+  <div class="archive-bottom">
+    <a href="archive/index.html" class="archive-button">View Full Archive →</a>
+  </div>
 
 </main>
 
@@ -407,9 +344,9 @@
     </div>
     <div class="footer-section">
       <h3>Quick Links</h3>
-      <p><a href="archive/index.html">📚 View Archive</a></p>
-      <p><a href="#section-1">AI & Technology</a></p>
-      <p><a href="#section-2">Politics</a></p>
+      <p><a href="archive/index.html">View Archive</a></p>
+      <p><a href="#section-1">Agentic AI</a></p>
+      <p><a href="#section-2">AI Security</a></p>
     </div>
     <div class="footer-section">
       <h3>Powered by</h3>

@@ -33,6 +33,9 @@ NEWS_SOURCES = [
     # Personal Agents (Muse, Grok bot, Dots, Instinct, etc.)
     "https://news.google.com/rss/search?q=%22personal+agent%22+OR+%22AI+assistant%22+OR+%22Muse+AI%22+OR+%22Grok+bot%22+when:1d&hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss/search?q=%22Dots+AI%22+OR+%22Instinct+AI%22+OR+%22personal+AI+agent%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # Daily Models Update (new LLMs, diffusion models, local models, open source, world models)
+    "https://news.google.com/rss/search?q=%22new+LLM%22+OR+%22new+model%22+OR+%22diffusion+model%22+OR+%22world+model%22+AI+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%22open+source+model%22+OR+%22local+model%22+OR+%22AI+research%22+model+when:1d&hl=en-US&gl=US&ceid=US:en",
 ]
 
 TEMPLATE_FILE = Path(__file__).parent / "templates" / "briefing-template.html"
@@ -125,7 +128,8 @@ def categorize_news(news_items):
         "AI Economy & Commerce": [],
         "Enterprise & Finance": [],
         "Healthcare & Education": [],
-        "Personal Agents": []
+        "Personal Agents": [],
+        "Daily Models Update": []
     }
 
     # Keywords for each category
@@ -137,6 +141,7 @@ def categorize_news(news_items):
     finance_keywords = ["finance", "banking", "trading", "investment", "financial", "fintech"]
     health_keywords = ["health", "healthcare", "medical", "doctor", "hospital", "patient", "education", "learning", "school"]
     personal_keywords = ["personal agent", "muse", "grok bot", "dots", "instinct", "assistant", "consumer", "lifestyle"]
+    models_keywords = ["new model", "llm", "diffusion model", "local model", "open source model", "world model", "model release", "model update", "model research"]
 
     for item in news_items:
         title = item["title"]
@@ -164,6 +169,9 @@ def categorize_news(news_items):
         elif any(kw in title_lower for kw in health_keywords):
             item["image_url"] = generate_image_for_news(title, "Healthcare")
             categories["Healthcare & Education"].append(item)
+        elif any(kw in title_lower for kw in models_keywords):
+            item["image_url"] = generate_image_for_news(title, "Models")
+            categories["Daily Models Update"].append(item)
         elif any(kw in title_lower for kw in personal_keywords):
             item["image_url"] = generate_image_for_news(title, "Personal Agents")
             categories["Personal Agents"].append(item)

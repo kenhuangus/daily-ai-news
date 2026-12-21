@@ -1,0 +1,58 @@
+name: Daily News Briefing
+
+on:
+  schedule:
+    # Run every day at 6:00 AM UTC
+    - cron: '0 6 * * *'
+
+  # Allow manual trigger
+  workflow_dispatch:
+
+jobs:
+  generate-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        pip install requests beautifulsoup4
+
+    - name: Generate news briefing
+      run: |
+        python generate-briefing.py
+
+    - name: Check for duplicates
+      run: |
+        python manage-news-database.py check today-headlines.json || true
+
+    - name: Commit and push changes
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add .
+        git diff --staged --quiet || git commit -m "Auto-generate daily briefing $(date +%Y-%m-%d)"
+        git push
+
+    - name: Deploy to Netlify
+      uses: netlify/actions/cli@master
+      with:
+        args: deploy --prod
+      env:
+        NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
+    - name: Update database
+      run: |
+        python manage-news-database.py add $(date +%Y-%m-%d) latest.html today-headlines.json
+        python manage-news-database.py clean
+        git add news-database.json
+        git diff --staged --quiet || git commit -m "Update news database"
+        git push

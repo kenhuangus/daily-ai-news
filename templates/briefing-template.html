@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily News Briefing · {{DATE}}</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --body: #334155;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --line: #e2e8f0;
+    --bg: #f6f8fb;
+    --card: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    line-height: 1.6;
+    font-size: 32px;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 64px 0 48px;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 24px;
+    font-weight: 700;
+    color: #93c5fd;
+    margin-bottom: 14px;
+  }
+  .hero h1 { font-size: 88px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+  .hero .subtitle { font-size: 38px; color: #cbd5e1; margin-top: 12px; max-width: 640px; }
+
+  /* Stats band */
+  .stats { background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
+  .stats .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding-top: 22px; padding-bottom: 22px; }
+  .stat { text-align: center; }
+  .stat .num { font-size: 52px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .stat .label { font-size: 25px; color: var(--muted); margin-top: 2px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .container { display: flex; gap: 4px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+  nav a { color: var(--body); text-decoration: none; font-size: 27px; font-weight: 600; padding: 6px 12px; border-radius: 999px; transition: background .15s; }
+  nav a:hover { background: var(--accent-soft); color: var(--accent); }
+
+  /* Sections */
+  section.theme { margin-top: 48px; }
+  .theme-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 18px; }
+  .theme-head .no { font-size: 26px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
+  .theme-head h2 { font-size: 48px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+
+  /* Story cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .card h3 { font-size: 35px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .badge { font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: var(--muted); white-space: nowrap; display: inline-block; margin-top: 8px; }
+
+  /* Footer */
+  footer { margin-top: 56px; border-top: 1px solid var(--line); background: var(--card); padding: 26px 0 34px; font-size: 26px; color: var(--muted); }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 720px) {
+    .hero h1 { font-size: 64px; }
+    .stats .container { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">Daily News Briefing</div>
+    <h1>Today's News</h1>
+    <p class="subtitle">{{DATE}} · {{TOTAL_STORIES}} top stories</p>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="container">
+    <div class="stat"><div class="num">{{TOTAL_STORIES}}</div><div class="label">Stories covered</div></div>
+    <div class="stat"><div class="num">5</div><div class="label">News categories</div></div>
+    <div class="stat"><div class="num">24/7</div><div class="label">Auto-updated daily</div></div>
+  </div>
+</div>
+
+<nav>
+  <div class="container">
+    <a href="#section-1">1 · AI & Tech</a>
+    <a href="#section-2">2 · Politics</a>
+    <a href="#section-3">3 · Business</a>
+    <a href="#section-4">4 · World</a>
+    <a href="#section-5">5 · Science</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  {{SECTIONS}}
+
+</main>
+
+<footer>
+  <div class="container">
+    <span>Daily News Briefing · {{DATE}}</span>
+    <span>Auto-generated · Updated daily at 6:00 AM UTC</span>
+  </div>
+</footer>
+
+</body>
+</html>

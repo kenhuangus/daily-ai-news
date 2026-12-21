@@ -51,6 +51,34 @@
     font-weight: 800;
   }
 
+  /* Substack Banner */
+  .substack-banner {
+    background: #ff6b35;
+    color: white;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .substack-banner .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .substack-link {
+    background: white;
+    color: #ff6b35;
+    padding: 6px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .2s;
+  }
+  .substack-link:hover {
+    transform: scale(1.05);
+  }
+
   /* Header */
   .site-header {
     background: white;
@@ -302,6 +330,13 @@
   <div class="container">
     <span class="breaking-label">BREAKING</span>
     <span>Daily Agentic AI News — Updated {{DATE}}</span>
+  </div>
+</div>
+
+<div class="substack-banner">
+  <div class="container">
+    <span>📰 For Detailed Analysis of Daily News, visit my Substack: </span>
+    <a href="https://your-substack-url-here" target="_blank" class="substack-link">Subscribe Now →</a>
   </div>
 </div>
 

@@ -15,11 +15,10 @@ Automatically generates and publishes your daily news briefing **from your lapto
 A **Windows Task Scheduler** task named `DailyAINewsBriefing` runs `daily-run.bat` every day at **12:00 PM**:
 1. `generate-briefing.py` fetches news + downloads real images into `images/`
 2. Builds `latest.html`, archive pages, and archive index
-3. Commits and pushes everything to GitHub (backup)
-4. Deploys the site to Netlify with `netlify deploy --prod`
-5. Logs everything to `daily-run.log`
+3. Deploys the site to Netlify with `netlify deploy --prod`
+4. Logs everything to `daily-run.log`
 
-GitHub Actions is **no longer used** — everything runs on this laptop.
+The pipeline is **fully local** — GitHub is not involved. The GitHub repo exists only as optional code history for the scripts themselves.
 
 ## Scripts
 

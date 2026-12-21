@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-12-20",
+  "description": "Tracks news headlines published in the last 30 days to prevent duplicates",
+  "articles": [
+    {
+      "date": "2026-12-20",
+      "file": "us-news-ai-briefing-2026-12-20.html",
+      "headlines": [
+        "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+        "Anthropic to block Claude from being used to pretrain new AI models",
+        "The pleas to rein in AI keep coming. No one can agree on how.",
+        "US Senate passes export-control legislation amid Nvidia concerns",
+        "Timothée Chalamet calls for A.I. guardrails while hosting 'SNL'",
+        "Many Americans balk at AI in a new poll",
+        "Annual defense bill fails for first time in over six decades",
+        "Israel's prime minister condemns anti-government protest that turned violent",
+        "NYC hospital fires doctor after dozens of pregnant patients were prescribed drugs without consent",
+        "Asian Equities Rise Amid Improved Sentiment Toward Artificial Intelligence",
+        "Microsoft CEO Satya Nadella takes aim at AI labs' pricing for cyber defense",
+        "Epic Games Set to Ban AI Training on Its Products in Ironic Twist",
+        "Ukraine Launches Fresh Strikes on Key Crimean Bridge",
+        "Serbia seeks international help investigating factory blast amid reports of Russian involvement",
+        "Lebanon's president hits back at Hezbollah as power struggle intensifies"
+      ],
+      "themes": [
+        "Runaway Agents",
+        "AI Policy, Chips & Culture",
+        "Washington",
+        "Markets & Economy",
+        "World & Science"
+      ]
+    }
+  ]
+}

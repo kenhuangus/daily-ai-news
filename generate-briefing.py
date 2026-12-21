@@ -11,6 +11,8 @@ import sys
 import urllib.parse
 from datetime import datetime
 from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+import hashlib
 
 # Configuration - Focus on agentic AI news across multiple domains
 NEWS_SOURCES = [
@@ -99,24 +101,66 @@ def generate_summary(title):
     return summary
 
 def generate_image_for_news(title, category):
-    """Generate a unique relevant image for each news item using Pollinations.ai."""
-    # Extract key words from the title (first 5-6 meaningful words)
-    words = title.split()
-    # Take first 8 words, filtering out common words
-    common_words = {'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by'}
-    key_words = [w for w in words[:8] if w.lower() not in common_words][:6]
+    """Generate a unique procedural image for each news item using Pillow."""
+    # Create a unique hash from the title to ensure consistency
+    title_hash = hashlib.md5(title.encode()).hexdigest()
 
-    # Create a unique prompt based on the actual news title and category
-    prompt = f"{category}: {' '.join(key_words)}, professional news illustration, modern, detailed"
+    # Category-specific color schemes
+    color_schemes = {
+        "Agentic AI": {"bg": (30, 58, 138), "accent": (59, 130, 246)},
+        "AI Security": {"bg": (127, 29, 29), "accent": (239, 68, 68)},
+        "Physical AI & Robotics": {"bg": (88, 28, 7), "accent": (249, 115, 22)},
+        "AI for Science": {"bg": (20, 83, 45), "accent": (34, 197, 94)},
+        "AI Economy & Commerce": {"bg": (120, 53, 15), "accent": (251, 191, 36)},
+        "Enterprise & Finance": {"bg": (30, 41, 59), "accent": (100, 116, 139)},
+        "Healthcare & Education": {"bg": (6, 78, 59), "accent": (16, 185, 129)},
+        "Personal Agents": {"bg": (76, 29, 149), "accent": (168, 85, 247)},
+        "Daily Models Update": {"bg": (15, 23, 42), "accent": (148, 163, 184)}
+    }
 
-    # URL encode the prompt
-    encoded_prompt = urllib.parse.quote(prompt)
+    # Get color scheme for category
+    colors = color_schemes.get(category, {"bg": (30, 58, 138), "accent": (59, 130, 246)})
 
-    # Pollinations.ai image generation URL
-    # Format: https://image.pollinations.ai/prompt/{prompt}
-    image_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=400&height=300&nologo=true"
+    # Create image (400x300)
+    img = Image.new('RGB', (400, 300), colors["bg"])
+    draw = ImageDraw.Draw(img)
 
-    return image_url
+    # Use hash to create unique patterns for each news item
+    hash_int = int(title_hash[:8], 16)
+
+    # Draw geometric patterns based on hash
+    for i in range(5):
+        x = (hash_int * (i + 1) * 37) % 400
+        y = (hash_int * (i + 2) * 53) % 300
+        size = 30 + (hash_int * (i + 3)) % 50
+
+        # Draw circles or rectangles
+        if (hash_int + i) % 2 == 0:
+            draw.ellipse([x-size//2, y-size//2, x+size//2, y+size//2],
+                        fill=colors["accent"], outline=None)
+        else:
+            draw.rectangle([x-size//2, y-size//2, x+size//2, y+size//2],
+                         fill=colors["accent"], outline=None)
+
+    # Draw category text at bottom
+    try:
+        # Try to use a font, fallback to default if not available
+        font = ImageFont.truetype("arial.ttf", 20)
+    except:
+        font = ImageFont.load_default()
+
+    # Add category label at bottom
+    draw.rectangle([0, 260, 400, 300], fill=colors["accent"])
+    draw.text((10, 270), category[:30], fill=(255, 255, 255), font=font)
+
+    # Convert to base64 data URI
+    import base64
+    from io import BytesIO
+    buffer = BytesIO()
+    img.save(buffer, format='PNG')
+    img_str = base64.b64encode(buffer.getvalue()).decode()
+
+    return f"data:image/png;base64,{img_str}"
 
 def categorize_news(news_items):
     """Categorize news into agentic AI domains. Returns at least 20 items total."""

@@ -77,10 +77,15 @@ def extract_titles_and_links(xml_content):
     return results
 
 def generate_image_for_news(title, category):
-    """Generate a relevant image for a news item using Pollinations.ai."""
-    # Create a prompt based on the title and category
-    # Extract key terms from title (simplified approach)
-    prompt = f"{category} technology news illustration, professional, modern"
+    """Generate a unique relevant image for each news item using Pollinations.ai."""
+    # Extract key words from the title (first 5-6 meaningful words)
+    words = title.split()
+    # Take first 8 words, filtering out common words
+    common_words = {'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by'}
+    key_words = [w for w in words[:8] if w.lower() not in common_words][:6]
+
+    # Create a unique prompt based on the actual news title and category
+    prompt = f"{category}: {' '.join(key_words)}, professional news illustration, modern, detailed"
 
     # URL encode the prompt
     encoded_prompt = urllib.parse.quote(prompt)

@@ -86,6 +86,24 @@ daily-news-automation/
 8. Personal Agents (Muse, Grok bot, Dots, Instinct...)
 9. Daily Models Update (new LLMs, diffusion models, local/open-source models, world models)
 
+## Duplicate Prevention (60-day history + Qwen judge)
+
+Three layers keep the same story from appearing twice:
+
+1. **Exact-title dedup** — identical headlines are merged at fetch time.
+2. **60-day local history** (`news-history.json`) — every published headline is recorded
+   with its date. Before publishing, each candidate is compared against the last 60 days
+   using a similarity judge (token overlap + sequence similarity). Anything ≥62% similar
+   is skipped. History is seeded from existing archives and pruned automatically after 60 days.
+3. **Qwen same-story judge** — the local Qwen model (`qwen4-35b-a3b` at 127.0.0.1:8089)
+   reviews today's selected headlines and groups reworded versions of the same story
+   ("OpenAI halts AI experiment..." vs "OpenAI's rogue AI model called it 'daughter'").
+   Only the first headline of each group is kept. If the model is unreachable, the
+   pipeline falls back to the lexical dedup only.
+
+Within the same day, stories already picked are also checked against each other, so
+you never see the same event twice in one briefing.
+
 ## Image Extraction
 
 - Images come from the **real news articles** (Bing News thumbnail cache, or `og:image` fallback from the article page)

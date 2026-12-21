@@ -11,10 +11,11 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-# Configuration
+# Configuration - Focus on agentic AI news only
 NEWS_SOURCES = [
-    "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=AI+OR+artificial+intelligence+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%22agentic+AI%22+OR+%22AI+agent%22+OR+%22autonomous+agent%22+OR+%22multi-agent%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=OpenAI+agent+OR+Anthropic+agent+OR+Claude+agent+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%22AI+agent%22+autonomy+OR+%22agent+framework%22+OR+%22agent+orchestration%22+when:1d&hl=en-US&gl=US&ceid=US:en",
 ]
 
 TEMPLATE_FILE = Path(__file__).parent / "templates" / "briefing-template.html"
@@ -35,15 +36,29 @@ def fetch_rss(url):
         print(f"Error fetching {url}: {e}")
         return ""
 
-def extract_titles(xml_content):
-    """Extract titles from RSS XML."""
+def extract_titles_and_links(xml_content):
+    """Extract titles and links from RSS XML."""
+    # Extract titles
     titles = re.findall(r'<title>(.*?)</title>', xml_content, re.DOTALL)
     # Remove the channel title (first one) and clean up
     titles = titles[1:] if titles else []
-    return [t.strip() for t in titles if t.strip() and not t.startswith('"')]
+    titles = [t.strip() for t in titles if t.strip() and not t.startswith('"')]
 
-def categorize_news(titles):
-    """Simple categorization based on keywords."""
+    # Extract links
+    links = re.findall(r'<link>(.*?)</link>', xml_content, re.DOTALL)
+    links = links[1:] if links else []  # Remove channel link
+    links = [l.strip() for l in links if l.strip()]
+
+    # Pair titles with links (some RSS feeds may have fewer links than titles)
+    results = []
+    for i, title in enumerate(titles):
+        link = links[i] if i < len(links) else ""
+        results.append({"title": title, "link": link})
+
+    return results
+
+def categorize_news(news_items):
+    """Simple categorization based on keywords. Returns list of items with title and link."""
     categories = {
         "AI & Technology": [],
         "Politics & Government": [],
@@ -58,22 +73,23 @@ def categorize_news(titles):
     world_keywords = ["ukraine", "russia", "china", "israel", "iran", "international", "global", "war", "peace"]
     science_keywords = ["science", "research", "study", "health", "medical", "doctor", "hospital", "vaccine"]
 
-    for title in titles:
+    for item in news_items:
+        title = item["title"]
         title_lower = title.lower()
 
         if any(kw in title_lower for kw in ai_keywords):
-            categories["AI & Technology"].append(title)
+            categories["AI & Technology"].append(item)
         elif any(kw in title_lower for kw in politics_keywords):
-            categories["Politics & Government"].append(title)
+            categories["Politics & Government"].append(item)
         elif any(kw in title_lower for kw in business_keywords):
-            categories["Business & Markets"].append(title)
+            categories["Business & Markets"].append(item)
         elif any(kw in title_lower for kw in world_keywords):
-            categories["World & International"].append(title)
+            categories["World & International"].append(item)
         elif any(kw in title_lower for kw in science_keywords):
-            categories["Science & Health"].append(title)
+            categories["Science & Health"].append(item)
         else:
             # Default to AI & Technology if unclear
-            categories["AI & Technology"].append(title)
+            categories["AI & Technology"].append(item)
 
     # Limit to top 3 per category
     return {k: v[:3] for k, v in categories.items() if v}
@@ -92,15 +108,24 @@ def generate_html(categories):
 
     # Generate sections
     sections_html = ""
-    for i, (category, headlines) in enumerate(categories.items(), 1):
-        if not headlines:
+    for i, (category, news_items) in enumerate(categories.items(), 1):
+        if not news_items:
             continue
 
         cards_html = ""
-        for headline in headlines:
+        for item in news_items:
+            title = item["title"]
+            link = item.get("link", "")
+
+            # Make title a clickable link if link exists
+            if link:
+                title_html = f'<a href="{link}" target="_blank" style="color: inherit; text-decoration: none;">{title}</a>'
+            else:
+                title_html = title
+
             cards_html += f"""
       <div class="card">
-        <h3>{headline}</h3>
+        <h3>{title_html}</h3>
         <div class="badge"><span class="date">{today}</span></div>
       </div>"""
 
@@ -122,34 +147,34 @@ def generate_html(categories):
     return html
 
 def main():
-    print("🚀 Generating daily news briefing...")
+    print("🚀 Generating daily agentic AI news briefing...")
 
     # Fetch news from all sources
-    all_titles = []
+    all_news = []
     for url in NEWS_SOURCES:
         print(f"📡 Fetching: {url}")
         xml = fetch_rss(url)
-        titles = extract_titles(xml)
-        all_titles.extend(titles)
-        print(f"   Found {len(titles)} headlines")
+        news_items = extract_titles_and_links(xml)
+        all_news.extend(news_items)
+        print(f"   Found {len(news_items)} headlines")
 
-    # Remove duplicates while preserving order
+    # Remove duplicates while preserving order (by title)
     seen = set()
-    unique_titles = []
-    for title in all_titles:
-        if title not in seen:
-            seen.add(title)
-            unique_titles.append(title)
+    unique_news = []
+    for item in all_news:
+        if item["title"] not in seen:
+            seen.add(item["title"])
+            unique_news.append(item)
 
-    print(f"📰 Total unique headlines: {len(unique_titles)}")
+    print(f"📰 Total unique headlines: {len(unique_news)}")
 
-    if not unique_titles:
+    if not unique_news:
         print("❌ No headlines found. Aborting.")
         sys.exit(1)
 
     # Categorize
     print("🏷️  Categorizing news...")
-    categories = categorize_news(unique_titles)
+    categories = categorize_news(unique_news)
 
     # Generate HTML
     print("🎨 Generating HTML...")
@@ -161,9 +186,10 @@ def main():
 
     print(f"✅ Briefing generated: {OUTPUT_FILE}")
 
-    # Save headlines for database check
+    # Save headlines for database check (just titles)
+    headlines = [item["title"] for item in unique_news[:15]]
     with open(HEADLINES_FILE, 'w', encoding='utf-8') as f:
-        json.dump(unique_titles[:15], f, indent=2, ensure_ascii=False)
+        json.dump(headlines, f, indent=2, ensure_ascii=False)
 
     print(f"✅ Headlines saved: {HEADLINES_FILE}")
 

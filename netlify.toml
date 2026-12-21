@@ -1,0 +1,19 @@
+# Netlify configuration for Daily Agentic AI News
+
+# Redirect /ai-news to /latest.html for cleaner URL
+[[redirects]]
+  from = "/ai-news"
+  to = "/latest.html"
+  status = 200
+
+# Redirect /archive to /archive/index.html
+[[redirects]]
+  from = "/archive"
+  to = "/archive/index.html"
+  status = 200
+
+# Optional: Redirect root to latest.html
+[[redirects]]
+  from = "/"
+  to = "/latest.html"
+  status = 200

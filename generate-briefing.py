@@ -11,11 +11,26 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-# Configuration - Focus on agentic AI news only
+# Configuration - Focus on agentic AI news across multiple domains
 NEWS_SOURCES = [
-    "https://news.google.com/rss/search?q=%22agentic+AI%22+OR+%22AI+agent%22+OR+%22autonomous+agent%22+OR+%22multi-agent%22+when:1d&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=OpenAI+agent+OR+Anthropic+agent+OR+Claude+agent+when:1d&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=%22AI+agent%22+autonomy+OR+%22agent+framework%22+OR+%22agent+orchestration%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # Core agentic AI
+    "https://news.google.com/rss/search?q=%22agentic+AI%22+OR+%22AI+agent%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # Agentic AI Security
+    "https://news.google.com/rss/search?q=%22AI+agent+security%22+OR+%22agentic+AI+security%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # Physical AI & Humanoid Robots
+    "https://news.google.com/rss/search?q=%22physical+AI%22+OR+%22humanoid+robot%22+AI+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # AI for Science
+    "https://news.google.com/rss/search?q=%22AI+agent%22+science+discovery+OR+%22AI+research%22+agent+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # AI Economic Impact & Commerce
+    "https://news.google.com/rss/search?q=%22AI+agent%22+economy+OR+%22agent+commerce%22+OR+%22AI+economic%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # Enterprise & Payment
+    "https://news.google.com/rss/search?q=%22agentic+enterprise%22+OR+%22AI+payment%22+OR+%22agentic+payment%22+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # Finance & Health
+    "https://news.google.com/rss/search?q=%22AI+agent%22+finance+OR+%22AI+agent%22+healthcare+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # Education & Retail
+    "https://news.google.com/rss/search?q=%22AI+agent%22+education+OR+%22AI+agent%22+retail+when:1d&hl=en-US&gl=US&ceid=US:en",
+    # Daily Life & Personal Agents
+    "https://news.google.com/rss/search?q=%22personal+AI+agent%22+OR+%22AI+assistant%22+daily+life+when:1d&hl=en-US&gl=US&ceid=US:en",
 ]
 
 TEMPLATE_FILE = Path(__file__).parent / "templates" / "briefing-template.html"
@@ -60,41 +75,74 @@ def extract_titles_and_links(xml_content):
     return results
 
 def categorize_news(news_items):
-    """Simple categorization based on keywords. Returns list of items with title and link."""
+    """Categorize news into agentic AI domains. Returns at least 20 items total."""
     categories = {
-        "AI & Technology": [],
-        "Politics & Government": [],
-        "Business & Markets": [],
-        "World & International": [],
-        "Science & Health": []
+        "Agentic AI": [],
+        "AI Security": [],
+        "Physical AI & Robotics": [],
+        "AI for Science": [],
+        "AI Economy & Commerce": [],
+        "Enterprise & Finance": [],
+        "Healthcare & Education": [],
+        "Personal AI & Daily Life": []
     }
 
-    ai_keywords = ["ai", "artificial intelligence", "openai", "anthropic", "google", "microsoft", "tech", "software", "芯片"]
-    politics_keywords = ["congress", "senate", "president", "government", "white house", "election", "vote", "bill", "law"]
-    business_keywords = ["market", "stock", "economy", "business", "company", "earnings", "financial", "investment"]
-    world_keywords = ["ukraine", "russia", "china", "israel", "iran", "international", "global", "war", "peace"]
-    science_keywords = ["science", "research", "study", "health", "medical", "doctor", "hospital", "vaccine"]
+    # Keywords for each category
+    agentic_keywords = ["agentic", "ai agent", "autonomous agent", "multi-agent", "agent framework", "agent orchestration"]
+    security_keywords = ["security", "safety", "vulnerability", "threat", "risk", "hack", "breach"]
+    physical_keywords = ["physical ai", "robot", "humanoid", "embodied", "robotics", "automation"]
+    science_keywords = ["science", "discovery", "research", "scientific", "breakthrough", "study"]
+    economy_keywords = ["economy", "economic", "commerce", "market", "business", "enterprise", "payment"]
+    finance_keywords = ["finance", "banking", "trading", "investment", "financial", "fintech"]
+    health_keywords = ["health", "healthcare", "medical", "doctor", "hospital", "patient", "education", "learning", "school"]
+    personal_keywords = ["personal", "assistant", "daily life", "consumer", "lifestyle", "home"]
 
     for item in news_items:
         title = item["title"]
         title_lower = title.lower()
 
-        if any(kw in title_lower for kw in ai_keywords):
-            categories["AI & Technology"].append(item)
-        elif any(kw in title_lower for kw in politics_keywords):
-            categories["Politics & Government"].append(item)
-        elif any(kw in title_lower for kw in business_keywords):
-            categories["Business & Markets"].append(item)
-        elif any(kw in title_lower for kw in world_keywords):
-            categories["World & International"].append(item)
+        # Check each category in priority order
+        if any(kw in title_lower for kw in agentic_keywords):
+            categories["Agentic AI"].append(item)
+        elif any(kw in title_lower for kw in security_keywords):
+            categories["AI Security"].append(item)
+        elif any(kw in title_lower for kw in physical_keywords):
+            categories["Physical AI & Robotics"].append(item)
         elif any(kw in title_lower for kw in science_keywords):
-            categories["Science & Health"].append(item)
+            categories["AI for Science"].append(item)
+        elif any(kw in title_lower for kw in economy_keywords):
+            categories["AI Economy & Commerce"].append(item)
+        elif any(kw in title_lower for kw in finance_keywords):
+            categories["Enterprise & Finance"].append(item)
+        elif any(kw in title_lower for kw in health_keywords):
+            categories["Healthcare & Education"].append(item)
+        elif any(kw in title_lower for kw in personal_keywords):
+            categories["Personal AI & Daily Life"].append(item)
         else:
-            # Default to AI & Technology if unclear
-            categories["AI & Technology"].append(item)
+            # Default to Agentic AI if unclear
+            categories["Agentic AI"].append(item)
 
-    # Limit to top 3 per category
-    return {k: v[:3] for k, v in categories.items() if v}
+    # Get top items from each category, ensuring at least 20 total
+    result = {}
+    total = 0
+    for category, items in categories.items():
+        if items:
+            # Take up to 4 from each category to ensure diversity
+            result[category] = items[:4]
+            total += len(result[category])
+
+    # If we still don't have 20, fill from the largest category
+    if total < 20:
+        for category, items in categories.items():
+            if total >= 20:
+                break
+            # Add more items from this category if available
+            current_count = len(result.get(category, []))
+            if len(items) > current_count:
+                result[category] = items[:current_count + (20 - total)]
+                total = sum(len(v) for v in result.values())
+
+    return result
 
 def generate_html(categories):
     """Generate HTML from template and categories."""
@@ -162,22 +210,43 @@ def save_to_archive(html, date_short):
     return archive_file
 
 def generate_archive_index():
-    """Generate an HTML index page listing all archived briefings."""
+    """Generate an HTML index page listing all archived briefings with navigation."""
     if not ARCHIVE_DIR.exists():
         return
 
-    # Get all archived briefing files
+    # Get all archived briefing files (sorted newest first)
     archive_files = sorted(ARCHIVE_DIR.glob("briefing-*.html"), reverse=True)
 
+    if not archive_files:
+        return
+
+    # Build navigation HTML
+    nav_html = ""
+    if len(archive_files) > 1:
+        # Find the newest and oldest
+        newest = archive_files[0]
+        oldest = archive_files[-1]
+
+        nav_html = f"""
+  <div style="display: flex; justify-content: space-between; margin: 24px 0; gap: 16px;">
+    <a href="../{newest.name}" style="flex: 1; padding: 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 20px;">
+      ← Latest News
+    </a>
+    <a href="../{oldest.name}" style="flex: 1; padding: 16px; background: #64748b; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 20px;">
+      Oldest News →
+    </a>
+  </div>
+"""
+
     # Build index HTML
-    index_html = """<!DOCTYPE html>
+    index_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agentic AI News Archive</title>
 <style>
-  :root {
+  :root {{
     --ink: #0f172a;
     --body: #334155;
     --muted: #64748b;
@@ -186,25 +255,25 @@ def generate_archive_index():
     --line: #e2e8f0;
     --bg: #f6f8fb;
     --card: #ffffff;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
+  }}
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{
     font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
     color: var(--body);
     line-height: 1.6;
-    font-size: 24px;
-  }
-  .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
-  .hero {
+    font-size: 18px;
+  }}
+  .container {{ max-width: 980px; margin: 0 auto; padding: 0 24px; }}
+  .hero {{
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
     color: #fff;
     padding: 48px 0 36px;
-  }
-  .hero h1 { font-size: 64px; line-height: 1.15; font-weight: 800; }
-  .hero p { font-size: 28px; color: #cbd5e1; margin-top: 12px; }
-  .archive-list { margin: 36px 0; }
-  .archive-item {
+  }}
+  .hero h1 {{ font-size: 48px; line-height: 1.15; font-weight: 800; }}
+  .hero p {{ font-size: 22px; color: #cbd5e1; margin-top: 12px; }}
+  .archive-list {{ margin: 36px 0; }}
+  .archive-item {{
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 12px;
@@ -212,39 +281,40 @@ def generate_archive_index():
     margin-bottom: 16px;
     box-shadow: 0 1px 2px rgba(15,23,42,0.04);
     transition: transform .2s, box-shadow .2s;
-  }
-  .archive-item:hover {
+  }}
+  .archive-item:hover {{
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(15,23,42,0.1);
-  }
-  .archive-item a {
+  }}
+  .archive-item a {{
     color: var(--accent);
     text-decoration: none;
-    font-size: 28px;
+    font-size: 22px;
     font-weight: 700;
-  }
-  .archive-item a:hover { text-decoration: underline; }
-  .archive-date { color: var(--muted); font-size: 20px; margin-top: 8px; }
-  .back-link {
+  }}
+  .archive-item a:hover {{ text-decoration: underline; }}
+  .archive-date {{ color: var(--muted); font-size: 16px; margin-top: 8px; }}
+  .back-link {{
     display: inline-block;
     margin: 24px 0;
     color: var(--accent);
     text-decoration: none;
-    font-size: 24px;
+    font-size: 18px;
     font-weight: 600;
-  }
-  .back-link:hover { text-decoration: underline; }
+  }}
+  .back-link:hover {{ text-decoration: underline; }}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="container">
     <h1>📰 Agentic AI News Archive</h1>
-    <p>Browse past daily briefings (last 60 days)</p>
+    <p>Browse past daily briefings</p>
   </div>
 </header>
 <main class="container">
   <a href="../latest.html" class="back-link">← Back to Today's Briefing</a>
+  {nav_html}
   <div class="archive-list">
 """
 
@@ -263,8 +333,24 @@ def generate_archive_index():
       <div class="archive-date">Published: {display_date}</div>
     </div>"""
 
-    index_html += """
+    # Add bottom navigation
+    bottom_nav = ""
+    if len(archive_files) > 1:
+        newest = archive_files[0]
+        oldest = archive_files[-1]
+        bottom_nav = f"""
+  <div style="display: flex; justify-content: space-between; margin: 24px 0; gap: 16px;">
+    <a href="../{newest.name}" style="flex: 1; padding: 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 18px;">
+      ← Latest News
+    </a>
+    <a href="../{oldest.name}" style="flex: 1; padding: 16px; background: #64748b; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 18px;">
+      Oldest News →
+    </a>
+  </div>"""
+
+    index_html += f"""
   </div>
+  {bottom_nav}
 </main>
 </body>
 </html>"""

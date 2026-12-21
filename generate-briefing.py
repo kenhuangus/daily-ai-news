@@ -1,43 +1,39 @@
 #!/usr/bin/env python3
 """
-Daily News Briefing Generator
-Fetches news from Google News RSS and generates a professional HTML briefing.
+Daily Agentic AI News Briefing Generator
+Fetches news from Bing News RSS, extracts real article images, hosts them locally,
+and generates a professional CNN-style HTML briefing.
 """
 
+import hashlib
+import html as html_lib
 import json
 import re
 import subprocess
 import sys
 import urllib.parse
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
-import hashlib
 
 # Configuration - Focus on agentic AI news across multiple domains
+# Bing News RSS provides direct article links, real images, and descriptions
+def bing_rss(query):
+    q = urllib.parse.quote(query)
+    return f"https://www.bing.com/news/search?q={q}&qft=sortbydate%3d%221%22&format=rss"
+
 NEWS_SOURCES = [
-    # Core agentic AI
-    "https://news.google.com/rss/search?q=%22agentic+AI%22+OR+%22AI+agent%22+when:1d&hl=en-US&gl=US&ceid=US:en",
-    # Agentic AI Security
-    "https://news.google.com/rss/search?q=%22AI+agent+security%22+OR+%22agentic+AI+security%22+when:1d&hl=en-US&gl=US&ceid=US:en",
-    # Physical AI & Humanoid Robots
-    "https://news.google.com/rss/search?q=%22physical+AI%22+OR+%22humanoid+robot%22+AI+when:1d&hl=en-US&gl=US&ceid=US:en",
-    # AI for Science
-    "https://news.google.com/rss/search?q=%22AI+agent%22+science+discovery+OR+%22AI+research%22+agent+when:1d&hl=en-US&gl=US&ceid=US:en",
-    # AI Economic Impact & Commerce
-    "https://news.google.com/rss/search?q=%22AI+agent%22+economy+OR+%22agent+commerce%22+OR+%22AI+economic%22+when:1d&hl=en-US&gl=US&ceid=US:en",
-    # Enterprise & Payment
-    "https://news.google.com/rss/search?q=%22agentic+enterprise%22+OR+%22AI+payment%22+OR+%22agentic+payment%22+when:1d&hl=en-US&gl=US&ceid=US:en",
-    # Finance & Health
-    "https://news.google.com/rss/search?q=%22AI+agent%22+finance+OR+%22AI+agent%22+healthcare+when:1d&hl=en-US&gl=US&ceid=US:en",
-    # Education & Retail
-    "https://news.google.com/rss/search?q=%22AI+agent%22+education+OR+%22AI+agent%22+retail+when:1d&hl=en-US&gl=US&ceid=US:en",
-    # Personal Agents (Muse, Grok bot, Dots, Instinct, etc.)
-    "https://news.google.com/rss/search?q=%22personal+agent%22+OR+%22AI+assistant%22+OR+%22Muse+AI%22+OR+%22Grok+bot%22+when:1d&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=%22Dots+AI%22+OR+%22Instinct+AI%22+OR+%22personal+AI+agent%22+when:1d&hl=en-US&gl=US&ceid=US:en",
-    # Daily Models Update (new LLMs, diffusion models, local models, open source, world models)
-    "https://news.google.com/rss/search?q=%22new+LLM%22+OR+%22new+model%22+OR+%22diffusion+model%22+OR+%22world+model%22+AI+when:1d&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=%22open+source+model%22+OR+%22local+model%22+OR+%22AI+research%22+model+when:1d&hl=en-US&gl=US&ceid=US:en",
+    bing_rss('"agentic AI" OR "AI agent"'),
+    bing_rss('"AI agent security" OR "agentic AI security"'),
+    bing_rss('"physical AI" OR "humanoid robot" AI'),
+    bing_rss('"AI agent" science discovery OR "AI research" agent'),
+    bing_rss('"AI agent" economy OR "agent commerce" OR "AI economic"'),
+    bing_rss('"agentic enterprise" OR "AI payment" OR "agentic payment"'),
+    bing_rss('"AI agent" finance OR "AI agent" healthcare'),
+    bing_rss('"AI agent" education OR "AI agent" retail'),
+    bing_rss('"personal agent" OR "AI assistant" OR "Muse AI" OR "Grok bot"'),
+    bing_rss('"Dots AI" OR "Instinct AI" OR "personal AI agent"'),
+    bing_rss('"new LLM" OR "new model" OR "diffusion model" OR "world model" AI'),
+    bing_rss('"open source model" OR "local model" AI release'),
 ]
 
 TEMPLATE_FILE = Path(__file__).parent / "templates" / "briefing-template.html"
@@ -47,120 +43,128 @@ HEADLINES_FILE = Path(__file__).parent / "today-headlines.json"
 RETENTION_DAYS = 60  # Keep 60 days of history
 IMAGES_DIR = Path(__file__).parent / "images"
 
-def fetch_rss(url):
-    """Fetch RSS feed using curl."""
+
+def curl_get(url, timeout=30):
+    """Fetch a URL using curl, return decoded text (bytes-safe)."""
     try:
         result = subprocess.run(
-            ["curl", "-s", "--max-time", "30", url],
-            capture_output=True,
-            timeout=35
+            ["curl", "-s", "-L", "--max-time", str(timeout),
+             "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", url],
+            capture_output=True, timeout=timeout + 5
         )
-        # Decode with UTF-8, ignoring errors for problematic characters
         return result.stdout.decode('utf-8', errors='ignore')
     except Exception as e:
-        print(f"Error fetching {url}: {e}")
+        print(f"  Error fetching {url}: {e}")
         return ""
 
-def extract_titles_and_links(xml_content):
-    """Extract titles and links from RSS XML, filtering out channel titles and 'Google News'."""
-    # Extract titles
-    titles = re.findall(r'<title>(.*?)</title>', xml_content, re.DOTALL)
-    # Remove the channel title (first one) and filter out "Google News" entries
-    titles = titles[1:] if titles else []
-    # Filter out empty titles, titles starting with quotes, and "Google News" channel titles
-    titles = [t.strip() for t in titles if t.strip() and not t.startswith('"') and 'google news' not in t.lower()]
 
-    # Extract links
-    links = re.findall(r'<link>(.*?)</link>', xml_content, re.DOTALL)
-    links = links[1:] if links else []  # Remove channel link
-    links = [l.strip() for l in links if l.strip()]
+def clean_text(text):
+    """Unescape HTML entities and strip tags."""
+    text = html_lib.unescape(text or "")
+    text = re.sub(r'<[^>]+>', '', text)
+    return text.strip()
 
-    # Pair titles with links (some RSS feeds may have fewer links than titles)
-    results = []
-    for i, title in enumerate(titles):
-        link = links[i] if i < len(links) else ""
-        # Generate a brief summary based on the title
-        summary = generate_summary(title)
-        results.append({"title": title, "link": link, "summary": summary})
 
-    return results
-
-def generate_summary(title):
-    """Generate a brief summary based on the news title."""
-    # Extract key information from the title
-    # Remove common suffixes like "- BBC", "- Reuters", etc.
-    title_clean = re.sub(r'\s*-\s*[^-]+$', '', title)  # Remove " - Source" suffix
-
-    # Create a summary based on the title length
-    if len(title_clean) > 100:
-        # Truncate and add ellipsis
-        summary = title_clean[:97] + "..."
-    else:
-        summary = title_clean
-
-    return summary
-
-def generate_image_for_news(title, category):
-    """Generate a unique procedural image for each news item using Pillow."""
-    # Create a unique hash from the title to ensure consistency
-    title_hash = hashlib.md5(title.encode()).hexdigest()
-
-    # Category-specific color schemes
-    color_schemes = {
-        "Agentic AI": {"bg": (30, 58, 138), "accent": (59, 130, 246)},
-        "AI Security": {"bg": (127, 29, 29), "accent": (239, 68, 68)},
-        "Physical AI & Robotics": {"bg": (88, 28, 7), "accent": (249, 115, 22)},
-        "AI for Science": {"bg": (20, 83, 45), "accent": (34, 197, 94)},
-        "AI Economy & Commerce": {"bg": (120, 53, 15), "accent": (251, 191, 36)},
-        "Enterprise & Finance": {"bg": (30, 41, 59), "accent": (100, 116, 139)},
-        "Healthcare & Education": {"bg": (6, 78, 59), "accent": (16, 185, 129)},
-        "Personal Agents": {"bg": (76, 29, 149), "accent": (168, 85, 247)},
-        "Daily Models Update": {"bg": (15, 23, 42), "accent": (148, 163, 184)}
-    }
-
-    # Get color scheme for category
-    colors = color_schemes.get(category, {"bg": (30, 58, 138), "accent": (59, 130, 246)})
-
-    # Create image (400x300)
-    img = Image.new('RGB', (400, 300), colors["bg"])
-    draw = ImageDraw.Draw(img)
-
-    # Use hash to create unique patterns for each news item
-    hash_int = int(title_hash[:8], 16)
-
-    # Draw geometric patterns based on hash
-    for i in range(5):
-        x = (hash_int * (i + 1) * 37) % 400
-        y = (hash_int * (i + 2) * 53) % 300
-        size = 30 + (hash_int * (i + 3)) % 50
-
-        # Draw circles or rectangles
-        if (hash_int + i) % 2 == 0:
-            draw.ellipse([x-size//2, y-size//2, x+size//2, y+size//2],
-                        fill=colors["accent"], outline=None)
-        else:
-            draw.rectangle([x-size//2, y-size//2, x+size//2, y+size//2],
-                         fill=colors["accent"], outline=None)
-
-    # Draw category text at bottom
+def extract_real_url(bing_link):
+    """Extract the real article URL from a Bing apiclick redirect link."""
     try:
-        # Try to use a font, fallback to default if not available
-        font = ImageFont.truetype("arial.ttf", 20)
-    except:
-        font = ImageFont.load_default()
+        parsed = urllib.parse.urlparse(bing_link)
+        params = urllib.parse.parse_qs(parsed.query)
+        if 'url' in params:
+            return params['url'][0]
+    except Exception:
+        pass
+    return bing_link
 
-    # Add category label at bottom
-    draw.rectangle([0, 260, 400, 300], fill=colors["accent"])
-    draw.text((10, 270), category[:30], fill=(255, 255, 255), font=font)
 
-    # Convert to base64 data URI
-    import base64
-    from io import BytesIO
-    buffer = BytesIO()
-    img.save(buffer, format='PNG')
-    img_str = base64.b64encode(buffer.getvalue()).decode()
+def extract_items(xml_content):
+    """Extract news items (title, link, description, image, source) from Bing News RSS."""
+    items = []
+    for block in re.findall(r'<item>(.*?)</item>', xml_content, re.DOTALL):
+        def field(tag):
+            m = re.search(rf'<{tag}>(.*?)</{tag}>', block, re.DOTALL)
+            return clean_text(m.group(1)) if m else ""
 
-    return f"data:image/png;base64,{img_str}"
+        title = field('title')
+        link = field('link')
+        description = field('description')
+        image = field('News:Image') or field('Image')
+        source = field('News:Source') or field('source')
+
+        if not title:
+            continue
+
+        # Skip channel-level entries without a real article link
+        real_url = extract_real_url(link) if link else ""
+        if not real_url or 'bing.com' in real_url:
+            real_url = link
+
+        items.append({
+            "title": title,
+            "link": real_url,
+            "summary": description if description else title,
+            "image_src": image,
+            "source": source,
+        })
+    return items
+
+
+def download_image(image_url, title):
+    """Download a real article image and save it locally. Returns relative path or ''."""
+    if not image_url:
+        return ""
+    try:
+        IMAGES_DIR.mkdir(exist_ok=True)
+        date_prefix = datetime.now().strftime("%Y-%m-%d")
+        url_hash = hashlib.md5(image_url.encode()).hexdigest()[:12]
+        ext = ".jpg"
+        if ".png" in image_url.lower():
+            ext = ".png"
+        filename = f"{date_prefix}_{url_hash}{ext}"
+        filepath = IMAGES_DIR / filename
+
+        if filepath.exists() and filepath.stat().st_size > 1000:
+            return f"images/{filename}"
+
+        result = subprocess.run(
+            ["curl", "-s", "-L", "--max-time", "20",
+             "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+             "-o", str(filepath), image_url],
+            capture_output=True, timeout=25
+        )
+        # Validate: must be a real image of reasonable size
+        if not filepath.exists() or filepath.stat().st_size < 2000:
+            if filepath.exists():
+                filepath.unlink()
+            return ""
+        with open(filepath, 'rb') as f:
+            magic = f.read(4)
+        if magic[:3] != b'\xff\xd8\xff' and magic[:4] != b'\x89PNG':
+            filepath.unlink()
+            return ""
+        return f"images/{filename}"
+    except Exception:
+        return ""
+
+
+def fetch_og_image(article_url):
+    """Fallback: try to grab og:image from the article page itself."""
+    if not article_url or 'bing.com' in article_url:
+        return ""
+    page = curl_get(article_url, timeout=15)
+    m = re.search(r'property=["\']og:image["\'][^>]*content=["\']([^"\']+)', page)
+    if not m:
+        m = re.search(r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image', page)
+    if not m:
+        return ""
+    img_url = m.group(1)
+    if img_url.startswith('//'):
+        img_url = 'https:' + img_url
+    elif img_url.startswith('/'):
+        base = urllib.parse.urlparse(article_url)
+        img_url = f"{base.scheme}://{base.netloc}{img_url}"
+    return img_url
+
 
 def categorize_news(news_items):
     """Categorize news into agentic AI domains. Returns at least 20 items total."""
@@ -185,43 +189,34 @@ def categorize_news(news_items):
     finance_keywords = ["finance", "banking", "trading", "investment", "financial", "fintech"]
     health_keywords = ["health", "healthcare", "medical", "doctor", "hospital", "patient", "education", "learning", "school"]
     personal_keywords = ["personal agent", "muse", "grok bot", "dots", "instinct", "assistant", "consumer", "lifestyle"]
-    models_keywords = ["new model", "llm", "diffusion model", "local model", "open source model", "world model", "model release", "model update", "model research"]
+    models_keywords = ["new model", "llm", "diffusion model", "local model", "open source model", "open-source model", "world model", "model release", "model update", "model research"]
 
     for item in news_items:
         title = item["title"]
         title_lower = title.lower()
+        # Include the summary in keyword matching for better categorization
+        text = (title_lower + " " + item.get("summary", "").lower())
 
-        # Check each category in priority order
-        if any(kw in title_lower for kw in agentic_keywords):
-            item["image_url"] = generate_image_for_news(title, "Agentic AI")
+        if any(kw in text for kw in agentic_keywords):
             categories["Agentic AI"].append(item)
-        elif any(kw in title_lower for kw in security_keywords):
-            item["image_url"] = generate_image_for_news(title, "AI Security")
+        elif any(kw in text for kw in security_keywords):
             categories["AI Security"].append(item)
-        elif any(kw in title_lower for kw in physical_keywords):
-            item["image_url"] = generate_image_for_news(title, "Robotics")
+        elif any(kw in text for kw in physical_keywords):
             categories["Physical AI & Robotics"].append(item)
-        elif any(kw in title_lower for kw in science_keywords):
-            item["image_url"] = generate_image_for_news(title, "Science")
-            categories["AI for Science"].append(item)
-        elif any(kw in title_lower for kw in economy_keywords):
-            item["image_url"] = generate_image_for_news(title, "Economy")
-            categories["AI Economy & Commerce"].append(item)
-        elif any(kw in title_lower for kw in finance_keywords):
-            item["image_url"] = generate_image_for_news(title, "Finance")
-            categories["Enterprise & Finance"].append(item)
-        elif any(kw in title_lower for kw in health_keywords):
-            item["image_url"] = generate_image_for_news(title, "Healthcare")
-            categories["Healthcare & Education"].append(item)
-        elif any(kw in title_lower for kw in models_keywords):
-            item["image_url"] = generate_image_for_news(title, "Models")
+        elif any(kw in text for kw in models_keywords):
             categories["Daily Models Update"].append(item)
-        elif any(kw in title_lower for kw in personal_keywords):
-            item["image_url"] = generate_image_for_news(title, "Personal Agents")
+        elif any(kw in text for kw in science_keywords):
+            categories["AI for Science"].append(item)
+        elif any(kw in text for kw in economy_keywords):
+            categories["AI Economy & Commerce"].append(item)
+        elif any(kw in text for kw in finance_keywords):
+            categories["Enterprise & Finance"].append(item)
+        elif any(kw in text for kw in health_keywords):
+            categories["Healthcare & Education"].append(item)
+        elif any(kw in text for kw in personal_keywords):
             categories["Personal Agents"].append(item)
         else:
             # Default to Agentic AI if unclear
-            item["image_url"] = generate_image_for_news(title, "AI Technology")
             categories["Agentic AI"].append(item)
 
     # Get top items from each category, ensuring at least 20 total
@@ -233,18 +228,37 @@ def categorize_news(news_items):
             result[category] = items[:4]
             total += len(result[category])
 
-    # If we still don't have 20, fill from the largest category
+    # If we still don't have 20, fill from the largest categories
     if total < 20:
         for category, items in categories.items():
             if total >= 20:
                 break
-            # Add more items from this category if available
             current_count = len(result.get(category, []))
             if len(items) > current_count:
                 result[category] = items[:current_count + (20 - total)]
                 total = sum(len(v) for v in result.values())
 
     return result
+
+
+def attach_images(categories):
+    """Download real images for each selected news item. Reports success rate."""
+    total = 0
+    with_image = 0
+    for category, items in categories.items():
+        for item in items:
+            total += 1
+            img_path = download_image(item.get("image_src", ""), item["title"])
+            if not img_path and item.get("link"):
+                # Fallback: try og:image from the article page
+                og = fetch_og_image(item["link"])
+                img_path = download_image(og, item["title"])
+            item["image_url"] = img_path
+            if img_path:
+                with_image += 1
+    print(f"Images: {with_image}/{total} news items got real article images")
+    return categories
+
 
 def generate_html(categories):
     """Generate HTML from template and categories."""
@@ -270,6 +284,7 @@ def generate_html(categories):
             link = item.get("link", "")
             image_url = item.get("image_url", "")
             summary = item.get("summary", "")
+            source = item.get("source", "")
 
             # Make title a clickable link if link exists
             if link:
@@ -277,14 +292,19 @@ def generate_html(categories):
             else:
                 title_html = title
 
+            # Only render an image tag when a real image was extracted
+            img_html = f'<img src="{image_url}" alt="{title}" class="news-image" loading="lazy">' if image_url else ""
+
+            source_html = f' &middot; {source}' if source else ""
+
             cards_html += f"""
       <div class="news-card">
-        <img src="{image_url}" alt="{title}" class="news-image" loading="lazy">
+        {img_html}
         <h3>{title_html}</h3>
         <p class="news-summary">{summary}</p>
         <div class="meta">
           <span class="badge">{category}</span>
-          <span>{today}</span>
+          <span>{today}{source_html}</span>
         </div>
       </div>"""
 
@@ -306,14 +326,20 @@ def generate_html(categories):
 
     return html
 
+
 def save_to_archive(html, date_short):
-    """Save HTML to archive with date-based filename."""
+    """Save HTML to archive with date-based filename.
+
+    Archive pages live in a subdirectory, so image paths get ../ prefix.
+    """
     ARCHIVE_DIR.mkdir(exist_ok=True)
+    archive_html = html.replace('src="images/', 'src="../images/')
     archive_file = ARCHIVE_DIR / f"briefing-{date_short}.html"
     with open(archive_file, 'w', encoding='utf-8') as f:
-        f.write(html)
+        f.write(archive_html)
     print(f"Archived: {archive_file}")
     return archive_file
+
 
 def generate_archive_index():
     """Generate an HTML index page listing all archived briefings with navigation."""
@@ -329,17 +355,16 @@ def generate_archive_index():
     # Build navigation HTML
     nav_html = ""
     if len(archive_files) > 1:
-        # Find the newest and oldest
         newest = archive_files[0]
         oldest = archive_files[-1]
 
         nav_html = f"""
   <div style="display: flex; justify-content: space-between; margin: 24px 0; gap: 16px;">
     <a href="../{newest.name}" style="flex: 1; padding: 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 20px;">
-      ← Latest News
+      Latest News
     </a>
     <a href="../{oldest.name}" style="flex: 1; padding: 16px; background: #64748b; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 20px;">
-      Oldest News →
+      Oldest News
     </a>
   </div>
 """
@@ -357,7 +382,6 @@ def generate_archive_index():
     --body: #334155;
     --muted: #64748b;
     --accent: #2563eb;
-    --accent-soft: #eff6ff;
     --line: #e2e8f0;
     --bg: #f6f8fb;
     --card: #ffffff;
@@ -385,12 +409,6 @@ def generate_archive_index():
     border-radius: 12px;
     padding: 20px 24px;
     margin-bottom: 16px;
-    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
-    transition: transform .2s, box-shadow .2s;
-  }}
-  .archive-item:hover {{
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(15,23,42,0.1);
   }}
   .archive-item a {{
     color: var(--accent);
@@ -408,24 +426,22 @@ def generate_archive_index():
     font-size: 18px;
     font-weight: 600;
   }}
-  .back-link:hover {{ text-decoration: underline; }}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="container">
-    <h1>📰 Agentic AI News Archive</h1>
+    <h1>Agentic AI News Archive</h1>
     <p>Browse past daily briefings</p>
   </div>
 </header>
 <main class="container">
-  <a href="../latest.html" class="back-link">← Back to Today's Briefing</a>
+  <a href="../latest.html" class="back-link">Back to Today's Briefing</a>
   {nav_html}
   <div class="archive-list">
 """
 
     for archive_file in archive_files:
-        # Extract date from filename (briefing-2026-12-21.html)
         date_str = archive_file.stem.replace("briefing-", "")
         try:
             date_obj = datetime.strptime(date_str, "%Y-%m-%d")
@@ -439,7 +455,6 @@ def generate_archive_index():
       <div class="archive-date">Published: {display_date}</div>
     </div>"""
 
-    # Add bottom navigation
     bottom_nav = ""
     if len(archive_files) > 1:
         newest = archive_files[0]
@@ -447,10 +462,10 @@ def generate_archive_index():
         bottom_nav = f"""
   <div style="display: flex; justify-content: space-between; margin: 24px 0; gap: 16px;">
     <a href="../{newest.name}" style="flex: 1; padding: 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 18px;">
-      ← Latest News
+      Latest News
     </a>
     <a href="../{oldest.name}" style="flex: 1; padding: 16px; background: #64748b; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 18px;">
-      Oldest News →
+      Oldest News
     </a>
   </div>"""
 
@@ -461,37 +476,42 @@ def generate_archive_index():
 </body>
 </html>"""
 
-    # Write index file
     index_file = ARCHIVE_DIR / "index.html"
     with open(index_file, 'w', encoding='utf-8') as f:
         f.write(index_html)
 
     print(f"Archive index generated: {index_file}")
 
-def cleanup_old_archives():
-    """Remove archived files older than RETENTION_DAYS."""
-    if not ARCHIVE_DIR.exists():
-        return
 
-    cutoff_date = datetime.now() - __import__('datetime').timedelta(days=RETENTION_DAYS)
-    removed_count = 0
+def cleanup_old_files():
+    """Remove archived briefings and their images older than RETENTION_DAYS."""
+    cutoff_date = datetime.now() - timedelta(days=RETENTION_DAYS)
+    removed = 0
 
-    for archive_file in ARCHIVE_DIR.glob("briefing-*.html"):
-        # Extract date from filename
-        date_str = archive_file.stem.replace("briefing-", "")
-        try:
-            file_date = datetime.strptime(date_str, "%Y-%m-%d")
-            if file_date < cutoff_date:
-                archive_file.unlink()
-                removed_count += 1
-                print(f"Removed old archive: {archive_file.name}")
-        except:
-            pass  # Skip files with invalid dates
+    if ARCHIVE_DIR.exists():
+        for archive_file in ARCHIVE_DIR.glob("briefing-*.html"):
+            date_str = archive_file.stem.replace("briefing-", "")
+            try:
+                file_date = datetime.strptime(date_str, "%Y-%m-%d")
+                if file_date < cutoff_date:
+                    archive_file.unlink()
+                    removed += 1
+            except:
+                pass
 
-    if removed_count > 0:
-        print(f"Cleaned up {removed_count} old archives (keeping last {RETENTION_DAYS} days)")
-    else:
-        print(f"No old archives to clean up")
+    # Clean up old images (filenames start with YYYY-MM-DD)
+    if IMAGES_DIR.exists():
+        for img_file in IMAGES_DIR.glob("*.*"):
+            date_str = img_file.name[:10]
+            try:
+                file_date = datetime.strptime(date_str, "%Y-%m-%d")
+                if file_date < cutoff_date:
+                    img_file.unlink()
+            except:
+                pass
+
+    print(f"Cleanup done ({removed} old briefings removed)")
+
 
 def main():
     print("Generating daily agentic AI news briefing...")
@@ -499,11 +519,10 @@ def main():
     # Fetch news from all sources
     all_news = []
     for url in NEWS_SOURCES:
-        print(f"Fetching: {url}")
-        xml = fetch_rss(url)
-        news_items = extract_titles_and_links(xml)
-        all_news.extend(news_items)
-        print(f"   Found {len(news_items)} headlines")
+        xml = curl_get(url)
+        items = extract_items(xml)
+        all_news.extend(items)
+        print(f"  Found {len(items)} items from {urllib.parse.quote(urllib.parse.urlparse(url).query[:60])}")
 
     # Remove duplicates while preserving order (by title)
     seen = set()
@@ -523,6 +542,10 @@ def main():
     print("Categorizing news...")
     categories = categorize_news(unique_news)
 
+    # Download real article images for selected items
+    print("Extracting images from news sources...")
+    categories = attach_images(categories)
+
     # Generate HTML
     print("Generating HTML...")
     html = generate_html(categories)
@@ -540,8 +563,8 @@ def main():
     # Generate archive index
     generate_archive_index()
 
-    # Clean up old archives
-    cleanup_old_archives()
+    # Clean up old files
+    cleanup_old_files()
 
     # Save headlines for database check (just titles)
     headlines = [item["title"] for item in unique_news[:15]]
@@ -549,6 +572,8 @@ def main():
         json.dump(headlines, f, indent=2, ensure_ascii=False)
 
     print(f"Headlines saved: {HEADLINES_FILE}")
+    print("Done.")
+
 
 if __name__ == "__main__":
     main()

@@ -121,24 +121,28 @@ def generate_html(categories):
 
             # Make title a clickable link if link exists
             if link:
-                title_html = f'<a href="{link}" target="_blank" style="color: inherit; text-decoration: none;">{title}</a>'
+                title_html = f'<a href="{link}" target="_blank">{title}</a>'
             else:
                 title_html = title
 
             cards_html += f"""
-      <div class="card">
+      <div class="news-card">
         <h3>{title_html}</h3>
-        <div class="badge"><span class="date">{today}</span></div>
+        <div class="meta">
+          <span class="badge">{category}</span>
+          <span>{today}</span>
+        </div>
       </div>"""
 
         sections_html += f"""
-  <section class="theme" id="section-{i}">
-    <div class="theme-head">
-      <span class="no">Theme {i}</span>
-      <h2>{category}</h2>
+  <div class="section-header" id="section-{i}">
+    <div class="container">
+      <h2><span class="category-num">{i}</span>{category}</h2>
     </div>
+  </div>
+  <div class="news-grid">
     {cards_html}
-  </section>"""
+  </div>"""
 
     # Replace placeholders in template
     html = template.replace("{{DATE}}", today)

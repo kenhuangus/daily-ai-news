@@ -21,7 +21,7 @@
     background: var(--bg);
     color: var(--body);
     line-height: 1.6;
-    font-size: 24px;
+    font-size: 18px;
   }
   .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
   .hero {
@@ -29,8 +29,8 @@
     color: #fff;
     padding: 48px 0 36px;
   }
-  .hero h1 { font-size: 64px; line-height: 1.15; font-weight: 800; }
-  .hero p { font-size: 28px; color: #cbd5e1; margin-top: 12px; }
+  .hero h1 { font-size: 48px; line-height: 1.15; font-weight: 800; }
+  .hero p { font-size: 22px; color: #cbd5e1; margin-top: 12px; }
   .archive-list { margin: 36px 0; }
   .archive-item {
     background: var(--card);
@@ -48,17 +48,17 @@
   .archive-item a {
     color: var(--accent);
     text-decoration: none;
-    font-size: 28px;
+    font-size: 22px;
     font-weight: 700;
   }
   .archive-item a:hover { text-decoration: underline; }
-  .archive-date { color: var(--muted); font-size: 20px; margin-top: 8px; }
+  .archive-date { color: var(--muted); font-size: 16px; margin-top: 8px; }
   .back-link {
     display: inline-block;
     margin: 24px 0;
     color: var(--accent);
     text-decoration: none;
-    font-size: 24px;
+    font-size: 18px;
     font-weight: 600;
   }
   .back-link:hover { text-decoration: underline; }
@@ -68,11 +68,21 @@
 <header class="hero">
   <div class="container">
     <h1>📰 Agentic AI News Archive</h1>
-    <p>Browse past daily briefings (last 60 days)</p>
+    <p>Browse past daily briefings</p>
   </div>
 </header>
 <main class="container">
   <a href="../latest.html" class="back-link">← Back to Today's Briefing</a>
+  
+  <div style="display: flex; justify-content: space-between; margin: 24px 0; gap: 16px;">
+    <a href="../briefing-2026-12-21.html" style="flex: 1; padding: 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 20px;">
+      ← Latest News
+    </a>
+    <a href="../briefing-2026-12-20.html" style="flex: 1; padding: 16px; background: #64748b; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 20px;">
+      Oldest News →
+    </a>
+  </div>
+
   <div class="archive-list">
 
     <div class="archive-item">
@@ -83,6 +93,15 @@
       <a href="briefing-2026-12-20.html">Agentic AI News - December 20, 2026</a>
       <div class="archive-date">Published: December 20, 2026</div>
     </div>
+  </div>
+  
+  <div style="display: flex; justify-content: space-between; margin: 24px 0; gap: 16px;">
+    <a href="../briefing-2026-12-21.html" style="flex: 1; padding: 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 18px;">
+      ← Latest News
+    </a>
+    <a href="../briefing-2026-12-20.html" style="flex: 1; padding: 16px; background: #64748b; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 18px;">
+      Oldest News →
+    </a>
   </div>
 </main>
 </body>

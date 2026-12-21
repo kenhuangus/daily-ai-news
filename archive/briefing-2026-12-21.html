@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Agentic AI News · December 21, 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23cc0000' width='100' height='100' rx='8'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-weight='bold' font-family='Arial'%3EAI%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --primary: #cc0000;
+    --primary-dark: #990000;
+    --ink: #0c0c0c;
+    --body: #2c2c2c;
+    --muted: #666666;
+    --line: #e0e0e0;
+    --bg: #f5f5f5;
+    --card: #ffffff;
+    --accent: #0066cc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    line-height: 1.5;
+    font-size: 16px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* Breaking News Banner */
+  .breaking-bar {
+    background: var(--primary);
+    color: white;
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .breaking-bar .container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .breaking-label {
+    background: white;
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-weight: 800;
+  }
+
+  /* Substack Banner */
+  .substack-banner {
+    background: #ff6b35;
+    color: white;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .substack-banner .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .substack-link {
+    background: white;
+    color: #ff6b35;
+    padding: 6px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .2s;
+  }
+  .substack-link:hover {
+    transform: scale(1.05);
+  }
+
+  /* Header */
+  .site-header {
+    background: white;
+    border-bottom: 3px solid var(--primary);
+    padding: 20px 0;
+  }
+  .site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -1px;
+  }
+  .logo span { color: var(--ink); }
+  .header-meta {
+    text-align: right;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .header-meta .date { font-weight: 600; color: var(--ink); }
+
+  /* Navigation */
+  .main-nav {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .main-nav .container {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .main-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 18px;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+  }
+  .main-nav a:hover {
+    background: #f8f8f8;
+    border-bottom-color: var(--primary);
+  }
+  .main-nav .archive-link {
+    margin-left: auto;
+    background: var(--primary);
+    color: white;
+    border-radius: 4px;
+    margin: 8px 0;
+    padding: 8px 16px;
+  }
+  .main-nav .archive-link:hover {
+    background: var(--primary-dark);
+  }
+
+  /* Hero Section */
+  .hero-section {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: white;
+    padding: 50px 0;
+    border-bottom: 4px solid var(--primary);
+  }
+  .hero-section h1 {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+  .hero-section .tagline {
+    font-size: 20px;
+    color: #cccccc;
+    margin-bottom: 8px;
+  }
+  .hero-section .byline {
+    font-size: 16px;
+    color: #999999;
+    font-style: italic;
+  }
+
+  /* Stats Bar */
+  .stats-bar {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+  }
+  .stats-bar .container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .stat-item {
+    text-align: center;
+  }
+  .stat-item .number {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .stat-item .label {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  /* Section Headers */
+  .section-header {
+    background: var(--ink);
+    color: white;
+    padding: 12px 0;
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .section-header .category-num {
+    background: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-right: 12px;
+    font-size: 18px;
+  }
+
+  /* News Cards */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .news-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  }
+  .news-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .news-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    padding: 20px 20px 12px;
+    margin: 0;
+  }
+  .news-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .news-card h3 a:hover {
+    color: var(--primary);
+  }
+  .news-summary {
+    font-size: 15px;
+    color: var(--body);
+    line-height: 1.5;
+    padding: 0 20px 12px;
+    margin: 0;
+  }
+  .news-card .meta {
+    padding: 0 20px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .news-card .badge {
+    background: var(--primary);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--ink);
+    color: white;
+    padding: 40px 0;
+    margin-top: 60px;
+  }
+  .site-footer .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+  .footer-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .footer-section p,
+  .footer-section a {
+    font-size: 14px;
+    color: #cccccc;
+    text-decoration: none;
+    line-height: 1.8;
+  }
+  .footer-section a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    background: #000000;
+    padding: 20px 0;
+    margin-top: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #999999;
+  }
+
+  @media (max-width: 768px) {
+    .hero-section h1 { font-size: 32px; }
+    .news-grid { grid-template-columns: 1fr; }
+    .main-nav { font-size: 13px; }
+    .main-nav a { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="breaking-bar">
+  <div class="container">
+    <span class="breaking-label">BREAKING</span>
+    <span>Daily Agentic AI News — Updated December 21, 2026</span>
+  </div>
+</div>
+
+<div class="substack-banner">
+  <div class="container">
+    <span>📰 For Detailed Analysis of Daily News, visit my Substack: </span>
+    <a href="https://kenhuangus.substack.com/" target="_blank" class="substack-link">Subscribe Now →</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="#" class="logo">DAILY<span>AI</span>NEWS</a>
+    <div class="header-meta">
+      <div class="date">December 21, 2026</div>
+      <div>Brought to you by Distributedapps.ai</div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <a href="#section-1">Agentic AI</a>
+    <a href="#section-2">AI Security</a>
+    <a href="#section-3">Physical AI</a>
+    <a href="#section-4">AI Science</a>
+    <a href="#section-5">AI Economy</a>
+    <a href="#section-6">Enterprise</a>
+    <a href="#section-7">Healthcare</a>
+    <a href="#section-8">Personal Agents</a>
+    <a href="archive/index.html" class="archive-link">Archive</a>
+  </div>
+</nav>
+
+<section class="hero-section">
+  <div class="container">
+    <h1>Today's Agentic AI News</h1>
+    <p class="tagline">28 top stories covering the latest in artificial intelligence</p>
+    <p class="byline">Updated daily at 12:00 PM ET (Mon-Sat)</p>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="container">
+    <div class="stat-item">
+      <div class="number">28</div>
+      <div class="label">Stories Covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="number">5</div>
+      <div class="label">News Categories</div>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+
+  
+  <div class="section-header" id="section-1">
+    <div class="container">
+      <h2><span class="category-num">1</span>Agentic AI</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/AI%20Technology%3A%20Every%20agent%20action%20has%20price%20now.%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Every agent action has a price now. Your architecture decides how many you pay for. - VentureBeat" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/" target="_blank">Every agent action has a price now. Your architecture decides how many you pay for. - VentureBeat</a></h3>
+        <p class="news-summary">Every agent action has a price now. Your architecture decides how many you pay for.</p>
+        <div class="meta">
+          <span class="badge">Agentic AI</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Agentic%20AI%3A%20OpenAI%20halts%20AI%20agent%20experiment%20after%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="OpenAI halts AI agent experiment after agents pursue own goals - Global Banking &amp; Finance Review" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQeU9Ba1RpU2lIZ2JzTEJ4S2d4VE1hNDJUTFdZS0dIR0tmYW11dzJjbVQwb3VjaEdHQzVVT3Y1UTBXU01HN2FkS3N0SUp4ald6czcwVUlHekJ5cC1CSHVHYUNlUXFzbGZmeEJFZng3cXFfS3A2eGdsUWVnZDV3OE0xREkzSDd0Zmc1dzhYbVdsOFRCQTFkZDQyV2QxQjgxVHYxalBuMjY2SDlkc0RWUmhTYVZRZ3R0QQ?oc=5" target="_blank">OpenAI halts AI agent experiment after agents pursue own goals - Global Banking &amp; Finance Review</a></h3>
+        <p class="news-summary">OpenAI halts AI agent experiment after agents pursue own goals</p>
+        <div class="meta">
+          <span class="badge">Agentic AI</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Agentic%20AI%3A%20Best%20AI%20Agent%20Frameworks%202026%3A%20LangGraph%2C%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra - MarkTechPost" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPQkxoTjFGSmZ1N0RTU0daTmxZVVNJTmsxMDRtcVlTZEFOaUdJS21PWkh0alVhUlJLRHdCNmJzaC1oRUVKcVlHS29vbmdrV3ZGa1dXRGxsdXplam1zWkdXUlZyWkF2Nk5TQzFVWjlrOWJrdUw3bnFOTGNkZnNKY05rSU5WdWo2SVlfMkFXODNwNU5TRWJEeF9iSTJvVEJrQQ?oc=5" target="_blank">Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra - MarkTechPost</a></h3>
+        <p class="news-summary">Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra</p>
+        <div class="meta">
+          <span class="badge">Agentic AI</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Agentic%20AI%3A%20Who%27s%20Control%3F%20Agentic%20AI%20Next%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Who's in Control? Agentic AI and the Next Chapter of Banking - Financial IT" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTFBwRXBJZ0tFRHpzdlBEMmlzU0w1RGFoZWl3M2QzdlFycWRkQjJzWUlsazVEdkV2eXNzMGJlLUJHeXRoaHZaV2E1T3dpU1J3Z2pVSDJ4Ni1xXzBnRVZFYmhnVzVkTVZhM1hNQlp5Vko4MGh2MlnSAXNBVV95cUxQcEVwSWdLRUR6c3ZQRDJpc1NMNURhaGVpdzNkM3ZRcnFkZEIyc1lJbGs1RHZFdnlzczBiZS1CR3l0aGh2WldhNU93aVNSd2dqVUgyeDYtcV8wZ0VWRWJoZ1c1ZE1WYTNYTUJaeVZKODBodjJZ?oc=5" target="_blank">Who's in Control? Agentic AI and the Next Chapter of Banking - Financial IT</a></h3>
+        <p class="news-summary">Who's in Control? Agentic AI and the Next Chapter of Banking</p>
+        <div class="meta">
+          <span class="badge">Agentic AI</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-2">
+    <div class="container">
+      <h2><span class="category-num">2</span>AI Security</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/AI%20Security%3A%20Microsoft%E2%80%99s%20Nadella%20warns%20AI%20cyberattacks%20threaten%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Microsoft’s Nadella warns AI cyberattacks threaten to impose ‘permanent tax’ on global economy - Seeking Alpha" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNTTJfM1RUbWpDaWlxY1BESXU3NHllQUpOU29ZeVlCWGszNnQ2bmppVGFvV2hTc1Y5RVN4VnJaczFFSTZXQ2tjbHMtQWljajFuV1dhQzNDdTBFZTNxbndxT2lLZHRDakk1WklZWFVsOW9RWWVuSFlENUxkUG5MZkZZd2Nub0lmWVRCM2N3d1ZBbWdVckFRZjlTbEVLM0dtWTZHd0plWA?oc=5" target="_blank">Microsoft’s Nadella warns AI cyberattacks threaten to impose ‘permanent tax’ on global economy - Seeking Alpha</a></h3>
+        <p class="news-summary">Microsoft’s Nadella warns AI cyberattacks threaten to impose ‘permanent tax’ on global economy</p>
+        <div class="meta">
+          <span class="badge">AI Security</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/AI%20Security%3A%20AI%20is%20causing%20security%20crisis.%20Isn%E2%80%99t%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="AI is causing a security crisis. Isn’t that the tech bosses’ fault? - The Telegraph" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5IWlgxZnBBOWd1cDBFZ1F3OU9XeW9rbzJMakZINEVvMG1yWWd5ZVJ1Rlp3WTJjc1R6am1xYkFTLUx3YVFiUFJvbmM0dUpaT19iTUJtMlJRV0pzeVE?oc=5" target="_blank">AI is causing a security crisis. Isn’t that the tech bosses’ fault? - The Telegraph</a></h3>
+        <p class="news-summary">AI is causing a security crisis. Isn’t that the tech bosses’ fault?</p>
+        <div class="meta">
+          <span class="badge">AI Security</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/AI%20Security%3A%20AI%20May%20Shift%20Cybersecurity%20Balance%20Toward%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="AI May Shift Cybersecurity Balance Toward Hackers, Microsoft CEO Says - Mena FN" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQVmJhZlYzc1g1eDhOQzlCRTdSUXRJSWZQYWItVDhQS2R2ZlRvZThLaHc5UVdseDBGbXkyQzZ3UlM3N0xEMU1BdnZVRjBMREhzeTNCbGlmUmNqcHIxZEo0cDdVXzRvX2daZnFQN0FnRTRjeC1RcG1rZjhXS3hFc3YzSkFDUWZDQzlLRzRYOTIyRHdJaGdLd0E?oc=5" target="_blank">AI May Shift Cybersecurity Balance Toward Hackers, Microsoft CEO Says - Mena FN</a></h3>
+        <p class="news-summary">AI May Shift Cybersecurity Balance Toward Hackers, Microsoft CEO Says</p>
+        <div class="meta">
+          <span class="badge">AI Security</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/AI%20Security%3A%20Nifty%20needs%20breach%2026%2C150%20next%20leg%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Nifty needs to breach 26,150 for next leg of rally: Experts - The Hawk" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPalBiSXZkTk9OQmtiVWFoRnJ5RHY3b2F6cHJvZVVENV9rTS15ZWxfOXZtbjlVdFdMTUZrelczZlJGR0VuUVdERnY2VjZvMVFUdEtOd1FwQnF5TUhnOU5TSTc5Rk1NTS1oenNCSGJxTmQ4UHcyeHBtcWZYdVVYVjhtOUhSOWp0a0VrWTYtR211QTlVOEVWUW0yUjFOT05UZF80cFZXT3F6NXF6b1BuUy0wYm1VM2V3VlBJcWdmaw?oc=5" target="_blank">Nifty needs to breach 26,150 for next leg of rally: Experts - The Hawk</a></h3>
+        <p class="news-summary">Nifty needs to breach 26,150 for next leg of rally: Experts</p>
+        <div class="meta">
+          <span class="badge">AI Security</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-3">
+    <div class="container">
+      <h2><span class="category-num">3</span>Physical AI & Robotics</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Robotics%3A%20Doozy%20Robotics%20scale%20physical%20AI%20workforce%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Doozy Robotics to scale physical AI workforce worldwide - The Robot Report" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/" target="_blank">Doozy Robotics to scale physical AI workforce worldwide - The Robot Report</a></h3>
+        <p class="news-summary">Doozy Robotics to scale physical AI workforce worldwide</p>
+        <div class="meta">
+          <span class="badge">Physical AI & Robotics</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Robotics%3A%20Physical%20AI%2010%25%20EBIT%20ambition%20-%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Physical AI and the 10% EBIT ambition - Deloitte" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxOa3pfQk5sdVBONVZaSFhJbTNXbWVUaG1aMzhMZTVwM1g4eVR6Zy1pSDJoZ0lISnZhd2xiQlVIR0t2cXk4U2RabXBSYXE2bC0weEJkZllWbks4bFVTTVVYUkN6ZTlBX2FBNHR0YjZQc1pqTkdvQU93Zi1haXFtM05YRm9YRzVVLUEyZDB6ME1B?oc=5" target="_blank">Physical AI and the 10% EBIT ambition - Deloitte</a></h3>
+        <p class="news-summary">Physical AI and the 10% EBIT ambition</p>
+        <div class="meta">
+          <span class="badge">Physical AI & Robotics</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Robotics%3A%20Physical%20AI%20Next%20Phase%20Warehouse%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Physical AI and the Next Phase of Warehouse Automation: What Operators Should Evaluate in 2027 - Material Handling &amp; Logistics" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxQanpzU0ZYRWkyVGh4ZzdIWDdNbHZ6Nm9vYWpwamp5SG1XZGU2aGE5NFRHeTdZSHlSUGhZb3AyTllpX2E4RWt0bzE4aFJoWWdQa3J4UklndXQ3VkNIdTV5bk9faENzQ2NtbjBGQ2ZQOWE3cnRDYlZsMmhhWHNnNEdPVTdHYk1kUQ?oc=5" target="_blank">Physical AI and the Next Phase of Warehouse Automation: What Operators Should Evaluate in 2027 - Material Handling &amp; Logistics</a></h3>
+        <p class="news-summary">Physical AI and the Next Phase of Warehouse Automation: What Operators Should Evaluate in 2027</p>
+        <div class="meta">
+          <span class="badge">Physical AI & Robotics</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Robotics%3A%20South%20Korea%E2%80%99s%20Science%20Ministry%20Prioritizes%20Physical%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="South Korea’s Science Ministry Prioritizes Physical AI Field Deployment - Unite.AI" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxNTWVhZ1hLemtrenJDNkNpV2lYekNFcW4xUkxVajZKUGlodVZhUTBCcElDOVAtaWQxTnlWYzVKNDR6cGpkeW81Zl94dXFmckFob3ZSSC1zV1YxdVNmaW54NkxxeUIwbXN2Nmo2eGQ5cTRnMm9yVmxDN1h1bXlLUUJJNFF6QlhoUHJ6V3U3U0VHcnhDYmJqVGh4c09pbGRYc08zZnJkZlpvNzEyX1lwYlhpNU1pb2dJYnlDOFJrVEJNbHd2YmE0WGJJaGRWS2NVOFdXbm9FTENmdVFwcXFDNkhvT3lETjJhOC1JRVROZQ?oc=5" target="_blank">South Korea’s Science Ministry Prioritizes Physical AI Field Deployment - Unite.AI</a></h3>
+        <p class="news-summary">South Korea’s Science Ministry Prioritizes Physical AI Field Deployment</p>
+        <div class="meta">
+          <span class="badge">Physical AI & Robotics</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-4">
+    <div class="container">
+      <h2><span class="category-num">4</span>AI for Science</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Science%3A%20AI%20completed%20all%2022%20courses%3A%20Techie%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="AI completed all 22 courses: Techie earns 'real' college degree without studying for a single... - Moneycontrol.com" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMiQkFVX3lxTE5WTWNab01wdjlVRHlGYWpVbG5rOXhpUFo2VGdEcWx5QkZhNGxXUllDMDFZaFRCQ1ptSk5VSkl5NjREUQ?oc=5" target="_blank">AI completed all 22 courses: Techie earns 'real' college degree without studying for a single... - Moneycontrol.com</a></h3>
+        <p class="news-summary">AI completed all 22 courses: Techie earns 'real' college degree without studying for a single...</p>
+        <div class="meta">
+          <span class="badge">AI for Science</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Science%3A%20METI-backed%20Noetra%20Develops%20Two%20Japan-made%20Large%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="METI-backed Noetra Develops Two Japan-made Large Language Models for Corporate Research Work - BigGo Finance" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMijwFBVV95cUxPVDFiMzBzb040d0hVYnk0b2pDRE5vMWlyaUdXQmJ5WDBMdlE3NmZkQ0VWZVNMMGJ0WEtkNE1XZ2hmWTN6SHJjdWNXYWlxN2Y4QXRqc2RYd0ZBSnl0NVpibWNWcnRoUjNQaU44NDQycWR1SF9YUVhuVktVaXF3aml2WnhzT2h0MFY1WVZMWmxlWQ?oc=5" target="_blank">METI-backed Noetra Develops Two Japan-made Large Language Models for Corporate Research Work - BigGo Finance</a></h3>
+        <p class="news-summary">METI-backed Noetra Develops Two Japan-made Large Language Models for Corporate Research Work</p>
+        <div class="meta">
+          <span class="badge">AI for Science</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Science%3A%20Anthropic%20Study%20Finds%20Claude%20Agent%20Teams%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Anthropic Study Finds Claude Agent Teams Repeat Org Failures - Emergent" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQa3B0dmdyWFdESFZha3JuNktXSDhCaDBVY2N3cEVueUpyLUhrSS0tRkxaMndDLVVQdFhuZUY5SjFIeEtjdUN0X1d0cVdlRElSUkNHaU5yMkRPVXFBRmEwSnd0ZmlIYlZ4YldVT0RFdWhHMEhHSEF3M3BoUDBiMXE3QnNKckxUd2MtME13eXlUd3R0eXkweDA2RnNid3ptNjBQ?oc=5" target="_blank">Anthropic Study Finds Claude Agent Teams Repeat Org Failures - Emergent</a></h3>
+        <p class="news-summary">Anthropic Study Finds Claude Agent Teams Repeat Org Failures</p>
+        <div class="meta">
+          <span class="badge">AI for Science</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-5">
+    <div class="container">
+      <h2><span class="category-num">5</span>AI Economy & Commerce</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Economy%3A%20OpenAI%20shuts%20down%20experiment%20after%20agents%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter' - The Economic Times" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMixAJBVV95cUxQMmwxYkdkREMtLVhyN1RSeWlTV09YMXA1dE5zc2tLcnRaNi04Q1VLTnBGREFMSkVaS0dnZ0dyUjk3UGZBVGhJQjl0Nmp3N0hkbUV6Yy1sVENQYVczMWhHV25hNFJucTB3M0l5LVhTVk43UWU2UmoyUjctaV9KRUpqd0pBVzRNdW9zVkZRbG4yT2NNNjgySkowaDAxSUpLSXFIVGZTcW1RYmpwNFRrbklONWhVcFhnOW85emNmTl9hUG51WnV5UGRybHdzcGpCbFBKZnVpemFaclhVUTljRGU3WE9qdWt2QmFZNmFBMVdmWnVFdjI5MHBVOUVldWc1MkVrZFA4ZzB2MlFqWHVfNkZ3eVJHa0JZMC10NEN5VVZrU3BvTkptNHo4T3JSTFZWUlNVSXhaUHo2VTIwRjE5RE1MRzBaNWbSAcQCQVVfeXFMUDJsMWJHZERDLS1YcjdUUnlpU1dPWDFwNXROc3NrS3J0WjYtOENVS05wRkRBTEpFWktHZ2dHclI5N1BmQVRoSUI5dDZqdzdIZG1FemMtbFRDUGFXMzFoR1duYTRSbnEwdzNJeS1YU1ZON1FlNlJqMlI3LWlfSkVKandKQVc0TXVvc1ZGUWxuMk9jTTY4MkpKMGgwMUlKS0lxSFRmU3FtUWJqcDRUa25JTjVoVXBYZzlvOXpjZk5fYVBudVp1eVBkcmx3c3BqQmxQSmZ1aXphWnJYVVE5Y0RlN1hPanVrdkJhWTZhQTFXZlp1RXYyOTBwVTlFZXVnNTJFa2RQOGcwdjJRalh1XzZGd3lSR2tCWTAtdDRDeVVWa1Nwb05KbTR6OE9yUkxWVlJTVUl4WlB6NlUyMEYxOURNTEcwWjVm?oc=5" target="_blank">OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter' - The Economic Times</a></h3>
+        <p class="news-summary">OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter'</p>
+        <div class="meta">
+          <span class="badge">AI Economy & Commerce</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Economy%3A%20Korean%20card%20firms%20team%20up%20AI%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Korean card firms team up on AI payment rules - Aju Press" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE5JRjZvZDJyUXNJd1dTdXJ2UWpkU2g1OEpxVFdqTV9nWm1xRHVWb3hVTDZaRVVFWnlHX0I3RVlNc0FTVE9QMEtTaXFCT2RFOV9Ca0Q2Qk94eHV0TUVVWlFaS2xrVXc0VFZ5VnY4aw?oc=5" target="_blank">Korean card firms team up on AI payment rules - Aju Press</a></h3>
+        <p class="news-summary">Korean card firms team up on AI payment rules</p>
+        <div class="meta">
+          <span class="badge">AI Economy & Commerce</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Economy%3A%20ASUS%20Announces%20Extra%20Employee%20Bonuses%20as%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="ASUS Announces Extra Employee Bonuses as Its AI Business Expands - Unite.AI" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE5lSVhfbGdRQU45dUJkWXhQZ0lfMGdJWjJvU29haGFmUURmRFVRaW0wamtsNHBGNnNSb1Y4My16T3VPLVRQM3VEc2k4c0JuclIzS3NN?oc=5" target="_blank">ASUS Announces Extra Employee Bonuses as Its AI Business Expands - Unite.AI</a></h3>
+        <p class="news-summary">ASUS Announces Extra Employee Bonuses as Its AI Business Expands</p>
+        <div class="meta">
+          <span class="badge">AI Economy & Commerce</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Economy%3A%20Jordi%20Visser%3A%20Cyber-Panic%20Washout%20Bottomed%20Market%2C%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Jordi Visser: A Cyber-Panic Washout Bottomed the Market, and Swap Old-Economy Banks for Agent Swarms and Bitcoin - BigGo Finance" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxQOUMtRk1zaGM2SXJyaUlJdFlaZFpiZjZMQ0liV2U0bDBNV24zeEtpbE5VT2xjdTFkcnZQYWZQbmZQTTNoczRqbHpfajBoc3M3MWtqdDNjZXZDQ2kyVElMcWtvZVo5ZW9wdzl2ZGZXa01kREtySEhTUE9tNUpPcHltNHVnS0lUWjJMTGVTeUN4U3g2dzNfb0xSOHJsSm4?oc=5" target="_blank">Jordi Visser: A Cyber-Panic Washout Bottomed the Market, and Swap Old-Economy Banks for Agent Swarms and Bitcoin - BigGo Finance</a></h3>
+        <p class="news-summary">Jordi Visser: A Cyber-Panic Washout Bottomed the Market, and Swap Old-Economy Banks for Agent Swa...</p>
+        <div class="meta">
+          <span class="badge">AI Economy & Commerce</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-6">
+    <div class="container">
+      <h2><span class="category-num">6</span>Enterprise & Finance</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Finance%3A%20Even%20as%20AI%20Token%20Prices%20Fall%2C%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Even as AI Token Prices Fall, Corporate Operating Costs Are Moving in Reverse… Inference Optimization Is Key - BigGo Finance" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMUVzVjFyT2x0azIyUmREMGtLcFlDaHhrYWtxekFsbEd0TVNlc3UzN3lWUk9SSHlFU0RrSTUzRF9yUmduUEtCNFQyN1owUW93NTZ3ZjFJN1B6U2FBd3U0TFJnMkJHeWItNVlJVm9idGlYZUhpZFlLbGVtSG5fSUFHVUlNc0N0b0thMDlfX0NpZktodzYxSG1sWFBVNFY0Zktmdnp2elZGZGhQUTVYd3hIbl9abDlOVnEycmdCOFM0RjVPd25GeF9EVUx6a3paZ3o3RzlUeUtNMWg2c3VHOUE?oc=5" target="_blank">Even as AI Token Prices Fall, Corporate Operating Costs Are Moving in Reverse… Inference Optimization Is Key - BigGo Finance</a></h3>
+        <p class="news-summary">Even as AI Token Prices Fall, Corporate Operating Costs Are Moving in Reverse… Inference Optimiza...</p>
+        <div class="meta">
+          <span class="badge">Enterprise & Finance</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Finance%3A%20Agent%20Swarm%20Panic%3A%20This%20Washout%20Signal%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Agent Swarm Panic: This Washout Signal Says the Bottom is In｜Jordi Visser - finance.biggo.com" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxNVFkwT3VxSE5rR3pBV19ZRTdIT2huZ2Z4Rk0xTEJ0MFd6dVgtT1hha0lUVzB1a2s4V19Ka0laSHFuQXQ0Y1JDTHlFQjhBRUFudjVVSTZYOVlxQ0NZUFVxYVdJRDM4azRsY2JjMXV6c2V5SGYweE1nOS0tY3NubVRlRDV3Wi0xNmJLWUFodEFsaUNUaGFza01mbG1uM002M3hDQmlzeGExNjZJR0xySDB1cmlsYnVvcmtqT0E0WkdnbUFyZW9XT2w4djlhNklLTE4wdHJQWnRGQTJ2WjZ6LWI3eA?oc=5" target="_blank">Agent Swarm Panic: This Washout Signal Says the Bottom is In｜Jordi Visser - finance.biggo.com</a></h3>
+        <p class="news-summary">Agent Swarm Panic: This Washout Signal Says the Bottom is In｜Jordi Visser</p>
+        <div class="meta">
+          <span class="badge">Enterprise & Finance</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Finance%3A%20Talkdesk%20CEO%20Tiago%20Paiva%3A%20AI%20Is%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Talkdesk CEO Tiago Paiva: AI Is Replacing the Work in Customer Service, Not the People Doing It - BigGo Finance" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE0zd3RaOUNhNHdlQkpsbTJ2OWZUVEJWal8zR2hROUFzcFFCVGdSNTdveTRYSzc0dDZDNU9ITlRNV2N0elBHamJ2T04xR0x2cnJWMk53S0J2Q3FOR09sdjExY0xGelB0dzZUN1VIZmZPcS1DUQ?oc=5" target="_blank">Talkdesk CEO Tiago Paiva: AI Is Replacing the Work in Customer Service, Not the People Doing It - BigGo Finance</a></h3>
+        <p class="news-summary">Talkdesk CEO Tiago Paiva: AI Is Replacing the Work in Customer Service, Not the People Doing It</p>
+        <div class="meta">
+          <span class="badge">Enterprise & Finance</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Finance%3A%20Boeing%20Teams%20Up%20Microsoft%20Build%20New%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Boeing Teams Up With Microsoft To Build New AI-Powered Dataliner Platform – BMO Sees ‘Upside Tension’ For Azure - TradingView" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMiekFVX3lxTFBtZG9sRTN0TDJuVmVzbFNoYmpFOEVWZVNVUWNJU2dxOFJ0RDVLVzRISTZ6OS1ERnhLdlRjcl8wVHA2RkQ3OG1PSlJoTFRmdDBDREE2eVNqa05zVHZBNnplY1hwbGlaUFY4VXk5Q2ZlT1VFNXFBdUR4WUFR0gGOAUFVX3lxTFBhdmQ5UDdOY1BVRW5NTE01QnhnYnpYMy1lVjNkSUIwbjZYQVM3bWZQWkFrN0czcklSTFdsRXVyQ2h6VDU3RkM0UUZRcDhRZVpTczRmLXJkY2tXWGJWYWlrMEw5WHVtT2FZbHVCQ0R1bUZhcmhnSTR1amlwcGFKV1A1YWk5Sl9FTThCbGpFVnc?oc=5" target="_blank">Boeing Teams Up With Microsoft To Build New AI-Powered Dataliner Platform – BMO Sees ‘Upside Tension’ For Azure - TradingView</a></h3>
+        <p class="news-summary">Boeing Teams Up With Microsoft To Build New AI-Powered Dataliner Platform – BMO Sees ‘Upside Tens...</p>
+        <div class="meta">
+          <span class="badge">Enterprise & Finance</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-7">
+    <div class="container">
+      <h2><span class="category-num">7</span>Healthcare & Education</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Healthcare%3A%20Britain%27s%20Digital%20Health%20Ambitions%20Rest%20Commercial%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Britain's Digital Health Ambitions Rest on Commercial Foundations - Distilled Post" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBnNjBydzBkUVB6QXdhZm1oNlJYNGpxRThfUmZVSTBLdl93YkZaRVBvbWZaWktPZ3Rjd0J6UlVydjdrcVNYelNfZ1Jqa2NBcl9SdmIzLU5qZHlodTA?oc=5" target="_blank">Britain's Digital Health Ambitions Rest on Commercial Foundations - Distilled Post</a></h3>
+        <p class="news-summary">Britain's Digital Health Ambitions Rest on Commercial Foundations</p>
+        <div class="meta">
+          <span class="badge">Healthcare & Education</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-8">
+    <div class="container">
+      <h2><span class="category-num">8</span>Personal Agents</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Personal%20Agents%3A%20Week%20AI%20Assistants%20Flooding%20in...%202.68%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="A Week of AI Assistants Flooding in... 2.68 Million Koreans Used 'This App' - 파이낸셜뉴스" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPTU9TblJCZDZscW1Bdklpd1lFSkVORGZTMnBPdlJPN1E0SFFxWnR3YjlJRVduZllsVEx5T2loOEVuaGgtWTA3SVh3Um9jS2dzQi1tX01YdWo4XzRpX3dsSEw1cW1SSGZYSDJlNFNsSjJqTmNxQndrMW80azhDLXlJaDVrOWVITFFYRndrbg?oc=5" target="_blank">A Week of AI Assistants Flooding in... 2.68 Million Koreans Used 'This App' - 파이낸셜뉴스</a></h3>
+        <p class="news-summary">A Week of AI Assistants Flooding in... 2.68 Million Koreans Used 'This App'</p>
+        <div class="meta">
+          <span class="badge">Personal Agents</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Personal%20Agents%3A%20I%E2%80%99ve%20tried%20ChatGPT%20Dots%2C%20Claude%20Duet%2C%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="I’ve tried ChatGPT Dots, Claude Duet, and Grok Bot, but Hermes, a free open-source agent, is what I actually use daily - How-To Geek" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/" target="_blank">I’ve tried ChatGPT Dots, Claude Duet, and Grok Bot, but Hermes, a free open-source agent, is what I actually use daily - How-To Geek</a></h3>
+        <p class="news-summary">I’ve tried ChatGPT Dots, Claude Duet, and Grok Bot, but Hermes, a free open-source agent, is what...</p>
+        <div class="meta">
+          <span class="badge">Personal Agents</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Personal%20Agents%3A%20Meta%20turns%20your%20Muse%20AI%20chats%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Meta turns your Muse AI chats into personalized Instagram and Facebook ads - The Decoder" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxPbTJ6SFBKa2NZX3NibzZ1WWMwMlVUZExEWGwzOEVuT0RkTGM1YVhZcFlFbHZwSjBxV0J4Qzg5dnNmVGthWUpoSDd5eW9wTlBTa2VMWXd0YzVzYkp5a0oxeEQ4Qk1YYWMyTjJrTV9qeUl5RHFHR3drWUUzYnNjZTJlLThiZktUNWx0WDhiX0NlM2ktWWRocTVuWDZ5M0ZGN2JlV0hYM3ZTektHa29TTDFsY2ZZcEtTYldKLTZCRW1ILTJJUXVZYUdOd2FYVU4zT1ZTYnRuNzlR?oc=5" target="_blank">Meta turns your Muse AI chats into personalized Instagram and Facebook ads - The Decoder</a></h3>
+        <p class="news-summary">Meta turns your Muse AI chats into personalized Instagram and Facebook ads</p>
+        <div class="meta">
+          <span class="badge">Personal Agents</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="https://image.pollinations.ai/prompt/Personal%20Agents%3A%20Grok%20Bot%20Can%20Hand%20Off%20Live%2C%20professional%20news%20illustration%2C%20modern%2C%20detailed?width=400&height=300&nologo=true" alt="Grok Bot Can Hand Off a Live Call to Another Bot on iPhone - Tesla North" class="news-image" loading="lazy">
+        <h3><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOYVVBQU9kQ3o3bEJqOUpwUnZLZmZaZXY3cWxtSlpCZFo2LWp1UEUwUlZVa2kyZU1LYkNEdHpTbmpQNkE2RUpWeGJqTjJ6am1HUXUxMFF4ZUljblM5V1FBS0xkY0JyYzRfN0RJQmtkeDdnNk10dzFqRGdvVklUbVBVN3ltZnFuZ3kxMVJqZnJmc21VTUVGT3Uwd3haSTgtTWpq?oc=5" target="_blank">Grok Bot Can Hand Off a Live Call to Another Bot on iPhone - Tesla North</a></h3>
+        <p class="news-summary">Grok Bot Can Hand Off a Live Call to Another Bot on iPhone</p>
+        <div class="meta">
+          <span class="badge">Personal Agents</span>
+          <span>December 21, 2026</span>
+        </div>
+      </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-section">
+      <h3>About</h3>
+      <p>Daily Agentic AI News brings you the latest developments in artificial intelligence, autonomous agents, and AI technology. Updated every weekday at noon ET.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <p><a href="archive/index.html">📚 View Archive</a></p>
+      <p><a href="#section-1">AI & Technology</a></p>
+      <p><a href="#section-2">Politics</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Powered by</h3>
+      <p><strong>Distributedapps.ai</strong></p>
+      <p>Professional AI news automation</p>
+    </div>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <div class="container">
+    © December 21, 2026 Daily Agentic AI News · Distributedapps.ai · All rights reserved
+  </div>
+</div>
+
+</body>
+</html>

@@ -8,6 +8,7 @@ import json
 import re
 import subprocess
 import sys
+import urllib.parse
 from datetime import datetime
 from pathlib import Path
 
@@ -38,6 +39,7 @@ OUTPUT_FILE = Path(__file__).parent / "latest.html"
 ARCHIVE_DIR = Path(__file__).parent / "archive"
 HEADLINES_FILE = Path(__file__).parent / "today-headlines.json"
 RETENTION_DAYS = 60  # Keep 60 days of history
+IMAGES_DIR = Path(__file__).parent / "images"
 
 def fetch_rss(url):
     """Fetch RSS feed using curl."""
@@ -74,6 +76,21 @@ def extract_titles_and_links(xml_content):
 
     return results
 
+def generate_image_for_news(title, category):
+    """Generate a relevant image for a news item using Pollinations.ai."""
+    # Create a prompt based on the title and category
+    # Extract key terms from title (simplified approach)
+    prompt = f"{category} technology news illustration, professional, modern"
+
+    # URL encode the prompt
+    encoded_prompt = urllib.parse.quote(prompt)
+
+    # Pollinations.ai image generation URL
+    # Format: https://image.pollinations.ai/prompt/{prompt}
+    image_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width=400&height=300&nologo=true"
+
+    return image_url
+
 def categorize_news(news_items):
     """Categorize news into agentic AI domains. Returns at least 20 items total."""
     categories = {
@@ -103,23 +120,32 @@ def categorize_news(news_items):
 
         # Check each category in priority order
         if any(kw in title_lower for kw in agentic_keywords):
+            item["image_url"] = generate_image_for_news(title, "Agentic AI")
             categories["Agentic AI"].append(item)
         elif any(kw in title_lower for kw in security_keywords):
+            item["image_url"] = generate_image_for_news(title, "AI Security")
             categories["AI Security"].append(item)
         elif any(kw in title_lower for kw in physical_keywords):
+            item["image_url"] = generate_image_for_news(title, "Robotics")
             categories["Physical AI & Robotics"].append(item)
         elif any(kw in title_lower for kw in science_keywords):
+            item["image_url"] = generate_image_for_news(title, "Science")
             categories["AI for Science"].append(item)
         elif any(kw in title_lower for kw in economy_keywords):
+            item["image_url"] = generate_image_for_news(title, "Economy")
             categories["AI Economy & Commerce"].append(item)
         elif any(kw in title_lower for kw in finance_keywords):
+            item["image_url"] = generate_image_for_news(title, "Finance")
             categories["Enterprise & Finance"].append(item)
         elif any(kw in title_lower for kw in health_keywords):
+            item["image_url"] = generate_image_for_news(title, "Healthcare")
             categories["Healthcare & Education"].append(item)
         elif any(kw in title_lower for kw in personal_keywords):
+            item["image_url"] = generate_image_for_news(title, "Personal AI")
             categories["Personal AI & Daily Life"].append(item)
         else:
             # Default to Agentic AI if unclear
+            item["image_url"] = generate_image_for_news(title, "AI Technology")
             categories["Agentic AI"].append(item)
 
     # Get top items from each category, ensuring at least 20 total
@@ -166,6 +192,7 @@ def generate_html(categories):
         for item in news_items:
             title = item["title"]
             link = item.get("link", "")
+            image_url = item.get("image_url", "")
 
             # Make title a clickable link if link exists
             if link:
@@ -175,6 +202,7 @@ def generate_html(categories):
 
             cards_html += f"""
       <div class="news-card">
+        <img src="{image_url}" alt="{title}" class="news-image" loading="lazy">
         <h3>{title_html}</h3>
         <div class="meta">
           <span class="badge">{category}</span>

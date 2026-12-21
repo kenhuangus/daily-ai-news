@@ -2,8 +2,8 @@ name: Daily News Briefing
 
 on:
   schedule:
-    # Run every day at 6:00 AM UTC
-    - cron: '0 6 * * *'
+    # Run Monday-Saturday at 12:00 PM ET (5:00 PM UTC)
+    - cron: '0 17 * * 1-6'
 
   # Allow manual trigger
   workflow_dispatch:

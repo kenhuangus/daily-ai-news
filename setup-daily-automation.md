@@ -2,168 +2,134 @@
 
 ## What This Does
 
-Automatically generates and publishes your daily news briefing every day:
-1. Fetches latest news from Google News RSS
-2. Generates professional HTML briefing
-3. Checks 30-day database to avoid duplicates
-4. Deploys to Netlify automatically
-5. Updates your Substack iframe URL
+Automatically generates and publishes your daily news briefing **from your laptop** every day:
+1. Fetches latest agentic AI news from Bing News RSS (12 topic queries)
+2. Extracts **real article images** from each news source and hosts them locally
+3. Generates professional CNN-style HTML briefing (9 categories, 20+ stories)
+4. Saves to 60-day archive with prev/next navigation
+5. Pushes backup to GitHub
+6. Deploys to Netlify
 
-## Prerequisites (One-Time Setup - 10 minutes)
+## How It Works (Local Scheduling)
 
-### Step 1: Create Netlify Account (2 minutes)
-1. Go to https://app.netlify.com/signup
-2. Sign up with GitHub, email, or Netlify identity
-3. Verify your email
+A **Windows Task Scheduler** task named `DailyAINewsBriefing` runs `daily-run.bat` every day at **12:00 PM**:
+1. `generate-briefing.py` fetches news + downloads real images into `images/`
+2. Builds `latest.html`, archive pages, and archive index
+3. Commits and pushes everything to GitHub (backup)
+4. Deploys the site to Netlify with `netlify deploy --prod`
+5. Logs everything to `daily-run.log`
 
-### Step 2: Claim Your Deployed Site (1 minute)
-1. Click this link: https://app.netlify.com/drop/celebrated-bombolone-a6f4c4#drop_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3OTc4MjQxNzUsImV4cCI6MTc5NzgyNzc3NSwiaXNzIjoiTmV0bGlmeSIsInNlc3Npb25faWQiOiIyM2Y3NzcyMi0zMzE0LTQzZjAtOWUzNi1mZjViODM0Zjk2NTIifQ.7lFFFWw89q7-wqwgrN6qZvxaruk1T4lA66RN69MSjQI
-2. Click "Claim this site"
-3. Your site will be at: `https://your-chosen-name.netlify.app`
+GitHub Actions is **no longer used** — everything runs on this laptop.
 
-### Step 3: Get Netlify Auth Token (2 minutes)
-1. Go to https://app.netlify.com/user/applications
-2. Click "Personal access tokens"
-3. Click "New access token"
-4. Name it "daily-news-bot"
-5. Copy the token (you'll need it for Step 5)
+## Scripts
 
-### Step 4: Create GitHub Repository (3 minutes)
-1. Go to https://github.com/new
-2. Repository name: `daily-news-briefing`
-3. Set to **Public** (for free GitHub Actions)
-4. Don't initialize with README
-5. Click "Create repository"
+| Script | Purpose |
+|---|---|
+| `daily-run.bat` | Full daily pipeline (generate + push + deploy). Used by Task Scheduler. No prompts. |
+| `run-local.bat` | Generate only, opens the result in your browser. Interactive. |
+| `deploy-to-netlify.bat` | Deploy the current folder to Netlify manually. |
+| `generate-briefing.py` | The core generator (Bing RSS + image extraction). |
 
-### Step 5: Set Up GitHub Secrets (2 minutes)
-In your new GitHub repo, go to Settings → Secrets and variables → Actions:
+## One-Time Setup (already done)
 
-Add these secrets:
-- `NETLIFY_AUTH_TOKEN`: Paste the token from Step 3
-- `NETLIFY_SITE_ID`: Your site ID (found in Netlify dashboard → Site settings → General → Site details)
+1. **Netlify CLI installed**: `npm install -g netlify-cli`
+2. **Netlify login**: `netlify login` (opens browser, click Authorize)
+3. **Scheduled task created**:
+   ```
+   schtasks /Create /TN "DailyAINewsBriefing" /TR "cmd /c C:\Users\kenhu\research\daily-news-automation\daily-run.bat" /SC DAILY /ST 12:00 /F
+   ```
 
-### Step 6: Enable GitHub Actions (done automatically when you push)
+## Manage the Schedule
 
-## How It Works
+```bat
+:: View the task
+schtasks /Query /TN "DailyAINewsBriefing"
 
-Every day at 6:00 AM UTC:
-1. GitHub Actions runs the workflow
-2. Fetches latest news from Google News RSS
-3. Generates HTML briefing with current date
-4. Checks database for duplicates
-5. Commits and pushes to GitHub
-6. Netlify auto-deploys from GitHub
-7. Your Substack iframe automatically shows latest version
+:: Run it right now
+schtasks /Run /TN "DailyAINewsBriefing"
+
+:: Change the time (e.g. 9:00 AM)
+schtasks /Change /TN "DailyAINewsBriefing" /ST 09:00
+
+:: Remove the task
+schtasks /Delete /TN "DailyAINewsBriefing" /F
+```
+
+Note: the task only runs when the laptop is on (or awake). If the laptop is off at 12:00 PM, that day's briefing is skipped.
 
 ## Files Structure
 
 ```
-daily-news-briefing/
-├── .github/
-│   └── workflows/
-│       └── daily-briefing.yml    # GitHub Actions workflow
-├── generate-briefing.py           # Main generation script
-├── manage-news-database.py       # Duplicate checking
-├── news-database.json            # 30-day tracking
+daily-news-automation/
+├── generate-briefing.py        # Main generator (Bing RSS + image extraction)
+├── daily-run.bat               # Scheduled pipeline (generate + push + deploy)
+├── run-local.bat               # Interactive local generation
+├── deploy-to-netlify.bat       # Manual Netlify deploy
+├── daily-run.log               # Schedule run log
+├── latest.html                 # Today's briefing
+├── images/                     # Real article images (hosted with the site)
+├── archive/                    # 60-day archive + index.html
 ├── templates/
-│   └── briefing-template.html    # HTML template
-└── README.md
+│   └── briefing-template.html  # CNN-style template
+├── netlify.toml                # /ai-news, /archive, / redirects
+└── news-database.json          # Headline tracking
 ```
+
+## News Categories (9)
+
+1. Agentic AI
+2. AI Security
+3. Physical AI & Robotics
+4. AI for Science
+5. AI Economy & Commerce
+6. Enterprise & Finance
+7. Healthcare & Education
+8. Personal Agents (Muse, Grok bot, Dots, Instinct...)
+9. Daily Models Update (new LLMs, diffusion models, local/open-source models, world models)
+
+## Image Extraction
+
+- Images come from the **real news articles** (Bing News thumbnail cache, or `og:image` fallback from the article page)
+- Downloaded into `images/` and referenced with relative paths, so they are hosted with your site
+- Only valid images (JPEG/PNG magic bytes, >2KB) are kept; items without a usable image simply render without one
+- Images older than 60 days are cleaned up automatically
 
 ## Substack Integration
 
-Once deployed, use this iframe in your Substack posts:
+Embed the latest briefing in your Substack posts:
 
 ```html
 <iframe
-  src="https://your-site-name.netlify.app/latest.html"
+  src="https://celebrated-bombolone-a6f4c4.netlify.app/latest.html"
   width="100%"
   height="800px"
   style="border: 1px solid #e2e8f0; border-radius: 8px;"
   loading="lazy">
 </iframe>
-
-<p><a href="https://your-site-name.netlify.app/latest.html" target="_blank">
-  Read today's full briefing →
-</a></p>
 ```
 
-The `/latest.html` URL always points to today's briefing!
-
-## Manual Trigger (Optional)
-
-Want to generate a briefing right now?
-1. Go to your GitHub repo → Actions tab
-2. Click "Daily News Briefing" workflow
-3. Click "Run workflow" button
-4. Wait 2-3 minutes for completion
-
-## Customization
-
-### Change Schedule
-Edit `.github/workflows/daily-briefing.yml`:
-```yaml
-schedule:
-  - cron: '0 6 * * *'  # 6:00 AM UTC daily
-```
-
-### Change News Sources
-Edit `generate-briefing.py`:
-```python
-NEWS_SOURCES = [
-    "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=AI+OR+artificial+intelligence&hl=en-US",
-    # Add more RSS feeds here
-]
-```
-
-### Customize Template
-Edit `templates/briefing-template.html` to change:
-- Colors and styling
-- Layout and sections
-- Font sizes
-- Add/remove features
+Clean URLs:
+- `/ai-news` — today's briefing
+- `/archive` — 60-day archive
+- `/` — redirects to today's briefing
 
 ## Troubleshooting
 
-### "Deployment failed"
-- Check Netlify auth token is correct
-- Verify site ID matches your Netlify site
-- Check GitHub Actions logs for errors
+### Deploy failed / "Not logged in"
+Run `netlify login` once and authorize in the browser.
 
-### "No news found"
-- Google News RSS might be temporarily unavailable
-- Check if your internet connection is working
-- Try manual trigger to test
+### No news found
+Bing News RSS might be temporarily unavailable — check internet connection and rerun `run-local.bat`.
 
-### "Duplicate headlines detected"
-- This is good! It means the database is working
-- Review the duplicates and adjust your news sources
-- Or manually edit the database if needed
+### Task didn't run
+- Laptop was off/asleep at 12:00 PM
+- Check `daily-run.log` for errors
+- Verify: `schtasks /Query /TN "DailyAINewsBriefing"`
 
 ## Cost
 
 **100% Free:**
-- GitHub Actions: 2,000 minutes/month free (uses ~5 minutes/day = 150/month)
-- Netlify: 100GB bandwidth/month free (uses ~1GB/month for text HTML)
-- Google News RSS: Free, no API key needed
-
-## Next Steps
-
-1. ✅ Complete the 6-step setup above
-2. ✅ Test with manual trigger
-3. ✅ Verify deployment works
-4. ✅ Add iframe to your Substack
-5. ✅ Let it run automatically!
-
-## Need Help?
-
-- GitHub Actions docs: https://docs.github.com/en/actions
-- Netlify docs: https://docs.netlify.com
-- Google News RSS: https://support.google.com/news/rss/
-
----
-
-**Estimated setup time:** 10 minutes one-time
-**Ongoing maintenance:** Zero (fully automated)
-**Daily cost:** $0
+- Bing News RSS: free, no API key
+- Netlify: 100GB bandwidth/month free
+- GitHub: backup repo only
+- Images: downloaded from news sources, hosted on your Netlify site

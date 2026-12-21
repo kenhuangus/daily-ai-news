@@ -4,167 +4,422 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Daily Agentic AI News · December 21, 2026</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23ff6b35' width='100' height='100' rx='20'/%3E%3Ctext x='50' y='65' font-size='60' text-anchor='middle' fill='white' font-weight='bold'%3E📰%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23cc0000' width='100' height='100' rx='8'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-weight='bold' font-family='Arial'%3EAI%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --ink: #0f172a;
-    --body: #334155;
-    --muted: #64748b;
-    --accent: #2563eb;
-    --accent-soft: #eff6ff;
-    --line: #e2e8f0;
-    --bg: #f6f8fb;
+    --primary: #cc0000;
+    --primary-dark: #990000;
+    --ink: #0c0c0c;
+    --body: #2c2c2c;
+    --muted: #666666;
+    --line: #e0e0e0;
+    --bg: #f5f5f5;
     --card: #ffffff;
+    --accent: #0066cc;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--body);
-    line-height: 1.6;
-    font-size: 22px;
+    line-height: 1.5;
+    font-size: 16px;
   }
-  .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-  /* Hero */
-  .hero {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-    color: #fff;
-    padding: 64px 0 48px;
-  }
-  .eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    font-size: 17px;
+  /* Breaking News Banner */
+  .breaking-bar {
+    background: var(--primary);
+    color: white;
+    padding: 8px 0;
+    font-size: 13px;
     font-weight: 700;
-    color: #93c5fd;
-    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
   }
-  .hero h1 { font-size: 62px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
-  .hero .subtitle { font-size: 27px; color: #cbd5e1; margin-top: 12px; max-width: 640px; }
+  .breaking-bar .container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .breaking-label {
+    background: white;
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-weight: 800;
+  }
 
-  /* Stats band */
-  .stats { background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
-  .stats .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding-top: 22px; padding-bottom: 22px; }
-  .stat { text-align: center; }
-  .stat .num { font-size: 36px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
-  .stat .label { font-size: 18px; color: var(--muted); margin-top: 2px; }
+  /* Header */
+  .site-header {
+    background: white;
+    border-bottom: 3px solid var(--primary);
+    padding: 20px 0;
+  }
+  .site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -1px;
+  }
+  .logo span { color: var(--ink); }
+  .header-meta {
+    text-align: right;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .header-meta .date { font-weight: 600; color: var(--ink); }
 
-  /* Nav */
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: blur(8px);
+  /* Navigation */
+  .main-nav {
+    background: white;
     border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
   }
-  nav .container { display: flex; gap: 4px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
-  nav a { color: var(--body); text-decoration: none; font-size: 19px; font-weight: 600; padding: 6px 12px; border-radius: 999px; transition: background .15s; }
-  nav a:hover { background: var(--accent-soft); color: var(--accent); }
+  .main-nav .container {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .main-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 18px;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+  }
+  .main-nav a:hover {
+    background: #f8f8f8;
+    border-bottom-color: var(--primary);
+  }
+  .main-nav .archive-link {
+    margin-left: auto;
+    background: var(--primary);
+    color: white;
+    border-radius: 4px;
+    margin: 8px 0;
+    padding: 8px 16px;
+  }
+  .main-nav .archive-link:hover {
+    background: var(--primary-dark);
+  }
 
-  /* Sections */
-  section.theme { margin-top: 48px; }
-  .theme-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 18px; }
-  .theme-head .no { font-size: 18px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
-  .theme-head h2 { font-size: 34px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+  /* Hero Section */
+  .hero-section {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: white;
+    padding: 50px 0;
+    border-bottom: 4px solid var(--primary);
+  }
+  .hero-section h1 {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+  .hero-section .tagline {
+    font-size: 20px;
+    color: #cccccc;
+    margin-bottom: 8px;
+  }
+  .hero-section .byline {
+    font-size: 16px;
+    color: #999999;
+    font-style: italic;
+  }
 
-  /* Story cards */
-  .card {
-    background: var(--card);
+  /* Stats Bar */
+  .stats-bar {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+  }
+  .stats-bar .container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .stat-item {
+    text-align: center;
+  }
+  .stat-item .number {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .stat-item .label {
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  /* Section Headers */
+  .section-header {
+    background: var(--ink);
+    color: white;
+    padding: 12px 0;
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .section-header .category-num {
+    background: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-right: 12px;
+    font-size: 18px;
+  }
+
+  /* News Cards */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .news-card {
+    background: white;
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin-bottom: 16px;
-    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
   }
-  .card h3 { font-size: 25px; font-weight: 700; color: var(--ink); line-height: 1.4; }
-  .badge { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: var(--muted); white-space: nowrap; display: inline-block; margin-top: 8px; }
+  .news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  }
+  .news-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    padding: 20px 20px 12px;
+    margin: 0;
+  }
+  .news-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .news-card h3 a:hover {
+    color: var(--primary);
+  }
+  .news-card .meta {
+    padding: 0 20px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .news-card .badge {
+    background: var(--primary);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
 
   /* Footer */
-  footer { margin-top: 56px; border-top: 1px solid var(--line); background: var(--card); padding: 26px 0 34px; font-size: 18px; color: var(--muted); }
-  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .site-footer {
+    background: var(--ink);
+    color: white;
+    padding: 40px 0;
+    margin-top: 60px;
+  }
+  .site-footer .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+  .footer-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .footer-section p,
+  .footer-section a {
+    font-size: 14px;
+    color: #cccccc;
+    text-decoration: none;
+    line-height: 1.8;
+  }
+  .footer-section a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    background: #000000;
+    padding: 20px 0;
+    margin-top: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #999999;
+  }
 
-  @media (max-width: 720px) {
-    .hero h1 { font-size: 45px; }
-    .stats .container { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 768px) {
+    .hero-section h1 { font-size: 32px; }
+    .news-grid { grid-template-columns: 1fr; }
+    .main-nav { font-size: 13px; }
+    .main-nav a { padding: 10px 12px; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
+<div class="breaking-bar">
   <div class="container">
-    <div class="eyebrow">Daily Agentic AI News</div>
-    <h1>Today's Agentic AI News</h1>
-    <p class="subtitle">December 21, 2026 · 4 top stories</p>
-    <p class="subtitle" style="font-size: 20px; margin-top: 8px; color: #94a3b8;">Brought to you by Distributedapps.ai</p>
-  </div>
-</header>
-
-<div class="stats">
-  <div class="container">
-    <div class="stat"><div class="num">4</div><div class="label">Stories covered</div></div>
-    <div class="stat"><div class="num">5</div><div class="label">News categories</div></div>
-    <div class="stat"><div class="num">24/7</div><div class="label">Auto-updated daily</div></div>
+    <span class="breaking-label">BREAKING</span>
+    <span>Daily Agentic AI News — Updated December 21, 2026</span>
   </div>
 </div>
 
-<nav>
+<header class="site-header">
   <div class="container">
-    <a href="#section-1">1 · AI & Tech</a>
-    <a href="#section-2">2 · Politics</a>
-    <a href="#section-3">3 · Business</a>
-    <a href="#section-4">4 · World</a>
-    <a href="#section-5">5 · Science</a>
-    <a href="archive/index.html" style="background: var(--accent); color: #fff; margin-left: auto;">📚 Archive</a>
+    <a href="#" class="logo">DAILY<span>AI</span>NEWS</a>
+    <div class="header-meta">
+      <div class="date">December 21, 2026</div>
+      <div>Brought to you by Distributedapps.ai</div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <a href="#section-1">AI & Technology</a>
+    <a href="#section-2">Politics</a>
+    <a href="#section-3">Business</a>
+    <a href="#section-4">World</a>
+    <a href="#section-5">Science</a>
+    <a href="archive/index.html" class="archive-link">📚 Archive (60 days)</a>
   </div>
 </nav>
+
+<section class="hero-section">
+  <div class="container">
+    <h1>Today's Agentic AI News</h1>
+    <p class="tagline">4 top stories covering the latest in artificial intelligence</p>
+    <p class="byline">Auto-generated · Updated daily at 12:00 PM ET (Mon-Sat)</p>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="container">
+    <div class="stat-item">
+      <div class="number">4</div>
+      <div class="label">Stories Covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="number">5</div>
+      <div class="label">News Categories</div>
+    </div>
+    <div class="stat-item">
+      <div class="number">60</div>
+      <div class="label">Days of Archive</div>
+    </div>
+  </div>
+</div>
 
 <main class="container">
 
   
-  <section class="theme" id="section-1">
-    <div class="theme-head">
-      <span class="no">Theme 1</span>
-      <h2>AI & Technology</h2>
+  <div class="section-header" id="section-1">
+    <div class="container">
+      <h2><span class="category-num">1</span>AI & Technology</h2>
     </div>
+  </div>
+  <div class="news-grid">
     
-      <div class="card">
-        <h3><a href="https://news.google.com/" target="_blank" style="color: inherit; text-decoration: none;">Google News</a></h3>
-        <div class="badge"><span class="date">December 21, 2026</span></div>
+      <div class="news-card">
+        <h3><a href="https://news.google.com/" target="_blank">Google News</a></h3>
+        <div class="meta">
+          <span class="badge">AI & Technology</span>
+          <span>December 21, 2026</span>
+        </div>
       </div>
-      <div class="card">
-        <h3><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQeU9Ba1RpU2lIZ2JzTEJ4S2d4VE1hNDJUTFdZS0dIR0tmYW11dzJjbVQwb3VjaEdHQzVVT3Y1UTBXU01HN2FkS3N0SUp4ald6czcwVUlHekJ5cC1CSHVHYUNlUXFzbGZmeEJFZng3cXFfS3A2eGdsUWVnZDV3OE0xREkzSDd0Zmc1dzhYbVdsOFRCQTFkZDQyV2QxQjgxVHYxalBuMjY2SDlkc0RWUmhTYVZRZ3R0QQ?oc=5" target="_blank" style="color: inherit; text-decoration: none;">Every agent action has a price now. Your architecture decides how many you pay for. - VentureBeat</a></h3>
-        <div class="badge"><span class="date">December 21, 2026</span></div>
+      <div class="news-card">
+        <h3><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQeU9Ba1RpU2lIZ2JzTEJ4S2d4VE1hNDJUTFdZS0dIR0tmYW11dzJjbVQwb3VjaEdHQzVVT3Y1UTBXU01HN2FkS3N0SUp4ald6czcwVUlHekJ5cC1CSHVHYUNlUXFzbGZmeEJFZng3cXFfS3A2eGdsUWVnZDV3OE0xREkzSDd0Zmc1dzhYbVdsOFRCQTFkZDQyV2QxQjgxVHYxalBuMjY2SDlkc0RWUmhTYVZRZ3R0QQ?oc=5" target="_blank">Every agent action has a price now. Your architecture decides how many you pay for. - VentureBeat</a></h3>
+        <div class="meta">
+          <span class="badge">AI & Technology</span>
+          <span>December 21, 2026</span>
+        </div>
       </div>
-      <div class="card">
-        <h3><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTFBwRXBJZ0tFRHpzdlBEMmlzU0w1RGFoZWl3M2QzdlFycWRkQjJzWUlsazVEdkV2eXNzMGJlLUJHeXRoaHZaV2E1T3dpU1J3Z2pVSDJ4Ni1xXzBnRVZFYmhnVzVkTVZhM1hNQlp5Vko4MGh2MlnSAXNBVV95cUxQcEVwSWdLRUR6c3ZQRDJpc1NMNURhaGVpdzNkM3ZRcnFkZEIyc1lJbGs1RHZFdnlzczBiZS1CR3l0aGh2WldhNU93aVNSd2dqVUgyeDYtcV8wZ0VWRWJoZ1c1ZE1WYTNYTUJaeVZKODBodjJZ?oc=5" target="_blank" style="color: inherit; text-decoration: none;">Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra - MarkTechPost</a></h3>
-        <div class="badge"><span class="date">December 21, 2026</span></div>
+      <div class="news-card">
+        <h3><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTFBwRXBJZ0tFRHpzdlBEMmlzU0w1RGFoZWl3M2QzdlFycWRkQjJzWUlsazVEdkV2eXNzMGJlLUJHeXRoaHZaV2E1T3dpU1J3Z2pVSDJ4Ni1xXzBnRVZFYmhnVzVkTVZhM1hNQlp5Vko4MGh2MlnSAXNBVV95cUxQcEVwSWdLRUR6c3ZQRDJpc1NMNURhaGVpdzNkM3ZRcnFkZEIyc1lJbGs1RHZFdnlzczBiZS1CR3l0aGh2WldhNU93aVNSd2dqVUgyeDYtcV8wZ0VWRWJoZ1c1ZE1WYTNYTUJaeVZKODBodjJZ?oc=5" target="_blank">Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra - MarkTechPost</a></h3>
+        <div class="meta">
+          <span class="badge">AI & Technology</span>
+          <span>December 21, 2026</span>
+        </div>
       </div>
-  </section>
-  <section class="theme" id="section-2">
-    <div class="theme-head">
-      <span class="no">Theme 2</span>
-      <h2>World & International</h2>
+  </div>
+  <div class="section-header" id="section-2">
+    <div class="container">
+      <h2><span class="category-num">2</span>World & International</h2>
     </div>
+  </div>
+  <div class="news-grid">
     
-      <div class="card">
-        <h3><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9ndXROSVZNTzdmN2FlSjFEOXFGVVpKbDY1Sy1pZ3JzYW1OOVdxSEFsZE1BSnRBXy14b1ZIMk4xNzZwRnBwRGZZWU5ENmlkZTQybE1UMTFnWUxkRG11SVF4RVh6UEZmaGxLeU5VNVJ3b0xWMlV4Qmc?oc=5" target="_blank" style="color: inherit; text-decoration: none;">DingTalk Founder Chen Hang Launches New China Startup in Hangzhou, Targeting Multi-Agent Cluster Collaboration - BigGo Finance</a></h3>
-        <div class="badge"><span class="date">December 21, 2026</span></div>
+      <div class="news-card">
+        <h3><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE9ndXROSVZNTzdmN2FlSjFEOXFGVVpKbDY1Sy1pZ3JzYW1OOVdxSEFsZE1BSnRBXy14b1ZIMk4xNzZwRnBwRGZZWU5ENmlkZTQybE1UMTFnWUxkRG11SVF4RVh6UEZmaGxLeU5VNVJ3b0xWMlV4Qmc?oc=5" target="_blank">DingTalk Founder Chen Hang Launches New China Startup in Hangzhou, Targeting Multi-Agent Cluster Collaboration - BigGo Finance</a></h3>
+        <div class="meta">
+          <span class="badge">World & International</span>
+          <span>December 21, 2026</span>
+        </div>
       </div>
-  </section>
+  </div>
 
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="container">
-    <span>Daily News Briefing · December 21, 2026</span>
-    <span>
-      <a href="archive/index.html" style="color: var(--accent); text-decoration: none; font-weight: 600;">📚 View Archive (60 days)</a>
-    </span>
-    <span>Auto-generated · Updated daily at 12:00 PM ET (Mon-Sat)</span>
+    <div class="footer-section">
+      <h3>About</h3>
+      <p>Daily Agentic AI News brings you the latest developments in artificial intelligence, autonomous agents, and AI technology. Updated every weekday at noon ET.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <p><a href="archive/index.html">📚 View Archive</a></p>
+      <p><a href="#section-1">AI & Technology</a></p>
+      <p><a href="#section-2">Politics</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Powered by</h3>
+      <p><strong>Distributedapps.ai</strong></p>
+      <p>Professional AI news automation</p>
+    </div>
   </div>
 </footer>
+
+<div class="footer-bottom">
+  <div class="container">
+    © December 21, 2026 Daily Agentic AI News · Distributedapps.ai · All rights reserved
+  </div>
+</div>
 
 </body>
 </html>

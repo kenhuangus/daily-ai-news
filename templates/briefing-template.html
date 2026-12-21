@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily News Briefing · {{DATE}}</title>
+<title>Daily Agentic AI News · {{DATE}}</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23ff6b35' width='100' height='100' rx='20'/%3E%3Ctext x='50' y='65' font-size='60' text-anchor='middle' fill='white' font-weight='bold'%3E📰%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --ink: #0f172a;
@@ -22,7 +23,7 @@
     background: var(--bg);
     color: var(--body);
     line-height: 1.6;
-    font-size: 32px;
+    font-size: 22px;
   }
   .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
 
@@ -35,20 +36,20 @@
   .eyebrow {
     text-transform: uppercase;
     letter-spacing: 0.18em;
-    font-size: 24px;
+    font-size: 17px;
     font-weight: 700;
     color: #93c5fd;
     margin-bottom: 14px;
   }
-  .hero h1 { font-size: 88px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
-  .hero .subtitle { font-size: 38px; color: #cbd5e1; margin-top: 12px; max-width: 640px; }
+  .hero h1 { font-size: 62px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+  .hero .subtitle { font-size: 27px; color: #cbd5e1; margin-top: 12px; max-width: 640px; }
 
   /* Stats band */
   .stats { background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
   .stats .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; padding-top: 22px; padding-bottom: 22px; }
   .stat { text-align: center; }
-  .stat .num { font-size: 52px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
-  .stat .label { font-size: 25px; color: var(--muted); margin-top: 2px; }
+  .stat .num { font-size: 36px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .stat .label { font-size: 18px; color: var(--muted); margin-top: 2px; }
 
   /* Nav */
   nav {
@@ -58,14 +59,14 @@
     border-bottom: 1px solid var(--line);
   }
   nav .container { display: flex; gap: 4px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
-  nav a { color: var(--body); text-decoration: none; font-size: 27px; font-weight: 600; padding: 6px 12px; border-radius: 999px; transition: background .15s; }
+  nav a { color: var(--body); text-decoration: none; font-size: 19px; font-weight: 600; padding: 6px 12px; border-radius: 999px; transition: background .15s; }
   nav a:hover { background: var(--accent-soft); color: var(--accent); }
 
   /* Sections */
   section.theme { margin-top: 48px; }
   .theme-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 18px; }
-  .theme-head .no { font-size: 26px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
-  .theme-head h2 { font-size: 48px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+  .theme-head .no { font-size: 18px; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
+  .theme-head h2 { font-size: 34px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
 
   /* Story cards */
   .card {
@@ -76,15 +77,15 @@
     margin-bottom: 16px;
     box-shadow: 0 1px 2px rgba(15,23,42,0.04);
   }
-  .card h3 { font-size: 35px; font-weight: 700; color: var(--ink); line-height: 1.4; }
-  .badge { font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: var(--muted); white-space: nowrap; display: inline-block; margin-top: 8px; }
+  .card h3 { font-size: 25px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .badge { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: var(--muted); white-space: nowrap; display: inline-block; margin-top: 8px; }
 
   /* Footer */
-  footer { margin-top: 56px; border-top: 1px solid var(--line); background: var(--card); padding: 26px 0 34px; font-size: 26px; color: var(--muted); }
+  footer { margin-top: 56px; border-top: 1px solid var(--line); background: var(--card); padding: 26px 0 34px; font-size: 18px; color: var(--muted); }
   footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
   @media (max-width: 720px) {
-    .hero h1 { font-size: 64px; }
+    .hero h1 { font-size: 45px; }
     .stats .container { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
@@ -93,9 +94,10 @@
 
 <header class="hero">
   <div class="container">
-    <div class="eyebrow">Daily News Briefing</div>
-    <h1>Today's News</h1>
+    <div class="eyebrow">Daily Agentic AI News</div>
+    <h1>Today's Agentic AI News</h1>
     <p class="subtitle">{{DATE}} · {{TOTAL_STORIES}} top stories</p>
+    <p class="subtitle" style="font-size: 20px; margin-top: 8px; color: #94a3b8;">Brought to you by Distributedapps.ai</p>
   </div>
 </header>
 

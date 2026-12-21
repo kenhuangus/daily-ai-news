@@ -5,9 +5,11 @@ Fetches news from Bing News RSS, extracts real article images, hosts them locall
 and generates a professional CNN-style HTML briefing.
 """
 
+import difflib
 import hashlib
 import html as html_lib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -42,6 +44,258 @@ ARCHIVE_DIR = Path(__file__).parent / "archive"
 HEADLINES_FILE = Path(__file__).parent / "today-headlines.json"
 RETENTION_DAYS = 60  # Keep 60 days of history
 IMAGES_DIR = Path(__file__).parent / "images"
+HISTORY_FILE = Path(__file__).parent / "news-history.json"
+DATABASE_FILE = Path(__file__).parent / "news-database.json"
+
+# ---------------------------------------------------------------------------
+# 60-day history + same-story detection
+# ---------------------------------------------------------------------------
+# We keep a local record of every headline published in the last 60 days.
+# Before publishing a story we compare it against that history (and against
+# the other stories picked the same day) using a similarity judge, so we never
+# publish the same story twice - even when different sources word it
+# differently ("OpenAI releases GPT-5" vs "OpenAI unveils new GPT-5 model").
+
+STOPWORDS = {
+    'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of',
+    'with', 'by', 'from', 'as', 'is', 'are', 'was', 'were', 'be', 'been', 'it',
+    'its', 'this', 'that', 'these', 'those', 'new', 'after', 'into', 'over',
+    'how', 'why', 'what', 'will', 'can', 'could', 'would', 'has', 'have', 'had',
+    'says', 'said', 'about', 'than', 'then', 'their', 'they', 'he', 'she', 'his',
+    'her', 'you', 'your', 'we', 'our', 'us', 'not', 'no', 'yes', 'do', 'does',
+}
+
+
+def normalize_title(title):
+    """Reduce a headline to its meaningful content words for comparison."""
+    t = re.sub(r'[^a-z0-9\s]', ' ', (title or "").lower())
+    return [w for w in t.split() if w not in STOPWORDS and len(w) > 1]
+
+
+def title_similarity(words_a, words_b):
+    """Judge how similar two headlines are (0.0 = unrelated, 1.0 = identical).
+
+    Combines token overlap (Jaccard) with sequence similarity so that reworded
+    versions of the same story still match.
+    """
+    if not words_a or not words_b:
+        return 0.0
+    set_a, set_b = set(words_a), set(words_b)
+    jaccard = len(set_a & set_b) / len(set_a | set_b)
+    ratio = difflib.SequenceMatcher(None, ' '.join(words_a), ' '.join(words_b)).ratio()
+    return max(jaccard, ratio)
+
+
+def is_same_story(words, entries, threshold=0.62):
+    """True if these words match any entry in the history/selection."""
+    for entry_words in entries:
+        if title_similarity(words, entry_words) >= threshold:
+            return True
+    return False
+
+
+def load_history():
+    """Load the 60-day headline history, seeding it from archives on first run."""
+    if HISTORY_FILE.exists():
+        try:
+            with open(HISTORY_FILE, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            entries = data.get("entries", [])
+        except Exception:
+            entries = []
+    else:
+        entries = seed_history_from_archives()
+
+    # Attach normalized words and prune anything older than RETENTION_DAYS
+    cutoff = datetime.now() - timedelta(days=RETENTION_DAYS)
+    fresh = []
+    for entry in entries:
+        try:
+            entry_date = datetime.strptime(entry.get("date", ""), "%Y-%m-%d")
+        except Exception:
+            continue
+        if entry_date >= cutoff:
+            entry["_words"] = normalize_title(entry.get("title", ""))
+            fresh.append(entry)
+
+    if not HISTORY_FILE.exists():
+        save_history(fresh)
+    return fresh
+
+
+def seed_history_from_archives():
+    """Build initial history from existing archive briefings + old database."""
+    entries = []
+    seen = set()
+
+    # From archive briefing HTML files (extract <h3> headline text)
+    if ARCHIVE_DIR.exists():
+        for html_file in ARCHIVE_DIR.glob("briefing-*.html"):
+            date_str = html_file.stem.replace("briefing-", "")
+            try:
+                content = html_file.read_text(encoding='utf-8', errors='ignore')
+            except Exception:
+                continue
+            for h3 in re.findall(r'<h3>(.*?)</h3>', content, re.DOTALL):
+                title = clean_text(re.sub(r'<[^>]+>', '', h3))
+                if title and title not in seen:
+                    seen.add(title)
+                    entries.append({"date": date_str, "title": title})
+
+    # From the legacy news-database.json (recent entries only)
+    if DATABASE_FILE.exists():
+        try:
+            with open(DATABASE_FILE, 'r', encoding='utf-8') as f:
+                db = json.load(f)
+            cutoff = (datetime.now() - timedelta(days=RETENTION_DAYS)).strftime("%Y-%m-%d")
+            for article in db.get("articles", []):
+                if article.get("date", "") >= cutoff:
+                    for headline in article.get("headlines", []):
+                        if headline not in seen:
+                            seen.add(headline)
+                            entries.append({"date": article["date"], "title": headline})
+        except Exception:
+            pass
+
+    print(f"Seeded history with {len(entries)} existing headlines")
+    return entries
+
+
+def save_history(entries):
+    """Persist history, dropping anything older than RETENTION_DAYS."""
+    cutoff = datetime.now() - timedelta(days=RETENTION_DAYS)
+    keep = []
+    for entry in entries:
+        entry.pop("_words", None)
+        try:
+            entry_date = datetime.strptime(entry.get("date", ""), "%Y-%m-%d")
+            if entry_date >= cutoff:
+                keep.append(entry)
+        except Exception:
+            pass
+    with open(HISTORY_FILE, 'w', encoding='utf-8') as f:
+        json.dump({"version": 1, "entries": keep}, f, indent=2, ensure_ascii=False)
+
+
+def select_and_dedup(categories, history):
+    """Pick top stories per category, skipping anything that repeats a story
+    already in the 60-day history OR already picked today."""
+    history_words = [e["_words"] for e in history if e.get("_words")]
+    today_words = []
+    result = {}
+    total = 0
+
+    for category, items in categories.items():
+        picked = []
+        for item in items:
+            words = normalize_title(item["title"])
+            if is_same_story(words, history_words + today_words):
+                continue  # same story already published (history) or picked today
+            picked.append(item)
+            today_words.append(words)
+            if len(picked) >= 4:
+                break
+        if picked:
+            result[category] = picked
+            total += len(picked)
+
+    # Fill up to 20 total from the largest categories, still deduplicating
+    if total < 20:
+        for category, items in categories.items():
+            if total >= 20:
+                break
+            current = len(result.get(category, []))
+            for item in items[current:]:
+                if total >= 20:
+                    break
+                words = normalize_title(item["title"])
+                if is_same_story(words, history_words + today_words):
+                    continue
+                result.setdefault(category, []).append(item)
+                today_words.append(words)
+                total += 1
+
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Qwen same-story judge (local LLM)
+# ---------------------------------------------------------------------------
+QWEN_API_URL = (os.environ.get("ANTHROPIC_BASE_URL") or "http://127.0.0.1:8089").rstrip("/") + "/v1/messages"
+QWEN_MODEL = os.environ.get("ANTHROPIC_MODEL") or "qwen4-35b-a3b"
+QWEN_API_KEY = os.environ.get("LOCAL_LLM_API_KEY") or os.environ.get("ANTHROPIC_API_KEY") or ""
+
+
+def qwen_ask(prompt, max_tokens=2048, timeout=180):
+    """Call the local Qwen model. Returns the text reply, or '' on failure."""
+    payload = json.dumps({
+        "model": QWEN_MODEL,
+        "max_tokens": max_tokens,
+        "messages": [{"role": "user", "content": prompt}],
+    })
+    headers = ["-H", "Content-Type: application/json", "-H", "anthropic-version: 2023-06-01"]
+    if QWEN_API_KEY:
+        headers += ["-H", f"x-api-key: {QWEN_API_KEY}"]
+    result = subprocess.run(
+        ["curl", "-s", "--max-time", str(timeout), QWEN_API_URL] + headers + ["-d", payload],
+        capture_output=True, timeout=timeout + 10
+    )
+    resp = json.loads(result.stdout.decode('utf-8', errors='ignore'))
+    text = ""
+    for block in resp.get("content", []):
+        if block.get("type") == "text":
+            text += block.get("text", "")
+    return text.strip()
+
+
+def qwen_judge_duplicates(items):
+    """Ask Qwen which headlines report the same story; keep the first of each group."""
+    if len(items) < 2:
+        return items
+    numbered = "\n".join(f"{i}. {it['title']}" for i, it in enumerate(items))
+    prompt = f"""You are a news editor. Below is a numbered list of news headlines from today's briefing.
+
+{numbered}
+
+Some headlines may report the SAME story from different sources, using different wording.
+
+Identify groups of headlines that report the same specific event, announcement, or development. Keep the FIRST (lowest-numbered) headline of each group and mark the rest as duplicates.
+
+Important:
+- Headlines that are merely related topics or different products/companies are NOT duplicates.
+- Only group headlines about the same specific event/announcement.
+
+Respond with ONLY a JSON array of the duplicate numbers to skip, for example: [3, 7, 12]
+If there are no duplicates, respond with only: []"""
+    try:
+        text = qwen_ask(prompt)
+        m = re.search(r'\[[\d,\s]*\]', text)
+        if m:
+            skip = set(json.loads(m.group(0)))
+            kept = [it for i, it in enumerate(items) if i not in skip]
+            if kept:
+                return kept
+    except Exception as e:
+        print(f"  Qwen judge unavailable ({e}); lexical dedup only")
+    return items
+
+
+def apply_qwen_dedup(categories):
+    """Run the Qwen same-story judge across today's selected stories."""
+    flat = []
+    for items in categories.values():
+        flat.extend(items)
+    kept = qwen_judge_duplicates(flat)
+    if len(kept) == len(flat):
+        return categories
+    kept_ids = {id(it) for it in kept}
+    result = {}
+    for category, items in categories.items():
+        new_items = [it for it in items if id(it) in kept_ids]
+        if new_items:
+            result[category] = new_items
+    print(f"Qwen judge skipped {len(flat) - len(kept)} same-story duplicates")
+    return result
 
 
 def curl_get(url, timeout=30):
@@ -167,7 +421,7 @@ def fetch_og_image(article_url):
 
 
 def categorize_news(news_items):
-    """Categorize news into agentic AI domains. Returns at least 20 items total."""
+    """Categorize news into agentic AI domains (full lists; selection happens later)."""
     categories = {
         "Agentic AI": [],
         "AI Security": [],
@@ -219,26 +473,7 @@ def categorize_news(news_items):
             # Default to Agentic AI if unclear
             categories["Agentic AI"].append(item)
 
-    # Get top items from each category, ensuring at least 20 total
-    result = {}
-    total = 0
-    for category, items in categories.items():
-        if items:
-            # Take up to 4 from each category to ensure diversity
-            result[category] = items[:4]
-            total += len(result[category])
-
-    # If we still don't have 20, fill from the largest categories
-    if total < 20:
-        for category, items in categories.items():
-            if total >= 20:
-                break
-            current_count = len(result.get(category, []))
-            if len(items) > current_count:
-                result[category] = items[:current_count + (20 - total)]
-                total = sum(len(v) for v in result.values())
-
-    return result
+    return categories
 
 
 def attach_images(categories):
@@ -542,6 +777,20 @@ def main():
     print("Categorizing news...")
     categories = categorize_news(unique_news)
 
+    # Load 60-day history and select stories, skipping anything that repeats
+    # a story already published (in the last 60 days) or picked today
+    print(f"Loading 60-day news history ({HISTORY_FILE.name})...")
+    history = load_history()
+    before = sum(len(v) for v in categories.values())
+    categories = select_and_dedup(categories, history)
+    after = sum(len(v) for v in categories.values())
+    if before > after:
+        print(f"Skipped {before - after} duplicate stories (same story already in history or today)")
+
+    # Qwen same-story judge: catch reworded duplicates across sources
+    print("Running Qwen same-story judge...")
+    categories = apply_qwen_dedup(categories)
+
     # Download real article images for selected items
     print("Extracting images from news sources...")
     categories = attach_images(categories)
@@ -565,6 +814,18 @@ def main():
 
     # Clean up old files
     cleanup_old_files()
+
+    # Record today's published headlines in the 60-day history
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    for items in categories.values():
+        for item in items:
+            history.append({
+                "date": today_str,
+                "title": item["title"],
+                "_words": normalize_title(item["title"]),
+            })
+    save_history(history)
+    print(f"History updated: {len(history)} headlines tracked (last {RETENTION_DAYS} days)")
 
     # Save headlines for database check (just titles)
     headlines = [item["title"] for item in unique_news[:15]]

@@ -220,17 +220,44 @@ def select_and_dedup(categories, history):
 
 
 # ---------------------------------------------------------------------------
-# Qwen same-story judge (local LLM)
+# Local LLM judge (same-story detection)
 # ---------------------------------------------------------------------------
-QWEN_API_URL = (os.environ.get("ANTHROPIC_BASE_URL") or "http://127.0.0.1:8089").rstrip("/") + "/v1/messages"
-QWEN_MODEL = os.environ.get("ANTHROPIC_MODEL") or "qwen4-35b-a3b"
+# The endpoint URL and model name are NEVER hardcoded - they are read from
+# Windows environment variables so the model can change without code edits:
+#   ANTHROPIC_BASE_URL / ANTHROPIC_MODEL   (preferred: local Qwen proxy)
+#   LOCAL_LLM_BASE_URL / LOCAL_LLM_MODEL   (LAN LLM fallback)
 QWEN_API_KEY = os.environ.get("LOCAL_LLM_API_KEY") or os.environ.get("ANTHROPIC_API_KEY") or ""
 
 
+def resolve_local_llm():
+    """Resolve (messages_url, model) purely from env vars. (None, None) if unset."""
+    base = (os.environ.get("ANTHROPIC_BASE_URL") or "").strip().rstrip("/")
+    model = (os.environ.get("ANTHROPIC_MODEL") or "").strip()
+    if not base or not model:
+        lan_base = (os.environ.get("LOCAL_LLM_BASE_URL") or "").strip().rstrip("/")
+        if lan_base:
+            if lan_base.endswith("/chat/completions"):
+                lan_base = lan_base[: -len("/chat/completions")]
+            base = base or lan_base
+        model = model or (os.environ.get("LOCAL_LLM_MODEL") or "").strip()
+    if not base or not model:
+        return None, None
+    if base.endswith("/messages"):
+        url = base
+    elif base.endswith("/v1"):
+        url = base + "/messages"
+    else:
+        url = base + "/v1/messages"
+    return url, model
+
+
 def qwen_ask(prompt, max_tokens=2048, timeout=180):
-    """Call the local Qwen model. Returns the text reply, or '' on failure."""
+    """Call the local LLM (env-configured). Returns the text reply, or '' on failure."""
+    api_url, model = resolve_local_llm()
+    if not api_url:
+        return ""
     payload = json.dumps({
-        "model": QWEN_MODEL,
+        "model": model,
         "max_tokens": max_tokens,
         "messages": [{"role": "user", "content": prompt}],
     })
@@ -238,7 +265,7 @@ def qwen_ask(prompt, max_tokens=2048, timeout=180):
     if QWEN_API_KEY:
         headers += ["-H", f"x-api-key: {QWEN_API_KEY}"]
     result = subprocess.run(
-        ["curl", "-s", "--max-time", str(timeout), QWEN_API_URL] + headers + ["-d", payload],
+        ["curl", "-s", "--max-time", str(timeout), api_url] + headers + ["-d", payload],
         capture_output=True, timeout=timeout + 10
     )
     resp = json.loads(result.stdout.decode('utf-8', errors='ignore'))
@@ -250,8 +277,12 @@ def qwen_ask(prompt, max_tokens=2048, timeout=180):
 
 
 def qwen_judge_duplicates(items):
-    """Ask Qwen which headlines report the same story; keep the first of each group."""
+    """Ask the local LLM which headlines report the same story; keep first of each group."""
     if len(items) < 2:
+        return items
+    api_url, model = resolve_local_llm()
+    if not api_url:
+        print("  Local LLM judge not configured (set ANTHROPIC_BASE_URL/ANTHROPIC_MODEL env vars); lexical dedup only")
         return items
     numbered = "\n".join(f"{i}. {it['title']}" for i, it in enumerate(items))
     prompt = f"""You are a news editor. Below is a numbered list of news headlines from today's briefing.

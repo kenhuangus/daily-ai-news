@@ -43,7 +43,7 @@ OUTPUT_FILE = Path(__file__).parent / "latest.html"
 INDEX_FILE = Path(__file__).parent / "index.html"
 ARCHIVE_DIR = Path(__file__).parent / "archive"
 HEADLINES_FILE = Path(__file__).parent / "today-headlines.json"
-RETENTION_DAYS = 60  # Keep 60 days of history
+RETENTION_DAYS = 300  # Keep 300 days of archive & history
 IMAGES_DIR = Path(__file__).parent / "images"
 HISTORY_FILE = Path(__file__).parent / "news-history.json"
 DATABASE_FILE = Path(__file__).parent / "news-database.json"
@@ -777,9 +777,9 @@ def main():
     print("Categorizing news...")
     categories = categorize_news(unique_news)
 
-    # Load 60-day history and select stories, skipping anything that repeats
-    # a story already published (in the last 60 days) or picked today
-    print(f"Loading 60-day news history ({HISTORY_FILE.name})...")
+    # Load history and select stories, skipping anything that repeats
+    # a story already published (in the last RETENTION_DAYS days) or picked today
+    print(f"Loading {RETENTION_DAYS}-day news history ({HISTORY_FILE.name})...")
     history = load_history()
     before = sum(len(v) for v in categories.values())
     categories = select_and_dedup(categories, history)

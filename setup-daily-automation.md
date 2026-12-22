@@ -6,9 +6,8 @@ Automatically generates and publishes your daily news briefing **from your lapto
 1. Fetches latest agentic AI news from Bing News RSS (12 topic queries)
 2. Extracts **real article images** from each news source and hosts them locally
 3. Generates professional CNN-style HTML briefing (9 categories, 20+ stories)
-4. Saves to 60-day archive with prev/next navigation
-5. Pushes backup to GitHub
-6. Deploys to Netlify
+4. Saves to 300-day archive with prev/next navigation
+5. Publishes automatically to GitHub Pages (`https://kenhuangus.github.io/daily-ai-news/`)
 
 ## How It Works (Local Scheduling)
 
@@ -67,7 +66,7 @@ daily-news-automation/
 ├── daily-run.log               # Schedule run log
 ├── latest.html                 # Today's briefing
 ├── images/                     # Real article images (hosted with the site)
-├── archive/                    # 60-day archive + index.html
+├── archive/                    # 300-day archive + index.html
 ├── templates/
 │   └── briefing-template.html  # CNN-style template
 ├── netlify.toml                # /ai-news, /archive, / redirects
@@ -109,7 +108,7 @@ you never see the same event twice in one briefing.
 - Images come from the **real news articles** (Bing News thumbnail cache, or `og:image` fallback from the article page)
 - Downloaded into `images/` and referenced with relative paths, so they are hosted with your site
 - Only valid images (JPEG/PNG magic bytes, >2KB) are kept; items without a usable image simply render without one
-- Images older than 60 days are cleaned up automatically
+- Images older than 300 days are cleaned up automatically
 
 ## Substack Integration
 

@@ -12,11 +12,11 @@ Automatically generates and publishes your daily news briefing **from your lapto
 
 ## How It Works (Local Scheduling)
 
-A **Windows Task Scheduler** task named `DailyAINewsBriefing` runs `daily-run.bat` every day at **12:00 PM**:
+A **Windows Task Scheduler** task named `DailyAINewsBriefing` runs `daily-run.bat` **Monday through Saturday at 12:00 PM ET** (excluding Sunday):
 1. `generate-briefing.py` fetches news + downloads real images into `images/`
 2. Builds `latest.html`, archive pages, and archive index
 3. Deploys the site to Netlify with `netlify deploy --prod`
-4. Logs everything to `daily-run.log`
+4. Logs everything to `C:\Users\kenhu\research\daily-news-run.log` (outside the publish directory)
 
 The pipeline is **fully local** — GitHub is not involved. The GitHub repo exists only as optional code history for the scripts themselves.
 
@@ -33,9 +33,9 @@ The pipeline is **fully local** — GitHub is not involved. The GitHub repo exis
 
 1. **Netlify CLI installed**: `npm install -g netlify-cli`
 2. **Netlify login**: `netlify login` (opens browser, click Authorize)
-3. **Scheduled task created**:
-   ```
-   schtasks /Create /TN "DailyAINewsBriefing" /TR "cmd /c C:\Users\kenhu\research\daily-news-automation\daily-run.bat" /SC DAILY /ST 12:00 /F
+3. **Scheduled task created** (Monday–Saturday at 12:00 PM ET, no Sunday):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File C:\Users\kenhu\research\daily-news-automation\configure-task.ps1
    ```
 
 ## Manage the Schedule
@@ -140,7 +140,7 @@ Bing News RSS might be temporarily unavailable — check internet connection and
 
 ### Task didn't run
 - Laptop was off/asleep at 12:00 PM
-- Check `daily-run.log` for errors
+- Check `C:\Users\kenhu\research\daily-news-run.log` for errors
 - Verify: `schtasks /Query /TN "DailyAINewsBriefing"`
 
 ## Cost

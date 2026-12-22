@@ -40,6 +40,7 @@ NEWS_SOURCES = [
 
 TEMPLATE_FILE = Path(__file__).parent / "templates" / "briefing-template.html"
 OUTPUT_FILE = Path(__file__).parent / "latest.html"
+INDEX_FILE = Path(__file__).parent / "index.html"
 ARCHIVE_DIR = Path(__file__).parent / "archive"
 HEADLINES_FILE = Path(__file__).parent / "today-headlines.json"
 RETENTION_DAYS = 60  # Keep 60 days of history
@@ -538,7 +539,6 @@ def generate_html(categories):
         <h3>{title_html}</h3>
         <p class="news-summary">{summary}</p>
         <div class="meta">
-          <span class="badge">{category}</span>
           <span>{today}{source_html}</span>
         </div>
       </div>"""
@@ -595,10 +595,10 @@ def generate_archive_index():
 
         nav_html = f"""
   <div style="display: flex; justify-content: space-between; margin: 24px 0; gap: 16px;">
-    <a href="../{newest.name}" style="flex: 1; padding: 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 20px;">
+    <a href="{newest.name}" style="flex: 1; padding: 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 20px;">
       Latest News
     </a>
-    <a href="../{oldest.name}" style="flex: 1; padding: 16px; background: #64748b; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 20px;">
+    <a href="{oldest.name}" style="flex: 1; padding: 16px; background: #64748b; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 20px;">
       Oldest News
     </a>
   </div>
@@ -696,10 +696,10 @@ def generate_archive_index():
         oldest = archive_files[-1]
         bottom_nav = f"""
   <div style="display: flex; justify-content: space-between; margin: 24px 0; gap: 16px;">
-    <a href="../{newest.name}" style="flex: 1; padding: 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 18px;">
+    <a href="{newest.name}" style="flex: 1; padding: 16px; background: #2563eb; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 18px;">
       Latest News
     </a>
-    <a href="../{oldest.name}" style="flex: 1; padding: 16px; background: #64748b; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 18px;">
+    <a href="{oldest.name}" style="flex: 1; padding: 16px; background: #64748b; color: white; text-decoration: none; border-radius: 8px; text-align: center; font-weight: 600; font-size: 18px;">
       Oldest News
     </a>
   </div>"""
@@ -799,11 +799,13 @@ def main():
     print("Generating HTML...")
     html = generate_html(categories)
 
-    # Write output (latest.html)
+    # Write output (latest.html and index.html for GitHub Pages root)
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
         f.write(html)
+    with open(INDEX_FILE, 'w', encoding='utf-8') as f:
+        f.write(html)
 
-    print(f"Briefing generated: {OUTPUT_FILE}")
+    print(f"Briefing generated: {OUTPUT_FILE} (+ {INDEX_FILE.name})")
 
     # Save to archive
     date_short = datetime.now().strftime("%Y-%m-%d")

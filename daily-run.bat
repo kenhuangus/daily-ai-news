@@ -1,25 +1,23 @@
 @echo off
-setlocal
+setlocal EnableDelayedExpansion
 REM Daily Agentic AI News - Scheduled Task Script
-REM Runs every day at 6:00 AM ET.
-REM Generates news, extracts real images, deploys to Netlify.
-REM Fully local - no GitHub involved.
+REM Runs daily at 6:00 AM ET via Windows Task Scheduler (DailyAINewsBriefing).
+REM Generates news, extracts real images, commits & pushes to GitHub Pages (100% free, no deploy credit limits).
 REM No interactive prompts - safe for Windows Task Scheduler.
 
 cd /d "C:\Users\kenhu\research\daily-news-automation"
 
 set "PYTHONUTF8=1"
-set "PATH=C:\Program Files\nodejs;C:\Users\kenhu\AppData\Roaming\npm;%PATH%"
+set "PATH=C:\Program Files\Git\cmd;C:\Program Files\GitHub CLI;C:\Users\kenhu\tools\bin;%PATH%"
 
 set "PYTHON_EXE=C:\Users\kenhu\ComfyUI\.venv\Scripts\python.exe"
-set "NETLIFY_CMD=C:\Users\kenhu\AppData\Roaming\npm\netlify.cmd"
-REM Keep log OUTSIDE the Netlify publish directory so logging never mutates files mid-deploy
+set "GIT_EXE=C:\Program Files\Git\cmd\git.exe"
 set "LOG_FILE=C:\Users\kenhu\research\daily-news-run.log"
 
 echo ============================================ >> "%LOG_FILE%"
 echo Run started: %DATE% %TIME% >> "%LOG_FILE%"
 
-REM 1. Generate news briefing with real images
+REM 1. Generate news briefing with real images (writes latest.html, index.html, archive/)
 if exist "%PYTHON_EXE%" (
     "%PYTHON_EXE%" generate-briefing.py >> "%LOG_FILE%" 2>&1
 ) else (
@@ -30,16 +28,39 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM 2. Deploy to Netlify (must use call for .cmd shim)
-if exist "%NETLIFY_CMD%" (
-    call "%NETLIFY_CMD%" deploy --prod >> "%LOG_FILE%" 2>&1
-) else (
-    call netlify deploy --prod >> "%LOG_FILE%" 2>&1
-)
+REM 2. Publish to GitHub Pages via git push (with retry on transient network errors)
+"%GIT_EXE%" add -A >> "%LOG_FILE%" 2>&1
+"%GIT_EXE%" diff --cached --quiet
 if errorlevel 1 (
-    echo ERROR: Netlify deploy failed >> "%LOG_FILE%"
+    "%GIT_EXE%" commit -m "Daily AI news briefing (%DATE%)" >> "%LOG_FILE%" 2>&1
+    if errorlevel 1 (
+        echo ERROR: git commit failed >> "%LOG_FILE%"
+        exit /b 1
+    )
+) else (
+    echo No file changes to commit. >> "%LOG_FILE%"
+)
+
+set "PUSH_OK=0"
+for %%A in (1 2 3) do (
+    if "!PUSH_OK!"=="0" (
+        echo Push attempt %%A/3 to GitHub Pages (origin/main)... >> "%LOG_FILE%"
+        "%GIT_EXE%" pull --rebase --autostash origin main >> "%LOG_FILE%" 2>&1
+        "%GIT_EXE%" push origin main >> "%LOG_FILE%" 2>&1
+        if not errorlevel 1 (
+            set "PUSH_OK=1"
+        ) else (
+            echo WARNING: push attempt %%A failed; retrying in 15s... >> "%LOG_FILE%"
+            timeout /t 15 /nobreak >nul
+        )
+    )
+)
+
+if "!PUSH_OK!"=="0" (
+    echo ERROR: GitHub Pages push failed after 3 attempts >> "%LOG_FILE%"
     exit /b 1
 )
 
+echo Published to https://appsec2008.github.io/daily-news-briefing/ >> "%LOG_FILE%"
 echo Run finished: %DATE% %TIME% >> "%LOG_FILE%"
 exit /b 0

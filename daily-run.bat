@@ -8,6 +8,10 @@ REM No interactive prompts - safe for Windows Task Scheduler.
 cd /d "C:\Users\kenhu\research\daily-news-automation"
 
 set "PYTHONUTF8=1"
+set "GH_TOKEN="
+set "GITHUB_TOKEN="
+set "GIT_TERMINAL_PROMPT=0"
+set "GCM_INTERACTIVE=never"
 set "PATH=C:\Program Files\Git\cmd;C:\Program Files\GitHub CLI;C:\Users\kenhu\tools\bin;%PATH%"
 
 set "PYTHON_EXE=C:\Users\kenhu\ComfyUI\.venv\Scripts\python.exe"
@@ -61,6 +65,6 @@ if "!PUSH_OK!"=="0" (
     exit /b 1
 )
 
-echo Published to https://appsec2008.github.io/daily-news-briefing/ >> "%LOG_FILE%"
+echo Published to https://kenhuangus.github.io/daily-ai-news/ >> "%LOG_FILE%"
 echo Run finished: %DATE% %TIME% >> "%LOG_FILE%"
 exit /b 0

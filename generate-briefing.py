@@ -220,60 +220,100 @@ def select_and_dedup(categories, history):
 
 
 # ---------------------------------------------------------------------------
-# Local LLM judge (same-story detection)
+# Env-driven LLM judge (same-story detection): local Qwen preferred, Spark fallback
 # ---------------------------------------------------------------------------
-# The endpoint URL and model name are NEVER hardcoded - they are read from
-# Windows environment variables so the model can change without code edits:
-#   ANTHROPIC_BASE_URL / ANTHROPIC_MODEL   (preferred: local Qwen proxy)
-#   LOCAL_LLM_BASE_URL / LOCAL_LLM_MODEL   (LAN LLM fallback)
-QWEN_API_KEY = os.environ.get("LOCAL_LLM_API_KEY") or os.environ.get("ANTHROPIC_API_KEY") or ""
+# Endpoint URLs and model names are NEVER hardcoded — resolved at runtime from
+# Windows User env vars (process env -> HKCU\Environment):
+#   Primary : ANTHROPIC_BASE_URL / ANTHROPIC_MODEL (or LOCAL_LLM_BASE_URL / LOCAL_LLM_MODEL)
+#   Fallback: DGX_LLM_URL / DGX_LLM_MODEL (OpenAI-compatible chat/completions)
+def _read_env(name):
+    val = (os.environ.get(name) or "").strip()
+    if val:
+        return val
+    if sys.platform == "win32":
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as key:
+                v, _ = winreg.QueryValueEx(key, name)
+                return str(v).strip()
+        except Exception:
+            pass
+    return ""
+
+
+def _llm_candidates():
+    """Return ordered list of (protocol, url, model, api_key): local Qwen first, Spark fallback."""
+    api_key = _read_env("LOCAL_LLM_API_KEY") or _read_env("ANTHROPIC_API_KEY") or ""
+    cands = []
+
+    base = _read_env("ANTHROPIC_BASE_URL").rstrip("/")
+    model = _read_env("ANTHROPIC_MODEL")
+    if not base or not model:
+        lan_base = _read_env("LOCAL_LLM_BASE_URL").rstrip("/")
+        if lan_base.endswith("/chat/completions"):
+            lan_base = lan_base[: -len("/chat/completions")]
+        base = base or lan_base
+        model = model or _read_env("LOCAL_LLM_MODEL")
+    if base and model:
+        if base.endswith("/messages"):
+            msg_url = base
+        elif base.endswith("/v1"):
+            msg_url = base + "/messages"
+        else:
+            msg_url = base + "/v1/messages"
+        cands.append(("anthropic", msg_url, model, api_key))
+
+    dgx_url = _read_env("DGX_LLM_URL").rstrip("/")
+    dgx_model = _read_env("DGX_LLM_MODEL")
+    if dgx_url and dgx_model:
+        chat_url = dgx_url if dgx_url.endswith("/chat/completions") else (
+            dgx_url + "/chat/completions" if dgx_url.endswith("/v1") else dgx_url + "/v1/chat/completions"
+        )
+        cands.append(("openai", chat_url, dgx_model, _read_env("DGX_API_KEY") or api_key))
+    return cands
 
 
 def resolve_local_llm():
-    """Resolve (messages_url, model) purely from env vars. (None, None) if unset."""
-    base = (os.environ.get("ANTHROPIC_BASE_URL") or "").strip().rstrip("/")
-    model = (os.environ.get("ANTHROPIC_MODEL") or "").strip()
-    if not base or not model:
-        lan_base = (os.environ.get("LOCAL_LLM_BASE_URL") or "").strip().rstrip("/")
-        if lan_base:
-            if lan_base.endswith("/chat/completions"):
-                lan_base = lan_base[: -len("/chat/completions")]
-            base = base or lan_base
-        model = model or (os.environ.get("LOCAL_LLM_MODEL") or "").strip()
-    if not base or not model:
-        return None, None
-    if base.endswith("/messages"):
-        url = base
-    elif base.endswith("/v1"):
-        url = base + "/messages"
-    else:
-        url = base + "/v1/messages"
-    return url, model
+    """Return primary (url, model) purely from env vars, or (None, None) if unset."""
+    cands = _llm_candidates()
+    return (cands[0][1], cands[0][2]) if cands else (None, None)
 
 
 def qwen_ask(prompt, max_tokens=2048, timeout=180):
-    """Call the local LLM (env-configured). Returns the text reply, or '' on failure."""
-    api_url, model = resolve_local_llm()
-    if not api_url:
-        return ""
-    payload = json.dumps({
-        "model": model,
-        "max_tokens": max_tokens,
-        "messages": [{"role": "user", "content": prompt}],
-    })
-    headers = ["-H", "Content-Type: application/json", "-H", "anthropic-version: 2023-06-01"]
-    if QWEN_API_KEY:
-        headers += ["-H", f"x-api-key: {QWEN_API_KEY}"]
-    result = subprocess.run(
-        ["curl", "-s", "--max-time", str(timeout), api_url] + headers + ["-d", payload],
-        capture_output=True, timeout=timeout + 10
-    )
-    resp = json.loads(result.stdout.decode('utf-8', errors='ignore'))
-    text = ""
-    for block in resp.get("content", []):
-        if block.get("type") == "text":
-            text += block.get("text", "")
-    return text.strip()
+    """Call env-configured LLM (local Qwen preferred, DGX Spark fallback). Returns text or ''."""
+    for proto, api_url, model, api_key in _llm_candidates():
+        payload = json.dumps({
+            "model": model,
+            "max_tokens": max_tokens,
+            "messages": [{"role": "user", "content": prompt}],
+        })
+        if proto == "anthropic":
+            headers = ["-H", "Content-Type: application/json", "-H", "anthropic-version: 2023-06-01"]
+            if api_key:
+                headers += ["-H", f"x-api-key: {api_key}"]
+        else:
+            headers = ["-H", "Content-Type: application/json"]
+            if api_key:
+                headers += ["-H", f"Authorization: Bearer {api_key}"]
+        try:
+            result = subprocess.run(
+                ["curl", "-s", "--connect-timeout", "5", "--max-time", str(timeout), api_url] + headers + ["-d", payload],
+                capture_output=True, timeout=timeout + 10
+            )
+            if result.returncode != 0 or not result.stdout:
+                continue
+            resp = json.loads(result.stdout.decode('utf-8', errors='ignore'))
+            if proto == "anthropic":
+                text = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+            else:
+                choices = resp.get("choices") or []
+                text = (choices[0].get("message") or {}).get("content", "") if choices else ""
+                text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+            if text.strip():
+                return text.strip()
+        except Exception:
+            continue
+    return ""
 
 
 def qwen_judge_duplicates(items):

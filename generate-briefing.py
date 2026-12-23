@@ -34,8 +34,8 @@ NEWS_SOURCES = [
     bing_rss('"AI agent" education OR "AI agent" retail'),
     bing_rss('"personal agent" OR "AI assistant" OR "Muse AI" OR "Grok bot"'),
     bing_rss('"Dots AI" OR "Instinct AI" OR "personal AI agent"'),
-    bing_rss('"new LLM" OR "new model" OR "diffusion model" OR "world model" AI'),
-    bing_rss('"open source model" OR "local model" AI release'),
+    bing_rss('"new LLM" OR "new AI model" OR "diffusion model" OR "world model" OR "frontier model"'),
+    bing_rss('"open source LLM" OR "open-weight model" OR "local LLM" OR "vision language model" AI release'),
 ]
 
 TEMPLATE_FILE = Path(__file__).parent / "templates" / "briefing-template.html"
@@ -515,13 +515,41 @@ def categorize_news(news_items):
     finance_keywords = ["finance", "banking", "trading", "investment", "financial", "fintech"]
     health_keywords = ["health", "healthcare", "medical", "doctor", "hospital", "patient", "education", "learning", "school"]
     personal_keywords = ["personal agent", "muse", "grok bot", "dots", "instinct", "assistant", "consumer", "lifestyle"]
-    models_keywords = ["new model", "llm", "diffusion model", "local model", "open source model", "open-source model", "world model", "model release", "model update", "model research"]
+    models_keywords = [
+        "llm", "large language model", "diffusion model", "world model",
+        "frontier model", "foundation model", "reasoning model",
+        "vision-language model", "vision language model", "vlm",
+        "multimodal model", "open-weight", "open weight",
+        "open source llm", "open-source llm", "local llm",
+        "new ai model", "ai model release", "ai model update",
+        "model weights", "weights released", "transformer model",
+        "video generation model", "image generation model", "speech model",
+    ]
+    non_ai_model_sources = (
+        "carscoops", "motor1", "caranddriver", "car and driver", "motortrend",
+        "edmunds", "autoblog", "topgear", "top gear", "autocar", "jalopnik",
+        "thedrive", "the drive", "kbb", "kelley blue book", "insideevs",
+    )
+    non_ai_vehicle_terms = (
+        "wilderness trim", "model year", "suv", "sedan", "pickup truck",
+        "hatchback", "crossover", "coupe", "convertible", "dealership",
+        "test drive", "horsepower", "drivetrain", "ev teaser", "off-road",
+    )
 
     for item in news_items:
         title = item["title"]
         title_lower = title.lower()
+        source_lower = item.get("source", "").lower()
+        link_lower = item.get("link", "").lower()
         # Include the summary in keyword matching for better categorization
         text = (title_lower + " " + item.get("summary", "").lower())
+
+        # Exclude non-AI car/vehicle "model" stories unless they explicitly discuss AI models
+        is_ai_model_story = any(kw in text for kw in models_keywords)
+        is_auto_source = any(src in source_lower or src in link_lower for src in non_ai_model_sources)
+        is_vehicle_story = any(term in text for term in non_ai_vehicle_terms)
+        if (is_auto_source or is_vehicle_story) and not is_ai_model_story:
+            continue
 
         if any(kw in text for kw in agentic_keywords):
             categories["Agentic AI"].append(item)

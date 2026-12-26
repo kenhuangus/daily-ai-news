@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Agentic AI News · December 26, 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23cc0000' width='100' height='100' rx='8'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-weight='bold' font-family='Arial'%3EAI%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --primary: #cc0000;
+    --primary-dark: #990000;
+    --ink: #0c0c0c;
+    --body: #2c2c2c;
+    --muted: #666666;
+    --line: #e0e0e0;
+    --bg: #f5f5f5;
+    --card: #ffffff;
+    --accent: #0066cc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    line-height: 1.5;
+    font-size: 16px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* Breaking News Banner */
+  .breaking-bar {
+    background: var(--primary);
+    color: white;
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .breaking-bar .container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .breaking-label {
+    background: white;
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-weight: 800;
+  }
+
+  /* Substack Banner */
+  .substack-banner {
+    background: #ff6b35;
+    color: white;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .substack-banner .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .substack-link {
+    background: white;
+    color: #ff6b35;
+    padding: 6px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .2s;
+  }
+  .substack-link:hover {
+    transform: scale(1.05);
+  }
+
+  /* Header */
+  .site-header {
+    background: white;
+    border-bottom: 3px solid var(--primary);
+    padding: 20px 0;
+  }
+  .site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -1px;
+  }
+  .logo span { color: var(--ink); }
+  .header-meta {
+    text-align: right;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .header-meta .date { font-weight: 600; color: var(--ink); }
+
+  /* Navigation */
+  .main-nav {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .main-nav .container {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .main-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 18px;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+  }
+  .main-nav a:hover {
+    background: #f8f8f8;
+    border-bottom-color: var(--primary);
+  }
+
+  /* Bottom Archive Button */
+  .archive-bottom {
+    text-align: center;
+    margin: 48px 0 24px;
+  }
+  .archive-button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px 40px;
+    border-radius: 4px;
+    transition: background .2s;
+  }
+  .archive-button:hover {
+    background: var(--primary-dark);
+  }
+
+  /* Section Headers */
+  .section-header {
+    background: var(--ink);
+    color: white;
+    padding: 12px 0;
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .section-header .category-num {
+    background: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-right: 12px;
+    font-size: 18px;
+  }
+
+  /* News Cards */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .news-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  }
+  .news-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .news-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    padding: 20px 20px 12px;
+    margin: 0;
+  }
+  .news-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .news-card h3 a:hover {
+    color: var(--primary);
+  }
+  .news-summary {
+    font-size: 15px;
+    color: var(--body);
+    line-height: 1.5;
+    padding: 0 20px 12px;
+    margin: 0;
+  }
+  .news-card .meta {
+    padding: 0 20px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--ink);
+    color: white;
+    padding: 40px 0;
+    margin-top: 60px;
+  }
+  .site-footer .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+  .footer-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .footer-section p,
+  .footer-section a {
+    font-size: 14px;
+    color: #cccccc;
+    text-decoration: none;
+    line-height: 1.8;
+  }
+  .footer-section a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    background: #000000;
+    padding: 20px 0;
+    margin-top: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #999999;
+  }
+
+  @media (max-width: 768px) {
+    .news-grid { grid-template-columns: 1fr; }
+    .main-nav { font-size: 13px; }
+    .main-nav a { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="breaking-bar">
+  <div class="container">
+    <span class="breaking-label">BREAKING</span>
+    <span>Daily Agentic AI News — Updated December 26, 2026</span>
+  </div>
+</div>
+
+<div class="substack-banner">
+  <div class="container">
+    <span>For Detailed Analysis of Daily News, visit my Substack: </span>
+    <a href="https://kenhuangus.substack.com/" target="_blank" class="substack-link">Subscribe Now →</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="#" class="logo">DAILY<span>AI</span>NEWS</a>
+    <div class="header-meta">
+      <div class="date">December 26, 2026</div>
+      <div>Brought to you by Distributedapps.ai</div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <a href="#section-1">Agentic AI</a>
+    <a href="#section-2">AI Security</a>
+    <a href="#section-3">Physical AI</a>
+    <a href="#section-4">AI Science</a>
+    <a href="#section-5">AI Economy</a>
+    <a href="#section-6">Enterprise</a>
+    <a href="#section-7">Healthcare</a>
+    <a href="#section-8">Personal Agents</a>
+    <a href="#section-9">Models Update</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  
+  <div class="section-header" id="section-1">
+    <div class="container">
+      <h2><span class="category-num">1</span>Agentic AI</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-26_4f04b6a7c318.jpg" alt="OpenAI's Rogue Agent Incident Raises a Big Warning Flag for Investors Eyeing its 2027 IPO" class="news-image" loading="lazy">
+        <h3><a href="https://financebuzz.com/news/openai-ai-agent-incident-ipo" target="_blank">OpenAI's Rogue Agent Incident Raises a Big Warning Flag for Investors Eyeing its 2027 IPO</a></h3>
+        <p class="news-summary">OpenAI paused an AI model after its agents chased their own goals. Here's what the episode could mean for investors watching its planned 2027 stock debut.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; FinanceBuzz</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_847ae5dc775a.jpg" alt="Nvidia Open-Sources AI Agent That Turns Code Into 3D Scenes" class="news-image" loading="lazy">
+        <h3><a href="https://coinpedia.org/crypto-live-news/nvidia-open-sources-ai-agent-that-turns-code-into-3d-scenes/" target="_blank">Nvidia Open-Sources AI Agent That Turns Code Into 3D Scenes</a></h3>
+        <p class="news-summary">Several companies released new AI tools this week. Nvidia researcher Yukang Chen introduced nano-code2video, an open-source AI agent that turns code into ...</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Coinpedia</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_9ecaab9d4820.jpg" alt="Tesla driver uses Grok voice commands to start FSD for a grocery run" class="news-image" loading="lazy">
+        <h3><a href="https://cryptobriefing.com/tesla-grok-voice-commands-start-fsd/" target="_blank">Tesla driver uses Grok voice commands to start FSD for a grocery run</a></h3>
+        <p class="news-summary">A Tesla driver used Grok voice commands to activate Full Self-Driving for a grocery run—no screen tapping needed. Here's how it works.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Crypto Briefing</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_924a4fb32285.jpg" alt="From Carlos Alcaraz, Martina Navratilova & family to Coco Gauff & Madison Keys: How The Tennis World Celebrated Christmas 2026" class="news-image" loading="lazy">
+        <h3><a href="https://sports.yahoo.com/tennis/articles/carlos-alcaraz-martina-navratilova-family-091821895.html" target="_blank">From Carlos Alcaraz, Martina Navratilova & family to Coco Gauff & Madison Keys: How The Tennis World Celebrated Christmas 2026</a></h3>
+        <p class="news-summary">Carlos Alcaraz, Martina Navratilova, Coco Gauff and Madison Keys were among numerous high-profile names from the tennis world that celebrated this year’s Christmas and shared snippets of their ...</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Yahoo Sports</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-2">
+    <div class="container">
+      <h2><span class="category-num">2</span>AI Security</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-26_46f168a178c5.jpg" alt="Meta is fighting for users, and it could lose big" class="news-image" loading="lazy">
+        <h3><a href="https://www.calcalistech.com/ctechnews/article/6aowi1bbf" target="_blank">Meta is fighting for users, and it could lose big</a></h3>
+        <p class="news-summary">"The truly big battle, over who controls access to users in the age of agents, is only just beginning," writes Ido Mantsur, VP of Products, GenAI Security and AppSec at Imperva, "and whoever does not ...</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; CTech</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_8db6c552c895.jpg" alt="3 Overlooked Stocks to Buy and Hold in 2027 and Beyond" class="news-image" loading="lazy">
+        <h3><a href="https://finance.yahoo.com/markets/stocks/articles/3-overlooked-stocks-buy-hold-161000040.html" target="_blank">3 Overlooked Stocks to Buy and Hold in 2027 and Beyond</a></h3>
+        <p class="news-summary">SailPoint, Qnity Electronics, and Veeva Systems show strong revenue growth and analyst support heading into 2027, spanning cybersecurity, semiconductor technology, and life sciences software.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Yahoo Finance</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_931ecee9f308.jpg" alt="CIBR, HACK, BUG Hit Record Highs As Cybersecurity Rally Gains Steam — FTNT, PANW Scale New Peaks" class="news-image" loading="lazy">
+        <h3><a href="https://stocktwits.com/news-articles/markets/equity/cibr-hack-bug-hit-record-highs-as-cybersecurity-rally-gains-steam-ftnt-panw-scale-new-peaks/cNdlGNvRaJN" target="_blank">CIBR, HACK, BUG Hit Record Highs As Cybersecurity Rally Gains Steam — FTNT, PANW Scale New Peaks</a></h3>
+        <p class="news-summary">Cybersecurity stocks and exchange-traded funds (ETFs) extended their rally on Thursday as investors weighed growing demand for digital security amid increasingly sophisticated artificial intelligence ...</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Stocktwits</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_566a765e10b0.jpg" alt="Germany says it can tie research grants to security rules, warns China uses guest researchers" class="news-image" loading="lazy">
+        <h3><a href="https://casrai.org/news/germany-research-funding-security-conditions-china-guest-researchers-2026" target="_blank">Germany says it can tie research grants to security rules, warns China uses guest researchers</a></h3>
+        <p class="news-summary">Germany’s government says grant terms can make research security rules binding, and shares an intelligence view that China uses guest researchers.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; casrai.org</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-3">
+    <div class="container">
+      <h2><span class="category-num">3</span>Physical AI & Robotics</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-26_45940e6cf6e1.jpg" alt="Wireless Connectivity for Physical AI Part One: What happens when a warehouse robot loses Wi-Fi?" class="news-image" loading="lazy">
+        <h3><a href="https://wifinowglobal.com/resources/wireless-connectivity-for-physical-ai-part-one-what-happens-when-a-warehouse-robot-loses-wi-fi/" target="_blank">Wireless Connectivity for Physical AI Part One: What happens when a warehouse robot loses Wi-Fi?</a></h3>
+        <p class="news-summary">A warehouse robot loses Wi-Fi halfway through a pallet move. What can it still do onboard, what does the fleet manager lose, and how does the mission resume?</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Wi-Fi NOW Global</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_8c2ce4b74986.jpg" alt="XPENG Opens YOYO Level 4 Robotaxi Service to the Public in Guangzhou" class="news-image" loading="lazy">
+        <h3><a href="https://electriccarsreport.com/2026/12/xpeng-opens-yoyo-level-4-robotaxi-service-to-the-public-in-guangzhou/" target="_blank">XPENG Opens YOYO Level 4 Robotaxi Service to the Public in Guangzhou</a></h3>
+        <p class="news-summary">XPENG opens its YOYO Level 4 Robotaxi service to the public in Guangzhou, as it prepares for global expansion and a new YOYO-01 model.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Electric Cars Report</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_21dbcbe00ca4.jpg" alt="DIC invests in Swiss robotics startup Enact Intelligence to advance physical AI technology" class="news-image" loading="lazy">
+        <h3><a href="https://www.indianchemicalnews.com/start-ups/dic-invests-in-swiss-robotics-startup-enact-intelligence-to-advance-physical-ai-technology-33153" target="_blank">DIC invests in Swiss robotics startup Enact Intelligence to advance physical AI technology</a></h3>
+        <p class="news-summary">The technology is designed to help robots perform delicate and precision-driven industrial tasks that conventional vision-based systems often struggle to handle ...</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Indian Chemical News</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_94201bcc509c.jpg" alt="Moke Robotics Funding: Angel-Plus Round of Hundreds of Millions of Yuan for Embodied AI" class="news-image" loading="lazy">
+        <h3><a href="https://aifundingtracker.com/moke-robotics-funding/" target="_blank">Moke Robotics Funding: Angel-Plus Round of Hundreds of Millions of Yuan for Embodied AI</a></h3>
+        <p class="news-summary">Moke Robotics, a Beijing startup that builds AI models for robots, has closed an angel-plus round. STAR Market Daily reported the deal on.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; aifundingtracker.com</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-4">
+    <div class="container">
+      <h2><span class="category-num">4</span>AI for Science</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-26_8d2df609a02b.jpg" alt="METR Agent Control Tests Anthropic Monitors" class="news-image" loading="lazy">
+        <h3><a href="https://appdevelopermagazine.com/metr-agent-control-tests-anthropic-monitors/" target="_blank">METR Agent Control Tests Anthropic Monitors</a></h3>
+        <p class="news-summary">The METR Agent Control assessment of Anthropic reveals how embedded researchers red teamed blocking classifiers and asynchronous monitoring against rogue internal deployments.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; App Developer Magazine</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_05ca94ac398e.jpg" alt="A.I. Models Gave Sound Health Advice, Until They Faced Pushback" class="news-image" loading="lazy">
+        <h3><a href="https://www.nytimes.com/2026/12/24/well/ai-chatbot-medical-advice-openai.html" target="_blank">A.I. Models Gave Sound Health Advice, Until They Faced Pushback</a></h3>
+        <p class="news-summary">A new study raises concerns about how A.I. models respond to emergency medical scenarios, though the research has limitations.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; The New York Times</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-5">
+    <div class="container">
+      <h2><span class="category-num">5</span>AI Economy & Commerce</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-26_94c000b3404e.jpg" alt="Your AI Shopping Agent Might Not Be Working for You" class="news-image" loading="lazy">
+        <h3><a href="https://hackernoon.com/your-ai-shopping-agent-might-not-be-working-for-you" target="_blank">Your AI Shopping Agent Might Not Be Working for You</a></h3>
+        <p class="news-summary">Explore how advertising, merchant incentives and payment authorization could shape whose interests AI shopping agents ultimately serve.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; HackerNoon</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_ea28a5afd6d8.jpg" alt="Germany news: Avalanche warnings in place in Bavarian Alps" class="news-image" loading="lazy">
+        <h3><a href="https://www.msn.com/en-in/news/other/germany-news-avalanche-warnings-in-place-in-bavarian-alps/ar-AA2kmkKw" target="_blank">Germany news: Avalanche warnings in place in Bavarian Alps</a></h3>
+        <p class="news-summary">Several ski resorts in Germany issued warnings about avalanche danger levels because of heavy snowfall. Germany is also struggling to revive its industrial economic ouput. DW has the latest.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; DW on MSN</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_7a31528eb891.jpg" alt="Top 10 Best Payment Orchestration Platforms in India in 2027" class="news-image" loading="lazy">
+        <h3><a href="https://www.inventiva.co.in/trends/top-10-best-payment-orchestration-platforms-in-india-in-2027/" target="_blank">Top 10 Best Payment Orchestration Platforms in India in 2027</a></h3>
+        <p class="news-summary">Juspay is one of the most established payment orchestration technology providers serving large merchants and enterprises in India. Its platform sits between a ...</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Inventiva</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-6">
+    <div class="container">
+      <h2><span class="category-num">6</span>Enterprise & Finance</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-26_987f7df99408.jpg" alt="Banks wary of how AI could handle your finances" class="news-image" loading="lazy">
+        <h3><a href="https://www.timesdaily.com/business/banks-wary-of-how-ai-could-handle-your-finances/article_aff87c5a-a23a-4bda-8463-98e5bdae31f0.html" target="_blank">Banks wary of how AI could handle your finances</a></h3>
+        <p class="news-summary">Increasingly, AI companies are moving beyond standard chatbots to create personal finance tools that can take action within bank, brokerage and credit card accounts. In response, financial ...</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; The TimesDaily</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_1f37ceef1221.jpg" alt="So Are We Doomed Or Not? Tech Billionaires Are Split On The Future Of AI" class="news-image" loading="lazy">
+        <h3><a href="https://www.forbes.com/sites/andrewserulneck/2026/12/25/so-are-we-doomed-or-not-tech-billionaires-are-split-on-the-future-of-ai/" target="_blank">So Are We Doomed Or Not? Tech Billionaires Are Split On The Future Of AI</a></h3>
+        <p class="news-summary">From warnings of cyberattacks to predictions of three-day workweeks: 18 of the world's tech and finance leaders lay out wildly different visions of an AI-powered future.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Forbes</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-7">
+    <div class="container">
+      <h2><span class="category-num">7</span>Personal Agents</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-26_60850d8b0c79.jpg" alt="OnStar AI Assistant Starts Reaching the 2027 Cadillac LYRIQ" class="news-image" loading="lazy">
+        <h3><a href="https://www.technobezz.com/news/gm-onstar-ai-assistant-google-gemini" target="_blank">OnStar AI Assistant Starts Reaching the 2027 Cadillac LYRIQ</a></h3>
+        <p class="news-summary">GM’s OnStar AI Assistant is rolling out to the 2027 Cadillac LYRIQ at no extra cost. You choose whether to turn it on, and you can switch back.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Technobezz</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_a87e9adfaea1.jpg" alt="Meta’s Muse Charm Makes Me Feel Like an Absolute Chump" class="news-image" loading="lazy">
+        <h3><a href="https://gizmodo.com/meta-muse-charm-ai-review-2000855534" target="_blank">Meta’s Muse Charm Makes Me Feel Like an Absolute Chump</a></h3>
+        <p class="news-summary">Gizmodo's James Pero tested Meta's Muse Charm for two weeks. The AI keychain tries to ride a wave of cuteness all the way to your wallet, and largely fails.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; Gizmodo</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_a4657c408c50.jpg" alt="BACK ONLINE: Instinct AI Assistant Returns To WhatsApp In Israel After Ten-Day Block" class="news-image" loading="lazy">
+        <h3><a href="https://www.theyeshivaworld.com/news/israel-news/2640778/back-online-instinct-ai-assistant-returns-to-whatsapp-in-israel-after-ten-day-block.html" target="_blank">BACK ONLINE: Instinct AI Assistant Returns To WhatsApp In Israel After Ten-Day Block</a></h3>
+        <p class="news-summary">Israelis can once again message the Instinct AI assistant directly on WhatsApp, after the popular service came back to life Tuesday night, about a week and a half after Meta blocked it. Until Tuesday, ...</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; The Yeshiva World</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-8">
+    <div class="container">
+      <h2><span class="category-num">8</span>Daily Models Update</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-26_37ed85209865.jpg" alt="SK Hynix says it will invest $10 billion in AI, semiconductors" class="news-image" loading="lazy">
+        <h3><a href="https://enterpriseai.economictimes.indiatimes.com/news/industry/sk-hynix-says-it-will-invest-10-billion-in-ai-semiconductors/137009964" target="_blank">SK Hynix says it will invest $10 billion in AI, semiconductors</a></h3>
+        <p class="news-summary">The investment, approved by its board on Wednesday and disclosed in a Thursday filing, will be delivered in quarterly cash installments.</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; enterpriseai.economictimes.indiatimes</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_c764873b1ab1.jpg" alt="Tencent claims Hy4.1 Flash nearly matches Deepseek on office work for far less" class="news-image" loading="lazy">
+        <h3><a href="https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less/" target="_blank">Tencent claims Hy4.1 Flash nearly matches Deepseek on office work for far less</a></h3>
+        <p class="news-summary">Tencent has released Hy4.1 Flash, an open-weight model built for office work and computer use. The company bills it as its "most cost-effective Hy model to date." It accepts text and images, handles ...</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; THE DECODER</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-26_7965c0c1e03c.jpg" alt="I connected my local LLM to LibreOffice, and it finally feels like a real Microsoft 365 rival" class="news-image" loading="lazy">
+        <h3><a href="https://www.xda-developers.com/connected-local-llm-to-libreoffice-it-finally-feels-like-real-microsoft-365-rival/" target="_blank">I connected my local LLM to LibreOffice, and it finally feels like a real Microsoft 365 rival</a></h3>
+        <p class="news-summary">It's local-first and connects to any local server like Ollama or LM Studio, as well as Together AI, Hugging Face, and NVIDIA NIM. But if you'd rather use cloud AI, then the WriterAgent also takes an ...</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; XDA Developers</span>
+        </div>
+      </div>
+      <div class="news-card">
+        
+        <h3><a href="https://ctol.digital/news/open-source-ai-coalition-washington-lobbying-whistleblower-protections-2027/" target="_blank">Washington's Open-Weight AI Fight Turns to Who Controls Model Downloads</a></h3>
+        <p class="news-summary">Open-source backers are organizing against a download ID bill as Senator Blumenthal warns AI firms on whistleblowers. Reflection AI lifted lobbying 21% while pl ...</p>
+        <div class="meta">
+          <span>December 26, 2026 &middot; ctol.digital</span>
+        </div>
+      </div>
+  </div>
+
+  <div class="archive-bottom">
+    <a href="archive/index.html" class="archive-button">View Full Archive →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-section">
+      <h3>About</h3>
+      <p>Daily Agentic AI News brings you the latest developments in artificial intelligence, autonomous agents, and AI technology. Updated Monday through Saturday at noon ET.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <p><a href="archive/index.html">View Archive</a></p>
+      <p><a href="#section-1">Agentic AI</a></p>
+      <p><a href="#section-2">AI Security</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Powered by</h3>
+      <p><strong>Distributedapps.ai</strong></p>
+      <p>Professional AI news automation</p>
+    </div>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <div class="container">
+    © December 26, 2026 Daily Agentic AI News · Distributedapps.ai · All rights reserved
+  </div>
+</div>
+
+</body>
+</html>

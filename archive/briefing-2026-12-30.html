@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Agentic AI News · December 30, 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23cc0000' width='100' height='100' rx='8'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-weight='bold' font-family='Arial'%3EAI%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --primary: #cc0000;
+    --primary-dark: #990000;
+    --ink: #0c0c0c;
+    --body: #2c2c2c;
+    --muted: #666666;
+    --line: #e0e0e0;
+    --bg: #f5f5f5;
+    --card: #ffffff;
+    --accent: #0066cc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    line-height: 1.5;
+    font-size: 16px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* Breaking News Banner */
+  .breaking-bar {
+    background: var(--primary);
+    color: white;
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .breaking-bar .container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .breaking-label {
+    background: white;
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-weight: 800;
+  }
+
+  /* Substack Banner */
+  .substack-banner {
+    background: #ff6b35;
+    color: white;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .substack-banner .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .substack-link {
+    background: white;
+    color: #ff6b35;
+    padding: 6px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .2s;
+  }
+  .substack-link:hover {
+    transform: scale(1.05);
+  }
+
+  /* Header */
+  .site-header {
+    background: white;
+    border-bottom: 3px solid var(--primary);
+    padding: 20px 0;
+  }
+  .site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -1px;
+  }
+  .logo span { color: var(--ink); }
+  .header-meta {
+    text-align: right;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .header-meta .date { font-weight: 600; color: var(--ink); }
+
+  /* Navigation */
+  .main-nav {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .main-nav .container {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .main-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 18px;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+  }
+  .main-nav a:hover {
+    background: #f8f8f8;
+    border-bottom-color: var(--primary);
+  }
+
+  /* Bottom Archive Button */
+  .archive-bottom {
+    text-align: center;
+    margin: 48px 0 24px;
+  }
+  .archive-button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px 40px;
+    border-radius: 4px;
+    transition: background .2s;
+  }
+  .archive-button:hover {
+    background: var(--primary-dark);
+  }
+
+  /* Section Headers */
+  .section-header {
+    background: var(--ink);
+    color: white;
+    padding: 12px 0;
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .section-header .category-num {
+    background: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-right: 12px;
+    font-size: 18px;
+  }
+
+  /* News Cards */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .news-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  }
+  .news-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .news-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    padding: 20px 20px 12px;
+    margin: 0;
+  }
+  .news-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .news-card h3 a:hover {
+    color: var(--primary);
+  }
+  .news-summary {
+    font-size: 15px;
+    color: var(--body);
+    line-height: 1.5;
+    padding: 0 20px 12px;
+    margin: 0;
+  }
+  .news-card .meta {
+    padding: 0 20px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--ink);
+    color: white;
+    padding: 40px 0;
+    margin-top: 60px;
+  }
+  .site-footer .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+  .footer-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .footer-section p,
+  .footer-section a {
+    font-size: 14px;
+    color: #cccccc;
+    text-decoration: none;
+    line-height: 1.8;
+  }
+  .footer-section a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    background: #000000;
+    padding: 20px 0;
+    margin-top: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #999999;
+  }
+
+  @media (max-width: 768px) {
+    .news-grid { grid-template-columns: 1fr; }
+    .main-nav { font-size: 13px; }
+    .main-nav a { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="breaking-bar">
+  <div class="container">
+    <span class="breaking-label">BREAKING</span>
+    <span>Daily Agentic AI News — Updated December 30, 2026</span>
+  </div>
+</div>
+
+<div class="substack-banner">
+  <div class="container">
+    <span>For Detailed Analysis of Daily News, visit my Substack: </span>
+    <a href="https://kenhuangus.substack.com/" target="_blank" class="substack-link">Subscribe Now →</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="#" class="logo">DAILY<span>AI</span>NEWS</a>
+    <div class="header-meta">
+      <div class="date">December 30, 2026</div>
+      <div>Brought to you by Distributedapps.ai</div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <a href="#section-1">Agentic AI</a>
+    <a href="#section-2">AI Security</a>
+    <a href="#section-3">Physical AI</a>
+    <a href="#section-4">AI Science</a>
+    <a href="#section-5">AI Economy</a>
+    <a href="#section-6">Enterprise</a>
+    <a href="#section-7">Healthcare</a>
+    <a href="#section-8">Personal Agents</a>
+    <a href="#section-9">Models Update</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  
+  <div class="section-header" id="section-1">
+    <div class="container">
+      <h2><span class="category-num">1</span>Agentic AI</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-30_c8531a30924e.jpg" alt="KAERI Launches On-Premises AI Agent Portal for All Employees" class="news-image" loading="lazy">
+        <h3><a href="https://www.unite.ai/kaeri-launches-on-premises-ai-agent-portal-for-all-employees/" target="_blank">KAERI Launches On-Premises AI Agent Portal for All Employees</a></h3>
+        <p class="news-summary">The Korea Atomic Energy Research Institute (KAERI) has opened an internal AI agent portal to all employees, allowing them to draft documents, analyze research data and assist with nuclear software ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Unite.AI</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_2fa818e41ac6.jpg" alt="America’s car dealers have finally run into a negotiator they can’t wear down" class="news-image" loading="lazy">
+        <h3><a href="https://www.msn.com/en-us/autos/general/america-s-car-dealers-have-finally-run-into-a-negotiator-they-can-t-wear-down/ar-AA2kBoHg" target="_blank">America’s car dealers have finally run into a negotiator they can’t wear down</a></h3>
+        <p class="news-summary">Auto dealers find themselves pitted against AI bots that can’t be worn down by the usual tactics.</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; The Wall Street Journal on MSN</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_f5952e372bd1.jpg" alt="The GPU isn’t enough: 4 shifts that will rewrite the AI playbook in 2027" class="news-image" loading="lazy">
+        <h3><a href="https://www.expresscomputer.in/guest-blogs/the-gpu-isnt-enough-4-shifts-that-will-rewrite-the-ai-playbook-in-2027/142966/" target="_blank">The GPU isn’t enough: 4 shifts that will rewrite the AI playbook in 2027</a></h3>
+        <p class="news-summary">For the past few years, the AI race has seemed to come down to one question: how many GPUs can you get? In 2027, that will no longer be enough. […] ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Express Computer</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_cea0c2f502c8.jpg" alt="Kakao Adds Hearts AI Assistant to KakaoTalk for Messaging, Money Transfers" class="news-image" loading="lazy">
+        <h3><a href="https://www.sportschosun.com/en/culture/2026-12-30/202612300100172080012808" target="_blank">Kakao Adds Hearts AI Assistant to KakaoTalk for Messaging, Money Transfers</a></h3>
+        <p class="news-summary">Kakao is making a full-scale push into personal AI agents built around KakaoTalk. The service handles key KakaoTalk functions—from sending messages and ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Sports Chosun</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-2">
+    <div class="container">
+      <h2><span class="category-num">2</span>AI Security</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-30_ff1862197198.jpg" alt="Cybersecurity stocks rise after Google AI code breach" class="news-image" loading="lazy">
+        <h3><a href="https://seekingalpha.com/news/4687422-cybersecurity-stocks-rise-after-google-ai-code-breach" target="_blank">Cybersecurity stocks rise after Google AI code breach</a></h3>
+        <p class="news-summary">Google reports a hacker stole Gemini AI model code from a cloud-testing environment; Okta gains 4.4% and SentinelOne 4.2% premarket.</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Seeking Alpha</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_e18d5abd1a66.jpg" alt="Enterprise tech in 2026: Seven reality checks for CXOs" class="news-image" loading="lazy">
+        <h3><a href="https://www.livemint.com/cio/opinion/enterprise-tech-in-2026-seven-reality-checks-for-cxos-291798622773898.html" target="_blank">Enterprise tech in 2026: Seven reality checks for CXOs</a></h3>
+        <p class="news-summary">From disappointing AI returns and rogue agents to cloud outages, cybersecurity vulnerabilities and a changing IT jobs market, 2026 exposed the fault lines in enterprise technology transformation.</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Mint</span>
+        </div>
+      </div>
+      <div class="news-card">
+        
+        <h3><a href="https://www.helpnetsecurity.com/2026/12/30/hottest-cybersecurity-open-source-tools-of-the-month-december-2026/" target="_blank">Hottest cybersecurity open-source tools of the month: December 2026</a></h3>
+        <p class="news-summary">This article features open-source cybersecurity tools that are gaining attention for strengthening security across various environments.</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Help Net Security</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-3">
+    <div class="container">
+      <h2><span class="category-num">3</span>Physical AI & Robotics</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-30_079e7add7016.jpg" alt="1X Ships First Neo Humanoids, Drops Teleoperation Entirely" class="news-image" loading="lazy">
+        <h3><a href="https://aiweekly.co/alerts/1x-ships-first-neo-humanoids-drops-teleoperation-entirely" target="_blank">1X Ships First Neo Humanoids, Drops Teleoperation Entirely</a></h3>
+        <p class="news-summary">X began shipping its Neo humanoid robot on December 29, two days before its 2026 deadline, with the first units going to friends and family of ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; aiweekly</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_879134617241.png" alt="WeiyunCreation Outlines Its Vision for a Global Distributed Computing Network for Physical AI" class="news-image" loading="lazy">
+        <h3><a href="https://finance.yahoo.com/technology/ai/articles/weiyuncreation-outlines-vision-global-distributed-085400407.html" target="_blank">WeiyunCreation Outlines Its Vision for a Global Distributed Computing Network for Physical AI</a></h3>
+        <p class="news-summary">Over the past few years, large AI models have demonstrated a remarkable ability to generate content. But taking AI beyond the digital world poses new challenges in factories, at ports, on roads, and ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Yahoo Finance</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_863ef893e92d.jpg" alt="Posco DX, Douzone Bizon join forces to support AI transformation in manufacturing" class="news-image" loading="lazy">
+        <h3><a href="https://biz.heraldcorp.com/article/10984289" target="_blank">Posco DX, Douzone Bizon join forces to support AI transformation in manufacturing</a></h3>
+        <p class="news-summary">Posco DX and Douzone Bizon announced Wednesday they will jointly develop a manufacturing-focused solution combining physical AI, smart factory and manufacturing ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Herald Business</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-4">
+    <div class="container">
+      <h2><span class="category-num">4</span>AI for Science</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-30_3f2ad87abd00.jpg" alt="Anthropic’s A.I. Found 270 Potential Biological ‘Discoveries.’ Now, the Company Will Pay Scientists Up to $100 Million to Test Them" class="news-image" loading="lazy">
+        <h3><a href="https://www.smithsonianmag.com/smart-news/anthropics-ai-found-270-potential-biological-discoveries-now-the-company-will-pay-scientists-up-to-100-million-to-test-them-180990114/" target="_blank">Anthropic’s A.I. Found 270 Potential Biological ‘Discoveries.’ Now, the Company Will Pay Scientists Up to $100 Million to Test Them</a></h3>
+        <p class="news-summary">The newly released Claude Conjectures catalog contains ideas about everything from sharks' sense of smell to unusual antibodies in hippos. But some researchers are wary of letting Anthropic steer scie ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Smithsonian Magazine</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_7b4d239cc6d6.jpg" alt="When Scientific AI Chooses Its Own Evidence" class="news-image" loading="lazy">
+        <h3><a href="https://www.forbes.com/councils/forbestechcouncil/2026/12/29/when-scientific-ai-chooses-its-own-evidence/" target="_blank">When Scientific AI Chooses Its Own Evidence</a></h3>
+        <p class="news-summary">The value of this analysis will depend on objectives. Typically, a manufacturer working to refine an existing product can sensibly focus on a specific area. However, if a business states that it is ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Forbes</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_ac26ecf4b5a1.jpg" alt="AI Research Agents Keep Delivering Work Users Canceled, New Benchmark Finds" class="news-image" loading="lazy">
+        <h3><a href="https://www.techtimes.com/articles/333029/20261227/ai-research-agents-keep-delivering-work-users-canceled-new-benchmark-finds.htm" target="_blank">AI Research Agents Keep Delivering Work Users Canceled, New Benchmark Finds</a></h3>
+        <p class="news-summary">AI research agents often keep delivering work that users canceled or paused, according to a new benchmark from a Zhejiang University and Ant Group lab. All five tested models scored under 71 out of ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Tech Times</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_344f1db8c1a9.jpg" alt="2027 Enterprise AI Application Development Trend Report" class="news-image" loading="lazy">
+        <h3><a href="https://eu.36kr.com/en/p/4134142948779529" target="_blank">2027 Enterprise AI Application Development Trend Report</a></h3>
+        <p class="news-summary">Based on cutting-edge domestic and international forecasts and authoritative industry research, this comprehensive analysis systematically outlines 5 pivotal development trends across key sectors, ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; eu.36kr</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-5">
+    <div class="container">
+      <h2><span class="category-num">5</span>AI Economy & Commerce</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-30_6f758b7b3178.jpg" alt="Christian Hoff Joins Zscaler as Public Sector SVP" class="news-image" loading="lazy">
+        <h3><a href="https://www.govconwire.com/articles/christian-hoff-named-zscaler-public-sector-svp" target="_blank">Christian Hoff Joins Zscaler as Public Sector SVP</a></h3>
+        <p class="news-summary">Zscaler Public Sector SVP Christian Hoff previously led defense and civilian government businesses at AWS and worked at Booz Allen.</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; GovCon Wire</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_e56f4dabaf18.jpg" alt="From Experimentation to Execution: What Industry Leaders Expect from 2027" class="news-image" loading="lazy">
+        <h3><a href="https://www.itvoice.in/from-experimentation-to-execution-what-industry-leaders-expect-from-2027" target="_blank">From Experimentation to Execution: What Industry Leaders Expect from 2027</a></h3>
+        <p class="news-summary">Foreign providers account for roughly 90% of India’s cloud market. This concentration raises important questions around data sovereignty, resilience and long-term control over critical digital ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; IT Voice</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_30725343885b.jpg" alt="XPENG’s 100,000th Overseas Delivery of 2026 Sees a Returning Customer Take Home Norway’s First G9L" class="news-image" loading="lazy">
+        <h3><a href="https://finance.yahoo.com/technology/articles/xpeng-100-000th-overseas-delivery-084500345.html" target="_blank">XPENG’s 100,000th Overseas Delivery of 2026 Sees a Returning Customer Take Home Norway’s First G9L</a></h3>
+        <p class="news-summary">XPENG marked its 100,000th overseas vehicle delivery of 2026 in Norway, the company's first overseas market and the starting point of its international expansion.The milestone vehicle was the XPENG ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Yahoo Finance</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_084fb02fdba1.jpg" alt="Share markets crash, bank stocks drag: Sensex ends 300 points down, Nifty below 25,150" class="news-image" loading="lazy">
+        <h3><a href="https://www.msn.com/en-in/money/economy/share-markets-crash-bank-stocks-drag-sensex-ends-300-points-down-nifty-below-25-150/ar-AA2kBovC" target="_blank">Share markets crash, bank stocks drag: Sensex ends 300 points down, Nifty below 25,150</a></h3>
+        <p class="news-summary">The Indian stock market ended Wednesday's session, December 30, on a weak note, with benchmark indices facing selling pressure after starting the day with strong gains. The BSE Sensex closed under 81, ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; ABP News on MSN</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-6">
+    <div class="container">
+      <h2><span class="category-num">6</span>Healthcare & Education</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-30_bf465d288119.jpg" alt="Predictive Healthcare: AI Is Changing The Way We Detect And Treat Disease" class="news-image" loading="lazy">
+        <h3><a href="https://www.forbes.com/sites/chuckbrooks/2026/12/29/predictive-healthcare-ai-is-changing-the-way-we-detect-and-treat-disease/" target="_blank">Predictive Healthcare: AI Is Changing The Way We Detect And Treat Disease</a></h3>
+        <p class="news-summary">Artificial intelligence and predictive analytics are shifting healthcare from a reactive model to proactive prevention and customized treatment.</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Forbes</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_aa95ce053022.jpg" alt="See the 766 US school districts flagged for racial gaps in special ed" class="news-image" loading="lazy">
+        <h3><a href="https://www.yahoo.com/news/us/articles/see-766-us-school-districts-041147932.html" target="_blank">See the 766 US school districts flagged for racial gaps in special ed</a></h3>
+        <p class="news-summary">The Education Department wants to scrap a formula that required 766 school districts to reserve $287 million for intervention.</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Yahoo</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_b8ed5ae6064a.jpg" alt="Apple’s Depth Pro 2 AI Model Could Allow Standard iPhone Model Users to Capture Photos, Videos With Pro Model-Like Depth of Field" class="news-image" loading="lazy">
+        <h3><a href="https://www.gadgets360.com/ai/news/apple-depth-pro-2-ai-model-iphone-camera-lidar-sensor-report-12529766" target="_blank">Apple’s Depth Pro 2 AI Model Could Allow Standard iPhone Model Users to Capture Photos, Videos With Pro Model-Like Depth of Field</a></h3>
+        <p class="news-summary">However, the company could be planning to remove the LiDAR sensor on future iPhone models, as Apple's engineers have started working on a new Depth Pro 2 AI model. Apple's machine learning engineers ...</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Gadgets 360</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-7">
+    <div class="container">
+      <h2><span class="category-num">7</span>Personal Agents</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-30_e32727995b65.jpg" alt="Grok Bot code lists Grok 4.8, which is reportedly in early testing" class="news-image" loading="lazy">
+        <h3><a href="https://cryptobriefing.com/grok-bot-code-lists-grok-4-8/" target="_blank">Grok Bot code lists Grok 4.8, which is reportedly in early testing</a></h3>
+        <p class="news-summary">Grok 4.8 appears in Grok Bot's code and is reportedly in early testing, with Musk describing a private beta with SpaceX and Tesla.</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Crypto Briefing</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_b6fed0bd35f0.jpg" alt="Maruti Suzuki Ignis to Tata Tigor: 5 cars that were discontinued in India in 2026" class="news-image" loading="lazy">
+        <h3><a href="https://www.msn.com/en-in/autos/general/maruti-suzuki-ignis-to-tata-tigor-5-cars-that-were-discontinued-in-india-in-2026/ar-AA2kAWgS" target="_blank">Maruti Suzuki Ignis to Tata Tigor: 5 cars that were discontinued in India in 2026</a></h3>
+        <p class="news-summary">In 2026, the Indian automobile industry saw significant shifts as various car models were discontinued due to changing consumer preferences and a focus on new products.</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Times Drive on MSN</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-8">
+    <div class="container">
+      <h2><span class="category-num">8</span>Daily Models Update</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-30_4b5f5ed46c80.jpg" alt="Spectra Guide a Diffusion Model to Reconstruct Molecular 3D Structures" class="news-image" loading="lazy">
+        <h3><a href="https://bioengineer.org/spectra-guide-a-diffusion-model-to-reconstruct-molecular-3d-structures/" target="_blank">Spectra Guide a Diffusion Model to Reconstruct Molecular 3D Structures</a></h3>
+        <p class="news-summary">SpecDiffMol reconstructed molecular conformations from spectra and tracked torsional changes in focused azobenzene and stilbene evaluations.</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; BIOENGINEER</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-30_544ce3813de8.jpg" alt="Chinese models now handle over 80% of open-weight AI use" class="news-image" loading="lazy">
+        <h3><a href="https://cryptobriefing.com/chinese-models-80-percent-open-weight-ai/" target="_blank">Chinese models now handle over 80% of open-weight AI use</a></h3>
+        <p class="news-summary">Chinese models now account for over 80% of open-weight AI use versus just over 10% for US models, led by DeepSeek, Kimi, GLM and Qwen.</p>
+        <div class="meta">
+          <span>December 30, 2026 &middot; Crypto Briefing</span>
+        </div>
+      </div>
+  </div>
+
+  <div class="archive-bottom">
+    <a href="archive/index.html" class="archive-button">View Full Archive →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-section">
+      <h3>About</h3>
+      <p>Daily Agentic AI News brings you the latest developments in artificial intelligence, autonomous agents, and AI technology. Updated Monday through Saturday at noon ET.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <p><a href="archive/index.html">View Archive</a></p>
+      <p><a href="#section-1">Agentic AI</a></p>
+      <p><a href="#section-2">AI Security</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Powered by</h3>
+      <p><strong>Distributedapps.ai</strong></p>
+      <p>Professional AI news automation</p>
+    </div>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <div class="container">
+    © December 30, 2026 Daily Agentic AI News · Distributedapps.ai · All rights reserved
+  </div>
+</div>
+
+</body>
+</html>

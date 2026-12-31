@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Agentic AI News · December 31, 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23cc0000' width='100' height='100' rx='8'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-weight='bold' font-family='Arial'%3EAI%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --primary: #cc0000;
+    --primary-dark: #990000;
+    --ink: #0c0c0c;
+    --body: #2c2c2c;
+    --muted: #666666;
+    --line: #e0e0e0;
+    --bg: #f5f5f5;
+    --card: #ffffff;
+    --accent: #0066cc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    line-height: 1.5;
+    font-size: 16px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* Breaking News Banner */
+  .breaking-bar {
+    background: var(--primary);
+    color: white;
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .breaking-bar .container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .breaking-label {
+    background: white;
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-weight: 800;
+  }
+
+  /* Substack Banner */
+  .substack-banner {
+    background: #ff6b35;
+    color: white;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .substack-banner .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .substack-link {
+    background: white;
+    color: #ff6b35;
+    padding: 6px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .2s;
+  }
+  .substack-link:hover {
+    transform: scale(1.05);
+  }
+
+  /* Header */
+  .site-header {
+    background: white;
+    border-bottom: 3px solid var(--primary);
+    padding: 20px 0;
+  }
+  .site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -1px;
+  }
+  .logo span { color: var(--ink); }
+  .header-meta {
+    text-align: right;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .header-meta .date { font-weight: 600; color: var(--ink); }
+
+  /* Navigation */
+  .main-nav {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .main-nav .container {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .main-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 18px;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+  }
+  .main-nav a:hover {
+    background: #f8f8f8;
+    border-bottom-color: var(--primary);
+  }
+
+  /* Bottom Archive Button */
+  .archive-bottom {
+    text-align: center;
+    margin: 48px 0 24px;
+  }
+  .archive-button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px 40px;
+    border-radius: 4px;
+    transition: background .2s;
+  }
+  .archive-button:hover {
+    background: var(--primary-dark);
+  }
+
+  /* Section Headers */
+  .section-header {
+    background: var(--ink);
+    color: white;
+    padding: 12px 0;
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .section-header .category-num {
+    background: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-right: 12px;
+    font-size: 18px;
+  }
+
+  /* News Cards */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .news-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  }
+  .news-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .news-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    padding: 20px 20px 12px;
+    margin: 0;
+  }
+  .news-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .news-card h3 a:hover {
+    color: var(--primary);
+  }
+  .news-summary {
+    font-size: 15px;
+    color: var(--body);
+    line-height: 1.5;
+    padding: 0 20px 12px;
+    margin: 0;
+  }
+  .news-card .meta {
+    padding: 0 20px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--ink);
+    color: white;
+    padding: 40px 0;
+    margin-top: 60px;
+  }
+  .site-footer .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+  .footer-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .footer-section p,
+  .footer-section a {
+    font-size: 14px;
+    color: #cccccc;
+    text-decoration: none;
+    line-height: 1.8;
+  }
+  .footer-section a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    background: #000000;
+    padding: 20px 0;
+    margin-top: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #999999;
+  }
+
+  @media (max-width: 768px) {
+    .news-grid { grid-template-columns: 1fr; }
+    .main-nav { font-size: 13px; }
+    .main-nav a { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="breaking-bar">
+  <div class="container">
+    <span class="breaking-label">BREAKING</span>
+    <span>Daily Agentic AI News — Updated December 31, 2026</span>
+  </div>
+</div>
+
+<div class="substack-banner">
+  <div class="container">
+    <span>For Detailed Analysis of Daily News, visit my Substack: </span>
+    <a href="https://kenhuangus.substack.com/" target="_blank" class="substack-link">Subscribe Now →</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="#" class="logo">DAILY<span>AI</span>NEWS</a>
+    <div class="header-meta">
+      <div class="date">December 31, 2026</div>
+      <div>Brought to you by Distributedapps.ai</div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <a href="#section-1">Agentic AI</a>
+    <a href="#section-2">AI Security</a>
+    <a href="#section-3">Physical AI</a>
+    <a href="#section-4">AI Science</a>
+    <a href="#section-5">AI Economy</a>
+    <a href="#section-6">Enterprise</a>
+    <a href="#section-7">Healthcare</a>
+    <a href="#section-8">Personal Agents</a>
+    <a href="#section-9">Models Update</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  
+  <div class="section-header" id="section-1">
+    <div class="container">
+      <h2><span class="category-num">1</span>Agentic AI</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-31_6cf0f7fb0b27.jpg" alt="When AI Becomes Bhasmasura: The Growing Need for Human Wisdom and Control" class="news-image" loading="lazy">
+        <h3><a href="https://indianmasterminds.com/feature-stories-on-bureaucrats-changemakers/artificial-intelligence-human-wisdom-bhasmasura-deepfakes-cybercrime-262990/" target="_blank">When AI Becomes Bhasmasura: The Growing Need for Human Wisdom and Control</a></h3>
+        <p class="news-summary">The US Federal Trade Commission has warned about AI-enabled family emergency scams in which criminals imitate a relative’s voice to demand money. In such circumstances, even the trusted voice of a ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Indian Masterminds</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_c414989db5d5.jpg" alt="Two Claude subscribers sue Anthropic over alleged hidden device check in desktop app" class="news-image" loading="lazy">
+        <h3><a href="https://cryptobriefing.com/claude-subscribers-sue-anthropic-device-inspection/" target="_blank">Two Claude subscribers sue Anthropic over alleged hidden device check in desktop app</a></h3>
+        <p class="news-summary">Two Claude subscribers filed a proposed class action alleging Anthropic's desktop app ran a hidden device-inspection test without consent.</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Crypto Briefing</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_e0625573c097.jpg" alt="KAYTUS MotusAI V2 Accelerates NeoCloud Providers’ Transition from GPU Rentals to Token Service Delivery" class="news-image" loading="lazy">
+        <h3><a href="https://finance.yahoo.com/technology/ai/articles/kaytus-motusai-v2-accelerates-neocloud-101900028.html" target="_blank">KAYTUS MotusAI V2 Accelerates NeoCloud Providers’ Transition from GPU Rentals to Token Service Delivery</a></h3>
+        <p class="news-summary">Streamlined Model Deployment, Cross-Node KV Cache Reuse, and Integrated Billing Boost Token Factory Efficiency for NeoCloud ProvidersSINGAPORE, Dec. (GLOBE NEWSWIRE) -- KAYTUS today announced the ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Yahoo Finance</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_4ed3b6f0e73b.jpg" alt="The 19 best tools of 2026" class="news-image" loading="lazy">
+        <h3><a href="https://www.fastcompany.com/91659272/the-19-best-tools-of-2026" target="_blank">The 19 best tools of 2026</a></h3>
+        <p class="news-summary">From AI agents that catch my mistakes to headphones that know when I’m losing focus, these are the apps and gadgets that made my life easier this year.</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Fast Company</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-2">
+    <div class="container">
+      <h2><span class="category-num">2</span>AI Security</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-31_16d9a6a128c8.jpg" alt="Third VMware vCenter Flaw Flagged as Exploited in Two Months" class="news-image" loading="lazy">
+        <h3><a href="https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/" target="_blank">Third VMware vCenter Flaw Flagged as Exploited in Two Months</a></h3>
+        <p class="news-summary">CISA has added CVE-2026-149566, a high-severity VMware vCenter command injection vulnerability, to its KEV catalog.</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; SecurityWeek</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_92728ff0a563.jpg" alt="Cybersecurity Stocks Soared in 2026. Analysts Say This Stock Has the Least Downside Risk Heading into 2027" class="news-image" loading="lazy">
+        <h3><a href="https://www.tipranks.com/news/article/cybersecurity-stocks-soared-in-2026-analysts-say-this-stock-has-the-least-downside-risk-heading-into-2027" target="_blank">Cybersecurity Stocks Soared in 2026. Analysts Say This Stock Has the Least Downside Risk Heading into 2027</a></h3>
+        <p class="news-summary">Cybersecurity stocks have soared in 2026, with the First Trust Nasdaq Cybersecurity ETF (CIBR) climbing roughly 69% year-to-date, according to TipRanks market ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; TipRanks</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_b6a4ec0fdbe3.jpg" alt="Has Fortinet (FTNT) Run Too Far Following Its FortiAgent Launch?" class="news-image" loading="lazy">
+        <h3><a href="https://finance.yahoo.com/technology/ai/articles/fortinet-ftnt-run-too-far-010919458.html" target="_blank">Has Fortinet (FTNT) Run Too Far Following Its FortiAgent Launch?</a></h3>
+        <p class="news-summary">Fortinet (FTNT) recently rolled out FortiAgent, an AI workspace that connects network and security operations across its AI Native Security Fabric, giving investors another concrete product to assess ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Yahoo Finance</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_76e2fe4c1a26.jpg" alt="Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks" class="news-image" loading="lazy">
+        <h3><a href="https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/" target="_blank">Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks</a></h3>
+        <p class="news-summary">Explore how Microsoft Perception and Microsoft Defender apply to the latest threats reported by Microsoft Threat Intelligence, like Storm-3429.</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Microsoft</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-3">
+    <div class="container">
+      <h2><span class="category-num">3</span>Physical AI & Robotics</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        
+        <h3><a href="https://www.agibot.com/news/newsroom/agibot-and-chimelong-ring-in-2027-with-robot-the-2tjbde" target="_blank">AGIBOT and Chimelong Ring In 2027 with Robot-Themed Fireworks and a 600-Drone Show over Hengqin</a></h3>
+        <p class="news-summary">HENGQIN, China, December 31, 2026】 AGIBOT and Chimelong Group will kick off tonight’s New Year’s Eve celebrations at Chimelong Ocean Kingdom with ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; agibot</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_d93d2a27a79a.jpg" alt="China's Humanoid Robot Rental Boom Turns Into Price War, Squeezing New Entrants" class="news-image" loading="lazy">
+        <h3><a href="https://www.yicaiglobal.com/news/chinas-humanoid-robot-rental-boom-turns-into-price-war-squeezing-new-entrants" target="_blank">China's Humanoid Robot Rental Boom Turns Into Price War, Squeezing New Entrants</a></h3>
+        <p class="news-summary">(Yicai) Dec. 31 -- China's once-booming humanoid robot rental industry is caught in a fierce price war, leaving many operators, particularly newcomers, struggling to break even.</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Yicai Global</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_df145303d4f8.jpg" alt="This Montreal company is bringing AI-powered robots to the factory floor" class="news-image" loading="lazy">
+        <h3><a href="https://www.theglobeandmail.com/business/technology/article-montreal-company-vention-ai-powered-robots-manufacturing/" target="_blank">This Montreal company is bringing AI-powered robots to the factory floor</a></h3>
+        <p class="news-summary">Manufacturers can use Vention’s platform to create and design equipment, including honing AI models for specific jobs ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; The Globe and Mail</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_c995898e25e0.jpg" alt="From lighting to ACs: Indian deep-tech firm Enlite gets patent for remote building management" class="news-image" loading="lazy">
+        <h3><a href="https://www.cnbctv18.com/technology/from-lighting-to-acs-indian-deep-tech-firm-enlite-gets-patent-for-remote-building-management-20063382.htm" target="_blank">From lighting to ACs: Indian deep-tech firm Enlite gets patent for remote building management</a></h3>
+        <p class="news-summary">Enlite has secured its third Indian patent for cloud-native building management, enabling centralised monitoring and remote control of HVAC, lighting, automation and electrical systems.</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; CNBCTV18</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-4">
+    <div class="container">
+      <h2><span class="category-num">4</span>AI for Science</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-31_43a3e162c6ae.jpg" alt="Peking University and Tsinghua study finds AI models can read stripped pinyin that humans cannot" class="news-image" loading="lazy">
+        <h3><a href="https://cryptobriefing.com/ai-models-hidden-messages-pinyin-study/" target="_blank">Peking University and Tsinghua study finds AI models can read stripped pinyin that humans cannot</a></h3>
+        <p class="news-summary">Peking University and Tsinghua researchers show AI models can decode onset-stripped pinyin that native Mandarin speakers could not read at all.</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Crypto Briefing</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_a22ea223b48c.jpg" alt="UAE-Based RADX Closes 2026 With AI Milestones and a Global Expansion Strategy Targeting 52 Countries" class="news-image" loading="lazy">
+        <h3><a href="https://www.azcentral.com/press-release/story/166141/uae-based-radx-closes-2026-with-ai-milestones-and-a-global-expansion-strategy-targeting-52-countries/" target="_blank">UAE-Based RADX Closes 2026 With AI Milestones and a Global Expansion Strategy Targeting 52 Countries</a></h3>
+        <p class="news-summary">The company reports work on a local AI model, ZADX research and healthcare AI, plus collaborations with a UAE ministry ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; azcentral.com</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-5">
+    <div class="container">
+      <h2><span class="category-num">5</span>AI Economy & Commerce</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-31_2c4e54ae3168.jpg" alt="Wyoming Already Had 18,348 CrowdStrike Licenses. The Stock Added $13 Billion Anyway." class="news-image" loading="lazy">
+        <h3><a href="https://www.ainvest.com/news/wyoming-already-had-18-348-crowdstrike-licenses-the-stock-added-13-billion-anyway-2612/" target="_blank">Wyoming Already Had 18,348 CrowdStrike Licenses. The Stock Added $13 Billion Anyway.</a></h3>
+        <p class="news-summary">CrowdStrike rose 4.9% to $272.10 over two sessions after Wyoming's Dec. 28 emergency order, adding about $13.2B in market value.</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; ainvest</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_c24a1d8a56eb.jpg" alt="Credit Finance Association Chairman Lee Dong-cheol: “Stablecoins and AI Payments as New Growth Engines”" class="news-image" loading="lazy">
+        <h3><a href="https://www.mk.co.kr/en/economy/12246815" target="_blank">Credit Finance Association Chairman Lee Dong-cheol: “Stablecoins and AI Payments as New Growth Engines”</a></h3>
+        <p class="news-summary">Credit Finance Association Chairman Lee Dong-cheol said the association would work in the new year to lay the groundwork for card companies to enter the stablecoin business and develop industry-wide s ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Maeil Business Newspaper</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_d9dd1ebbfdbb.jpg" alt="A New Kind of AI Could Change the Economy in 2027. Most Businesses Aren’t Ready for What Comes Next" class="news-image" loading="lazy">
+        <h3><a href="https://www.inc.com/dave-sokolin/a-new-kind-of-ai-could-change-the-economy-in-2027-most-businesses-arent-ready-for-what-comes-next/91442151" target="_blank">A New Kind of AI Could Change the Economy in 2027. Most Businesses Aren’t Ready for What Comes Next</a></h3>
+        <p class="news-summary">Everyone knows AGI, but recursive self-improvement (RSI) is the mechanism that could compress 10 years of tech progress into one. Here is how compounding AI intelligence will reshape business strategy ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Inc.com</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_b872f142e4fb.jpg" alt="Semiconductor Boom Pushes Seoul Metropolitan Area's Economic Share to Record 53%" class="news-image" loading="lazy">
+        <h3><a href="https://www.mk.co.kr/en/economy/12245330" target="_blank">Semiconductor Boom Pushes Seoul Metropolitan Area's Economic Share to Record 53%</a></h3>
+        <p class="news-summary">Last year, the Seoul metropolitan area accounted for a record share of South Korea's economy. A boom in the artificial intelligence (AI) industry sharply expanded Gyeonggi Province's economy, where th ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Maeil Business Newspaper</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-6">
+    <div class="container">
+      <h2><span class="category-num">6</span>Enterprise & Finance</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-31_64a5137593be.jpg" alt="India to gain from shift in global investments away from US AI stocks in 2027: SBI Funds" class="news-image" loading="lazy">
+        <h3><a href="https://enterpriseai.economictimes.indiatimes.com/news/industry/india-to-gain-from-shift-in-global-investments-away-from-us-ai-stocks-in-2027-sbi-funds/137190077" target="_blank">India to gain from shift in global investments away from US AI stocks in 2027: SBI Funds</a></h3>
+        <p class="news-summary">India could benefit from a potential shift in global investment flows in 2027, supported by a weaker US dollar, lower crude oil prices and a gradual cooling of investments in US artificial ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; enterpriseai.economictimes.indiatimes</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-7">
+    <div class="container">
+      <h2><span class="category-num">7</span>Healthcare & Education</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-31_b4e55c9fa0eb.jpg" alt="How the U.S. medical school association thinks about AI" class="news-image" loading="lazy">
+        <h3><a href="https://www.statnews.com/2026/12/30/ai-medical-education-aamc-framework-competencies/" target="_blank">How the U.S. medical school association thinks about AI</a></h3>
+        <p class="news-summary">Educators in medicine and other health professions must adopt new methods to determine what works, for whom, and in what setting,” write AAMC leaders.</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; STAT</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-8">
+    <div class="container">
+      <h2><span class="category-num">8</span>Personal Agents</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-31_5a9018bd48fe.jpg" alt="2027 is almost here and it’s time to celebrate as tech’s biggest show takes place next week" class="news-image" loading="lazy">
+        <h3><a href="https://www.stuff.tv/features/ces-2027/" target="_blank">2027 is almost here and it’s time to celebrate as tech’s biggest show takes place next week</a></h3>
+        <p class="news-summary">Here we'll bring you all the latest launches from the Consumer Electronics Show in Las Vegas starting next week ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Stuff</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_ea3236c9fb21.jpg" alt="xAI preps Grok Bot for Grok 4.8 with new tone rules" class="news-image" loading="lazy">
+        <h3><a href="https://arynews.tv/xai-preps-grok-bot-for-grok-4-8-with-new-tone-rules" target="_blank">xAI preps Grok Bot for Grok 4.8 with new tone rules</a></h3>
+        <p class="news-summary">AI is gearing up to bring Grok 4.8 to Grok Bot, with recent code updates referencing the upcoming model by name alongside a peculiar ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; ARY News</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_edb8bed54d3a.jpg" alt="Jobbar bhai: An AI assistant aspiring to become a trusted mentor for jobseekers" class="news-image" loading="lazy">
+        <h3><a href="https://www.tbsnews.net/features/pursuit/jobbar-bhai-ai-assistant-aspiring-become-trusted-mentor-jobseekers-1647646" target="_blank">Jobbar bhai: An AI assistant aspiring to become a trusted mentor for jobseekers</a></h3>
+        <p class="news-summary">Developed by a team of DU students, the platform aims to become Bangladesh’s first AI-powered job companion, helping candidates find opportunities, navigate applications and prepare for recruitment ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; The Business Standard</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_f31080fa38b9.jpg" alt="Is context a moat? Do startups still have opportunities? Eight controversies from a closed-door Personal Agent session." class="news-image" loading="lazy">
+        <h3><a href="https://eu.36kr.com/en/p/4135772738773763" target="_blank">Is context a moat? Do startups still have opportunities? Eight controversies from a closed-door Personal Agent session.</a></h3>
+        <p class="news-summary">The critical battle in this domain has only just commenced, with a wide array of core, high-stakes issues remaining far from reaching conclusive, final resolutions. This ongoing landscape leaves ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; eu.36kr</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-9">
+    <div class="container">
+      <h2><span class="category-num">9</span>Daily Models Update</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2026-12-31_1af9590ca92c.jpg" alt="DyBenchEval finds deficiencies in 11 LLMs as benchmarkers" class="news-image" loading="lazy">
+        <h3><a href="https://aiweekly.co/alerts/dybencheval-finds-deficiencies-in-11-llms-as-benchmarkers" target="_blank">DyBenchEval finds deficiencies in 11 LLMs as benchmarkers</a></h3>
+        <p class="news-summary">Eleven mainstream LLMs, closed and open, 'reveal deficiencies' when asked to generate benchmark datasets themselves. That is the headline finding ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; aiweekly</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_798fe387267a.jpg" alt="LYNIC Medical World Model Trains on 506M Clinical Events, Scores 0.934 AUROC on In-Hospital Mortality" class="news-image" loading="lazy">
+        <h3><a href="https://aiweekly.co/alerts/lynic-medical-world-model-trains-on-506m-clinical-events-scores-0934-auroc-on" target="_blank">LYNIC Medical World Model Trains on 506M Clinical Events, Scores 0.934 AUROC on In-Hospital Mortality</a></h3>
+        <p class="news-summary">A Dec 30 arXiv paper introduces LYNIC, a joint-embedding predictive architecture that pretrains on 506.4M clinical events from 2.09M hospital stays ...</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; aiweekly</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_02c25628e977.jpg" alt="Mario Nawfal: Musk says Grok 5 outperforms every public frontier model on select benchmarks" class="news-image" loading="lazy">
+        <h3><a href="https://tradersunion.com/news/market-voices/show/4916500-grok-five-engineering-benchmarks/" target="_blank">Mario Nawfal: Musk says Grok 5 outperforms every public frontier model on select benchmarks</a></h3>
+        <p class="news-summary">Elon Musk says Grok 5 outperforms every public frontier model on select Tesla and SpaceX engineering benchmarks; Mario Nawfal calls it huge.</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; tradersunion</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2026-12-31_e0fc57ef13ce.jpg" alt="ByteDance launches SeedWorld, a programmable world model for interactive 4D environments" class="news-image" loading="lazy">
+        <h3><a href="https://cryptobriefing.com/bytedance-seedworld-programmable-world-model/" target="_blank">ByteDance launches SeedWorld, a programmable world model for interactive 4D environments</a></h3>
+        <p class="news-summary">ByteDance launches SeedWorld, a programmable world model that generates interactive 4D worlds with physics, memory and sound for partners.</p>
+        <div class="meta">
+          <span>December 31, 2026 &middot; Crypto Briefing</span>
+        </div>
+      </div>
+  </div>
+
+  <div class="archive-bottom">
+    <a href="archive/index.html" class="archive-button">View Full Archive →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-section">
+      <h3>About</h3>
+      <p>Daily Agentic AI News brings you the latest developments in artificial intelligence, autonomous agents, and AI technology. Updated Monday through Saturday at noon ET.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <p><a href="archive/index.html">View Archive</a></p>
+      <p><a href="#section-1">Agentic AI</a></p>
+      <p><a href="#section-2">AI Security</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Powered by</h3>
+      <p><strong>Distributedapps.ai</strong></p>
+      <p>Professional AI news automation</p>
+    </div>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <div class="container">
+    © December 31, 2026 Daily Agentic AI News · Distributedapps.ai · All rights reserved
+  </div>
+</div>
+
+</body>
+</html>

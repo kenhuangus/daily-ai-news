@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Agentic AI News · January 01, 2027</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23cc0000' width='100' height='100' rx='8'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-weight='bold' font-family='Arial'%3EAI%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --primary: #cc0000;
+    --primary-dark: #990000;
+    --ink: #0c0c0c;
+    --body: #2c2c2c;
+    --muted: #666666;
+    --line: #e0e0e0;
+    --bg: #f5f5f5;
+    --card: #ffffff;
+    --accent: #0066cc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    line-height: 1.5;
+    font-size: 16px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* Breaking News Banner */
+  .breaking-bar {
+    background: var(--primary);
+    color: white;
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .breaking-bar .container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .breaking-label {
+    background: white;
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-weight: 800;
+  }
+
+  /* Substack Banner */
+  .substack-banner {
+    background: #ff6b35;
+    color: white;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .substack-banner .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .substack-link {
+    background: white;
+    color: #ff6b35;
+    padding: 6px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform .2s;
+  }
+  .substack-link:hover {
+    transform: scale(1.05);
+  }
+
+  /* Header */
+  .site-header {
+    background: white;
+    border-bottom: 3px solid var(--primary);
+    padding: 20px 0;
+  }
+  .site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -1px;
+  }
+  .logo span { color: var(--ink); }
+  .header-meta {
+    text-align: right;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .header-meta .date { font-weight: 600; color: var(--ink); }
+
+  /* Navigation */
+  .main-nav {
+    background: white;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .main-nav .container {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .main-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 18px;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+  }
+  .main-nav a:hover {
+    background: #f8f8f8;
+    border-bottom-color: var(--primary);
+  }
+
+  /* Bottom Archive Button */
+  .archive-bottom {
+    text-align: center;
+    margin: 48px 0 24px;
+  }
+  .archive-button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px 40px;
+    border-radius: 4px;
+    transition: background .2s;
+  }
+  .archive-button:hover {
+    background: var(--primary-dark);
+  }
+
+  /* Section Headers */
+  .section-header {
+    background: var(--ink);
+    color: white;
+    padding: 12px 0;
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .section-header .category-num {
+    background: var(--primary);
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-right: 12px;
+    font-size: 18px;
+  }
+
+  /* News Cards */
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .news-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  }
+  .news-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+  .news-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    padding: 20px 20px 12px;
+    margin: 0;
+  }
+  .news-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .news-card h3 a:hover {
+    color: var(--primary);
+  }
+  .news-summary {
+    font-size: 15px;
+    color: var(--body);
+    line-height: 1.5;
+    padding: 0 20px 12px;
+    margin: 0;
+  }
+  .news-card .meta {
+    padding: 0 20px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--ink);
+    color: white;
+    padding: 40px 0;
+    margin-top: 60px;
+  }
+  .site-footer .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+  .footer-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .footer-section p,
+  .footer-section a {
+    font-size: 14px;
+    color: #cccccc;
+    text-decoration: none;
+    line-height: 1.8;
+  }
+  .footer-section a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    background: #000000;
+    padding: 20px 0;
+    margin-top: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #999999;
+  }
+
+  @media (max-width: 768px) {
+    .news-grid { grid-template-columns: 1fr; }
+    .main-nav { font-size: 13px; }
+    .main-nav a { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="breaking-bar">
+  <div class="container">
+    <span class="breaking-label">BREAKING</span>
+    <span>Daily Agentic AI News — Updated January 01, 2027</span>
+  </div>
+</div>
+
+<div class="substack-banner">
+  <div class="container">
+    <span>For Detailed Analysis of Daily News, visit my Substack: </span>
+    <a href="https://kenhuangus.substack.com/" target="_blank" class="substack-link">Subscribe Now →</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="#" class="logo">DAILY<span>AI</span>NEWS</a>
+    <div class="header-meta">
+      <div class="date">January 01, 2027</div>
+      <div>Brought to you by Distributedapps.ai</div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container">
+    <a href="#section-1">Agentic AI</a>
+    <a href="#section-2">AI Security</a>
+    <a href="#section-3">Physical AI</a>
+    <a href="#section-4">AI Science</a>
+    <a href="#section-5">AI Economy</a>
+    <a href="#section-6">Enterprise</a>
+    <a href="#section-7">Healthcare</a>
+    <a href="#section-8">Personal Agents</a>
+    <a href="#section-9">Models Update</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  
+  <div class="section-header" id="section-1">
+    <div class="container">
+      <h2><span class="category-num">1</span>Agentic AI</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2027-01-01_ba3ab3a41f15.jpg" alt="When everyone can build, the competitive edge is knowing what to leave behind" class="news-image" loading="lazy">
+        <h3><a href="https://www.calcalistech.com/ctechnews/article/txvb9r07a" target="_blank">When everyone can build, the competitive edge is knowing what to leave behind</a></h3>
+        <p class="news-summary">"In a world where almost anything can be built," writes Ido Raz, CEO and Co-Founder of VYBS, "the manager's role is to enable the organization to experiment more while committing to less." ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; CTech</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_7cc8b73c2973.jpg" alt="Is Anthropic stock a buy below 170?" class="news-image" loading="lazy">
+        <h3><a href="https://www.msn.com/en-us/money/top-stocks/is-anthropic-stock-a-buy-below-170/ar-AA2kIIjJ" target="_blank">Is Anthropic stock a buy below 170?</a></h3>
+        <p class="news-summary">Anthropic's stock has nearly doubled in weeks. Is there still room to run?</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; The Motley Fool on MSN</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_3548ea923ab7.jpg" alt="Will you find your perfect partner in 2027? Match Group trusts you can with the help of safe AI" class="news-image" loading="lazy">
+        <h3><a href="https://diginomica.com/will-you-find-your-perfect-partner-2027-match-group-trusts-you-can-help-safe-ai" target="_blank">Will you find your perfect partner in 2027? Match Group trusts you can with the help of safe AI</a></h3>
+        <p class="news-summary">If you talk to men about what their biggest concern is before a first date, they'll tell you it's compatibility, like is it going to be awkward or weird when we meet up. But two-thirds of women worry ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; diginomica</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_510e3853a43b.jpg" alt="Self-checkouts and AI phone agents: when convenience annoys" class="news-image" loading="lazy">
+        <h3><a href="https://aroundprague.cz/en/news/curious/self-checkouts-ai-phone-agents-and-delivery-when-convenience-starts-to-annoy" target="_blank">Self-checkouts and AI phone agents: when convenience annoys</a></h3>
+        <p class="news-summary">Self-checkouts, AI phone agents, home delivery and streaming are meant to save time and effort, but they often bring queues, frustration and extra costs.</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Around Prague</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-2">
+    <div class="container">
+      <h2><span class="category-num">2</span>AI Security</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        
+        <h3><a href="https://www.msn.com/en-sg/money/general/citi-scales-ai-to-transform-work-and-serve-clients/ar-AA2kJ2I8" target="_blank">Citi scales AI to transform work and serve clients</a></h3>
+        <p class="news-summary">Citi is moving beyond early experimentation with AI and embedding AI into how it serves clients, manages risk and operates its businesses. The effort builds on several years of work to modernise ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Vietnam Investment Review on MSN</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_1c846566352b.jpg" alt="Anthropic Sinks 6% as Musk Ships Grok 5 Beta and Amodei Makes Security “Its Top Priority”" class="news-image" loading="lazy">
+        <h3><a href="https://finance.yahoo.com/technology/ai/articles/anthropic-sinks-6-musk-ships-011312830.html" target="_blank">Anthropic Sinks 6% as Musk Ships Grok 5 Beta and Amodei Makes Security “Its Top Priority”</a></h3>
+        <p class="news-summary">Key TakeawaysAnthropic shares fell 6% after CEO Dario Amodei made security its top priority for the new year, as a rival opened the beta of a new model. Moving top capabilities staff to security could ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Yahoo Finance</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_7e4346f051ba.jpg" alt="Insight | When "Knowing How to Use AI" Becomes Table Stakes: Small Teams Accelerate Global Expansion, But Curation, Debugging, and Risk Ownership Remain the Deciding Factors" class="news-image" loading="lazy">
+        <h3><a href="https://mashdigi.com/intl/en/ai-agent-cross-border-2026-strategy/" target="_blank">Insight | When "Knowing How to Use AI" Becomes Table Stakes: Small Teams Accelerate Global Expansion, But Curation, Debugging, and Risk Ownership Remain the Deciding Factors</a></h3>
+        <p class="news-summary">However, this trend comes with unavoidable side effects. When “producing a result that looks usable” becomes too easy and cheap, certain decision-makers or clients in the market are prone to ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; mashdigi</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_60e3447a81bc.jpg" alt="Trust3 AI Sets 2027 Secure AI ROI Agenda as $7 Billion in Deals Signal Agent and Data Security Convergence" class="news-image" loading="lazy">
+        <h3><a href="https://www.azcentral.com/press-release/story/166623/trust3-ai-sets-2027-secure-ai-roi-agenda-as-7-billion-in-deals-signal-agent-and-data-security-convergence/" target="_blank">Trust3 AI Sets 2027 Secure AI ROI Agenda as $7 Billion in Deals Signal Agent and Data Security Convergence</a></h3>
+        <p class="news-summary">Founded by the creators of Apache Ranger, Trust3 AI says fine-grained agent authorization will decide which AI ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; azcentral.com</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-3">
+    <div class="container">
+      <h2><span class="category-num">3</span>Physical AI & Robotics</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2027-01-01_11c5ae9a2b45.jpg" alt="Video: Galbot’s humanoid robot learns breakdance moves by watching human dancer perform" class="news-image" loading="lazy">
+        <h3><a href="https://interestingengineering.com/ai-robotics/galbots-humanoid-robot-learns-breakdance" target="_blank">Video: Galbot’s humanoid robot learns breakdance moves by watching human dancer perform</a></h3>
+        <p class="news-summary">Galbot's ET1 humanoid learns breakdance moves by watching humans, while its new URA system helps robots improve movements with just minutes of practice.</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Interesting Engineering</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_cb12a7663ee0.jpg" alt="Tesla posts the first videos of its new Optimus humanoids playing a soccer match" class="news-image" loading="lazy">
+        <h3><a href="https://www.businessinsider.com/tesla-optimus-humanoid-robot-soccer-match-deterity-video-2026-12" target="_blank">Tesla posts the first videos of its new Optimus humanoids playing a soccer match</a></h3>
+        <p class="news-summary">Tesla's latest peek of the Optimus Gen 3 humanoid shows the robots picking up items, stepping inside a car, and playing soccer.</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Insider</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_b57859f0ea44.jpg" alt="XPENG Announces Vehicle Delivery Results for December and Full Year 2026" class="news-image" loading="lazy">
+        <h3><a href="https://www.manilatimes.net/2027/01/01/tmt-newswire/globenewswire/xpeng-announces-vehicle-delivery-results-for-december-and-full-year-2026/2499767" target="_blank">XPENG Announces Vehicle Delivery Results for December and Full Year 2026</a></h3>
+        <p class="news-summary">XPeng Inc. ('XPENG” or the 'Company,” NYSE: XPEV and HKEX: 9868), a leading global Physical AI company, today announced its vehicle delivery results for December and full year 2026.</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; The Manila Times</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_8a461b29e47b.jpg" alt="[New Year’s Address] Deputy Prime Minister Bae Kyung-hoon: “Launch Frontier AI Development... Take on the Challenge of Becoming the World’s No. 1 in Physical AI”" class="news-image" loading="lazy">
+        <h3><a href="https://en.fnnews.com/news/202612311613220973" target="_blank">[New Year’s Address] Deputy Prime Minister Bae Kyung-hoon: “Launch Frontier AI Development... Take on the Challenge of Becoming the World’s No. 1 in Physical AI”</a></h3>
+        <p class="news-summary">Bae Kyung-hoon, South Korea's deputy prime minister and minister of science and ICT, chairs the 17th Meeting of Ministers Responsible for Science and Technology at Government Complex Seoul in Jongno ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; en.fnnews.com</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-4">
+    <div class="container">
+      <h2><span class="category-num">4</span>AI for Science</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2027-01-01_214a4cab7dcc.jpg" alt="Rewiring the Supply Chain Operating Model" class="news-image" loading="lazy">
+        <h3><a href="https://www.supplychainbrain.com/whitepapers/whitepaper/16583563/manhattan-associates-rewiring-the-supply-chain-operating-model" target="_blank">Rewiring the Supply Chain Operating Model</a></h3>
+        <p class="news-summary">This research report from Manhattan Associates and Vanson Bourne surveys 1,545 senior supply chain decision makers at organizations with at least US$50 million in annual revenue across North America, ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; SupplyChainBrain</span>
+        </div>
+      </div>
+      <div class="news-card">
+        
+        <h3><a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)02502-X/fulltext" target="_blank">AI and the clinical research workforce</a></h3>
+        <p class="news-summary">In November, 2026, Anthropic CEO Dario Amodei predicted that advances in AI would turn “cancer, Alzheimer's, heart disease, and mental illness” into “relics of the past” within a decade.1 Predictions ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; The Lancet</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-5">
+    <div class="container">
+      <h2><span class="category-num">5</span>AI Economy & Commerce</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2027-01-01_4387e8f73da8.jpg" alt="Micron's Next Growth Opportunity May Have Nothing to Do With Data Centers" class="news-image" loading="lazy">
+        <h3><a href="https://www.fool.com/investing/2026/12/31/micron-s-next-growth-opportunity-may-have-nothing-to-do-with-data-centers/" target="_blank">Micron's Next Growth Opportunity May Have Nothing to Do With Data Centers</a></h3>
+        <p class="news-summary">However, Micron recently discussed a market that it expects to be a new growth segment for it, and it could easily pick up any slack in the space if AI data centers' demand for memory chips declines.</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; The Motley Fool</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_19476740ad93.jpg" alt="Energy-driven inflation to moderate in 2027, particularly in second half: S&P Global" class="news-image" loading="lazy">
+        <h3><a href="https://enterpriseai.economictimes.indiatimes.com/news/industry/energy-driven-inflation-to-moderate-in-2027-particularly-in-second-half-sp-global/137219881" target="_blank">Energy-driven inflation to moderate in 2027, particularly in second half: S&P Global</a></h3>
+        <p class="news-summary">Inflationary pressures in emerging markets (EMs) are expected to ease in 2027 as the impact of higher energy prices moderates, particularly in the second half of the year, although El Nino-related ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; enterpriseai.economictimes.indiatimes</span>
+        </div>
+      </div>
+      <div class="news-card">
+        
+        <h3><a href="https://www.msn.com/en-us/money/economy/copper-prices-jump-after-trump-tariff-announcement/ar-AA2kGyWo" target="_blank">Copper prices jump after Trump tariff announcement</a></h3>
+        <p class="news-summary">Data: FactSet; Chart: Matt Phillips/Axios Copper prices surged on world markets Thursday after President Trump announced late Wednesday that the U.S. would impose a 15% tariff on imports of refined ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Axios on MSN</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_bb895b090957.jpg" alt="New Year's Address: Credit Finance Chief Lee Prepares for Stablecoin, AI Payment Era" class="news-image" loading="lazy">
+        <h3><a href="https://en.fnnews.com/news/202612311211526852" target="_blank">New Year's Address: Credit Finance Chief Lee Prepares for Stablecoin, AI Payment Era</a></h3>
+        <p class="news-summary">Lee Dong-cheol, chairman of the Credit Finance Association. [Financial News] Credit Finance Association Chairman Lee Dong-cheol said on the 31st that the association would establish a basis for stable ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; en.fnnews.com</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-6">
+    <div class="container">
+      <h2><span class="category-num">6</span>Healthcare & Education</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2027-01-01_53a190cd102c.jpg" alt="I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes" class="news-image" loading="lazy">
+        <h3><a href="https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/" target="_blank">I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes</a></h3>
+        <p class="news-summary">This article is republished from The Conversation under a Creative Commons license. Imagine you’re recovering from surgery in the hospital. Your nurse comes in to check your incision, takes out a ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Wired</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_d4b37df72fd6.jpg" alt="10 AI In Education Predictions For 2027 As Schools Demand Proof" class="news-image" loading="lazy">
+        <h3><a href="https://www.forbes.com/sites/danfitzpatrick/2026/12/31/10-ai-in-education-predictions-for-2027-as-schools-demand-proof/" target="_blank">10 AI In Education Predictions For 2027 As Schools Demand Proof</a></h3>
+        <p class="news-summary">AI in education predictions for 2027: why schools will demand proof of learning, how AI tutors and bans will change, and what it means for students.</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Forbes</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_a78146711ad0.jpg" alt="Beyond the Clinic: KISED Showcases Korea's Personalised Healthcare and Connected Wellness Innovations at CES 2027" class="news-image" loading="lazy">
+        <h3><a href="https://finance.yahoo.com/healthcare/articles/beyond-clinic-kised-showcases-koreas-160000651.html" target="_blank">Beyond the Clinic: KISED Showcases Korea's Personalised Healthcare and Connected Wellness Innovations at CES 2027</a></h3>
+        <p class="news-summary">Healthcare is evolving beyond episodic consultations and clinical interventions towards more continuous, personalised approaches to health management. At CES 2027, the Korea Institute of Startup & ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Yahoo Finance</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-7">
+    <div class="container">
+      <h2><span class="category-num">7</span>Personal Agents</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2027-01-01_658857cc7040.jpg" alt="ANT Stock Gets Price Target Hike At Rosenblatt: Firm Names Amazon, Xometry, Airbnb, Wayfair Top 2027 Picks" class="news-image" loading="lazy">
+        <h3><a href="https://stocktwits.com/news-articles/markets/equity/ant-stock-gets-price-target-hike-at-rosenblatt-firm-names-amazon-xometry-airbnb-wayfair-top-2027-picks/cNdz4xVRaQD" target="_blank">ANT Stock Gets Price Target Hike At Rosenblatt: Firm Names Amazon, Xometry, Airbnb, Wayfair Top 2027 Picks</a></h3>
+        <p class="news-summary">Airbnb (ABNB), and Wayfair (W) as its top picks for 2027, outlining its outlook for the internet and consumer technology sector.</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Stocktwits</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_f4889b8fc7fa.jpg" alt="SpaceX Has Been Paying Its Rival Anthropic to Help Run Grok Bot" class="news-image" loading="lazy">
+        <h3><a href="https://247wallst.com/investing/2026/12/31/spacex-has-been-paying-its-rival-anthropic-to-help-run-grok-bot/" target="_blank">SpaceX Has Been Paying Its Rival Anthropic to Help Run Grok Bot</a></h3>
+        <p class="news-summary">Anthropic is SpaceX's biggest customer, Grok's direct rival, and now a paid supplier behind its flagship assistant. When one company sits on both sides of the ledger, who really holds the leverage?</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; 24/7 Wall St.</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_ee812a58be98.jpg" alt="With One DGX Spark, I Put a 120-Billion-Parameter AI on My Desk. Now I Can Use It From Anywhere" class="news-image" loading="lazy">
+        <h3><a href="https://www.pcmag.com/articles/nvidia-dgx-spark-nemotron-3-super-120-billion-parameter-ai" target="_blank">With One DGX Spark, I Put a 120-Billion-Parameter AI on My Desk. Now I Can Use It From Anywhere</a></h3>
+        <p class="news-summary">Using one of Nvidia's AI developer mini desktops, an open model, and a free Tailscale account, I set up—in just an afternoon—a private assistant that I can access from anywhere.</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; PCMag</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_20ecfaff2c94.jpg" alt="Amazon’s Instinct Deal Will Likely Have a Small Sales Impact, But It Offers Big Strategic Leverage" class="news-image" loading="lazy">
+        <h3><a href="https://finance.yahoo.com/technology/ai/articles/amazon-instinct-deal-likely-small-214807604.html" target="_blank">Amazon’s Instinct Deal Will Likely Have a Small Sales Impact, But It Offers Big Strategic Leverage</a></h3>
+        <p class="news-summary">For the coming year, one area of focus for Amazon seems to be AI-driven shopping, with the company's recent partnership with artificial intelligence (AI) assistant Instinct being a step in that ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Yahoo Finance</span>
+        </div>
+      </div>
+  </div>
+  <div class="section-header" id="section-8">
+    <div class="container">
+      <h2><span class="category-num">8</span>Daily Models Update</h2>
+    </div>
+  </div>
+  <div class="news-grid">
+    
+      <div class="news-card">
+        <img src="../images/2027-01-01_0052dcd0bfd5.jpg" alt="Canada's tiny beluga calves pose a big counting challenge — a new AI model could cut the workload" class="news-image" loading="lazy">
+        <h3><a href="https://www.msn.com/en-us/technology/artificial-intelligence/canada-s-tiny-beluga-calves-pose-a-big-counting-challenge-a-new-ai-model-could-cut-the-workload/ar-AA2kJe5v" target="_blank">Canada's tiny beluga calves pose a big counting challenge — a new AI model could cut the workload</a></h3>
+        <p class="news-summary">The researchers proposed investigating whether software could follow individual whales across consecutive frames.</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; The Cool Down on MSN</span>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="../images/2027-01-01_91ef868b5903.jpg" alt="Will Driving Software Upgrade Change NIO (NIO) Narrative" class="news-image" loading="lazy">
+        <h3><a href="https://finance.yahoo.com/markets/stocks/articles/driving-software-upgrade-change-nio-042129021.html" target="_blank">Will Driving Software Upgrade Change NIO (NIO) Narrative</a></h3>
+        <p class="news-summary">NIO has rolled out its Nio World Model 3.0 assisted-driving software to more than 800,000 vehicles and partnered with Goodyear to integrate SightLine tire intelligence into the ET5T, giving drivers ...</p>
+        <div class="meta">
+          <span>January 01, 2027 &middot; Yahoo Finance</span>
+        </div>
+      </div>
+  </div>
+
+  <div class="archive-bottom">
+    <a href="archive/index.html" class="archive-button">View Full Archive →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-section">
+      <h3>About</h3>
+      <p>Daily Agentic AI News brings you the latest developments in artificial intelligence, autonomous agents, and AI technology. Updated Monday through Saturday at noon ET.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <p><a href="archive/index.html">View Archive</a></p>
+      <p><a href="#section-1">Agentic AI</a></p>
+      <p><a href="#section-2">AI Security</a></p>
+    </div>
+    <div class="footer-section">
+      <h3>Powered by</h3>
+      <p><strong>Distributedapps.ai</strong></p>
+      <p>Professional AI news automation</p>
+    </div>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <div class="container">
+    © January 01, 2027 Daily Agentic AI News · Distributedapps.ai · All rights reserved
+  </div>
+</div>
+
+</body>
+</html>
